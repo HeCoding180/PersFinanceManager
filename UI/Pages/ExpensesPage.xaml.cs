@@ -5,9 +5,9 @@ using Microsoft.UI.Xaml.Controls;
 
 namespace PersFinanceManager.UI.Pages
 {
-    public sealed partial class AboutPage : Page
+    public sealed partial class ExpensesPage : Page
     {
-        public AboutPage()
+        public ExpensesPage()
         {
             InitializeComponent();
         }

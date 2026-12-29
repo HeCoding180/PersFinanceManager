@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <Page
-    x:Class="PersFinanceManager.UI.Pages.AboutPage"
+    x:Class="PersFinanceManager.UI.Pages.InvestingPage"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
@@ -13,7 +13,7 @@
             <RowDefinition Height="Auto" />
             <RowDefinition Height="*" />
         </Grid.RowDefinitions>
-        <TextBlock Style="{StaticResource TitleTextBlockStyle}" Text="About" />
-        <TextBlock Grid.Row="1" Text="This is the About page" />
+        <TextBlock x:Uid="InvestingPage/TitleText" Style="{StaticResource TitleTextBlockStyle}" />
+        <TextBlock x:Uid="InvestingPage/DescriptionText" Grid.Row="1" />
     </Grid>
 </Page>

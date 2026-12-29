@@ -13,7 +13,7 @@
             <RowDefinition Height="Auto" />
             <RowDefinition Height="*" />
         </Grid.RowDefinitions>
-        <TextBlock Style="{StaticResource TitleTextBlockStyle}" Text="Settings" />
-        <TextBlock Grid.Row="1" Text="This is the Settings page" />
+        <TextBlock x:Uid="SettingsPage/TitleText" Style="{StaticResource TitleTextBlockStyle}" />
+        <TextBlock x:Uid="SettingsPage/DescriptionText" Grid.Row="1" />
     </Grid>
 </Page>
