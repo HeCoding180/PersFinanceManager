@@ -1,12 +1,12 @@
 using Microsoft.UI.Windowing;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
-using PersFinanceManager.Pages;
+using PersFinanceManager.UI.Pages;
 
 // To learn more about WinUI, the WinUI project structure,
 // and more about our project templates, see: http://aka.ms/winui-project-info.
 
-namespace PersFinanceManager
+namespace PersFinanceManager.UI.Windows
 {
     public sealed partial class MainWindow : Window
     {
