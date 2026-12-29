@@ -6,14 +6,19 @@
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:local="using:PersFinanceManager.UI.Pages"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:toolkit="using:CommunityToolkit.WinUI.Controls"
     mc:Ignorable="d">
 
-    <Grid Padding="24,16,24,16" RowSpacing="24">
+    <Grid Padding="0,16,0,0" RowSpacing="24">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
             <RowDefinition Height="*" />
         </Grid.RowDefinitions>
-        <TextBlock x:Uid="SettingsPage/TitleText" Style="{StaticResource TitleTextBlockStyle}" />
-        <TextBlock x:Uid="SettingsPage/DescriptionText" Grid.Row="1" />
+        <TextBlock x:Uid="SettingsPage/TitleText" Margin="24,0,24,0" Style="{StaticResource TitleTextBlockStyle}" />
+        <ScrollViewer Grid.Row="1" Padding="24,0,24,16">
+            <StackPanel Spacing="4">
+                <toolkit:SettingsCard x:Uid="SettingsPage/DescriptionCard" />
+            </StackPanel>
+        </ScrollViewer>
     </Grid>
 </Page>

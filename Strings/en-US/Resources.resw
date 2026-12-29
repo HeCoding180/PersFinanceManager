@@ -171,7 +171,7 @@
   <data name="SavingsPage.TitleText.Text" xml:space="preserve">
     <value>Savings</value>
   </data>
-  <data name="SettingsPage.DescriptionText.Text" xml:space="preserve">
+  <data name="SettingsPage.DescriptionCard.Header" xml:space="preserve">
     <value>This is the Settings page</value>
   </data>
   <data name="SettingsPage.TitleText.Text" xml:space="preserve">
