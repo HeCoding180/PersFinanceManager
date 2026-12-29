@@ -14,6 +14,9 @@ namespace PersFinanceManager.UI.Windows
         {
             InitializeComponent();
 
+            // Use the localized title bar text for the window title (task bar, Alt+Tab) as well.
+            Title = AppTitleBar.Title;
+
             ExtendsContentIntoTitleBar = true;
             SetTitleBar(AppTitleBar);
             AppWindow.TitleBar.PreferredHeightOption = TitleBarHeightOption.Tall;
@@ -40,11 +43,17 @@ namespace PersFinanceManager.UI.Windows
             {
                 switch (item.Tag)
                 {
-                    case "home":
-                        NavFrame.Navigate(typeof(HomePage));
+                    case "PersonalData":
+                        NavFrame.Navigate(typeof(PersonalDataPage));
                         break;
-                    case "about":
-                        NavFrame.Navigate(typeof(AboutPage));
+                    case "Expenses":
+                        NavFrame.Navigate(typeof(ExpensesPage));
+                        break;
+                    case "Savings":
+                        NavFrame.Navigate(typeof(SavingsPage));
+                        break;
+                    case "Investing":
+                        NavFrame.Navigate(typeof(InvestingPage));
                         break;
                     default:
                         throw new InvalidOperationException($"Unknown navigation item tag: {item.Tag}");

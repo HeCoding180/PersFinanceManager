@@ -117,6 +117,12 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
+  <data name="ExpensesPage.DescriptionText.Text" xml:space="preserve">
+    <value>This is the Expenses page</value>
+  </data>
+  <data name="ExpensesPage.TitleText.Text" xml:space="preserve">
+    <value>Expenses</value>
+  </data>
   <data name="Generic.Cancel" xml:space="preserve">
     <value>Cancel</value>
   </data>
@@ -131,6 +137,45 @@
   </data>
   <data name="Generic.Yes" xml:space="preserve">
     <value>Yes</value>
+  </data>
+  <data name="InvestingPage.DescriptionText.Text" xml:space="preserve">
+    <value>This is the Investing page</value>
+  </data>
+  <data name="InvestingPage.TitleText.Text" xml:space="preserve">
+    <value>Investing</value>
+  </data>
+  <data name="MainWindow.AppTitleBar.Title" xml:space="preserve">
+    <value>Personal Finance Manager</value>
+  </data>
+  <data name="MainWindow.ExpensesItem.Content" xml:space="preserve">
+    <value>Expenses</value>
+  </data>
+  <data name="MainWindow.InvestingItem.Content" xml:space="preserve">
+    <value>Investing</value>
+  </data>
+  <data name="MainWindow.PersonalDataItem.Content" xml:space="preserve">
+    <value>Personal Data</value>
+  </data>
+  <data name="MainWindow.SavingsItem.Content" xml:space="preserve">
+    <value>Savings</value>
+  </data>
+  <data name="PersonalDataPage.DescriptionText.Text" xml:space="preserve">
+    <value>This is the Personal Data page</value>
+  </data>
+  <data name="PersonalDataPage.TitleText.Text" xml:space="preserve">
+    <value>Personal Data</value>
+  </data>
+  <data name="SavingsPage.DescriptionText.Text" xml:space="preserve">
+    <value>This is the Savings page</value>
+  </data>
+  <data name="SavingsPage.TitleText.Text" xml:space="preserve">
+    <value>Savings</value>
+  </data>
+  <data name="SettingsPage.DescriptionText.Text" xml:space="preserve">
+    <value>This is the Settings page</value>
+  </data>
+  <data name="SettingsPage.TitleText.Text" xml:space="preserve">
+    <value>Settings</value>
   </data>
   <data name="Words.Day.Plural" xml:space="preserve">
     <value>Days</value>
