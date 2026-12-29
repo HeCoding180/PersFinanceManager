@@ -3,12 +3,20 @@
   "WorkspaceRootPath": "C:\\Users\\timow\\source\\repos\\PersFinanceManager\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{1DBF9B29-C5D6-43E5-9331-07309030C160}|PersFinanceManager.csproj|c:\\users\\timow\\source\\repos\\persfinancemanager\\mainwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
-      "RelativeMoniker": "D:0:0:{1DBF9B29-C5D6-43E5-9331-07309030C160}|PersFinanceManager.csproj|solutionrelative:mainwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+      "AbsoluteMoniker": "D:0:0:{23C8741E-854E-F083-6C7C-D8CF2E8DDE4F}|PersFinanceManager.csproj|c:\\users\\timow\\source\\repos\\persfinancemanager\\resources\\resourcemanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{23C8741E-854E-F083-6C7C-D8CF2E8DDE4F}|PersFinanceManager.csproj|solutionrelative:resources\\resourcemanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{1DBF9B29-C5D6-43E5-9331-07309030C160}|PersFinanceManager.csproj|c:\\users\\timow\\source\\repos\\persfinancemanager\\mainwindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{1DBF9B29-C5D6-43E5-9331-07309030C160}|PersFinanceManager.csproj|solutionrelative:mainwindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{23C8741E-854E-F083-6C7C-D8CF2E8DDE4F}|PersFinanceManager.csproj|c:\\users\\timow\\source\\repos\\persfinancemanager\\strings\\en-us\\resources.resw||{81828910-B8B3-4D2B-99A3-067027C180C1}",
+      "RelativeMoniker": "D:0:0:{23C8741E-854E-F083-6C7C-D8CF2E8DDE4F}|PersFinanceManager.csproj|solutionrelative:strings\\en-us\\resources.resw||{81828910-B8B3-4D2B-99A3-067027C180C1}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{23C8741E-854E-F083-6C7C-D8CF2E8DDE4F}|PersFinanceManager.csproj|c:\\users\\timow\\source\\repos\\persfinancemanager\\mainwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{23C8741E-854E-F083-6C7C-D8CF2E8DDE4F}|PersFinanceManager.csproj|solutionrelative:mainwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{23C8741E-854E-F083-6C7C-D8CF2E8DDE4F}|PersFinanceManager.csproj|c:\\users\\timow\\source\\repos\\persfinancemanager\\mainwindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{23C8741E-854E-F083-6C7C-D8CF2E8DDE4F}|PersFinanceManager.csproj|solutionrelative:mainwindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -18,7 +26,7 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 2,
+          "SelectedChildIndex": 1,
           "Children": [
             {
               "$type": "Bookmark",
@@ -26,7 +34,34 @@
             },
             {
               "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "ResourceManager.cs",
+              "DocumentMoniker": "C:\\Users\\timow\\source\\repos\\PersFinanceManager\\Resources\\ResourceManager.cs",
+              "RelativeDocumentMoniker": "Resources\\ResourceManager.cs",
+              "ToolTip": "C:\\Users\\timow\\source\\repos\\PersFinanceManager\\Resources\\ResourceManager.cs",
+              "RelativeToolTip": "Resources\\ResourceManager.cs",
+              "ViewState": "AgIAABgAAAAAAAAAAAAowCYAAAAnAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-29T22:20:51.428Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
               "DocumentIndex": 1,
+              "Title": "Resources.resw",
+              "DocumentMoniker": "C:\\Users\\timow\\source\\repos\\PersFinanceManager\\Strings\\en-US\\Resources.resw",
+              "RelativeDocumentMoniker": "Strings\\en-US\\Resources.resw",
+              "ToolTip": "C:\\Users\\timow\\source\\repos\\PersFinanceManager\\Strings\\en-US\\Resources.resw",
+              "RelativeToolTip": "Strings\\en-US\\Resources.resw",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001005|",
+              "WhenOpened": "2026-12-29T22:15:05.8Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
               "Title": "MainWindow.xaml.cs",
               "DocumentMoniker": "C:\\Users\\timow\\source\\repos\\PersFinanceManager\\MainWindow.xaml.cs",
               "RelativeDocumentMoniker": "MainWindow.xaml.cs",
@@ -35,18 +70,17 @@
               "ViewState": "AgIAAAYAAAAAAAAAAAAAABIAAABRAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-29T22:01:49.159Z",
-              "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 0,
+              "DocumentIndex": 2,
               "Title": "MainWindow.xaml",
               "DocumentMoniker": "C:\\Users\\timow\\source\\repos\\PersFinanceManager\\MainWindow.xaml",
               "RelativeDocumentMoniker": "MainWindow.xaml",
               "ToolTip": "C:\\Users\\timow\\source\\repos\\PersFinanceManager\\MainWindow.xaml",
               "RelativeToolTip": "MainWindow.xaml",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAACgAAAAiAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACQAAAAtAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
               "WhenOpened": "2026-12-29T22:01:48.184Z",
               "EditorCaption": "",
