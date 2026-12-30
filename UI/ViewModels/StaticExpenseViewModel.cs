@@ -15,12 +15,18 @@ namespace PersFinanceManager.UI.ViewModels
         private readonly StaticExpensesViewModel _owner;
         private readonly ExpenseCategoryOptions _categories;
 
+        /// <summary>
+        /// The displayed color depends on the size of the expense, so it is not saved.
+        /// </summary>
+        private readonly int _savedColorIndex;
+
         public StaticExpenseViewModel(
             StaticExpense expense, ExpenseCategoryOptions categories, StaticExpensesViewModel owner, IDialogService dialogs)
             : base(expense, owner, dialogs)
         {
             _owner = owner;
             _categories = categories;
+            _savedColorIndex = expense.ColorIndex;
 
             CategoryIndex = categories.GetIndex(expense.CategoryId);
 
@@ -32,6 +38,11 @@ namespace PersFinanceManager.UI.ViewModels
         }
 
         //   ---   Properties   ---
+
+        /// <remarks>
+        /// The expenses are ordered by size.
+        /// </remarks>
+        public override bool IsMovable => false;
 
         /// <summary>
         /// Gets the categories to choose from. The first one stands for no category.
@@ -71,7 +82,7 @@ namespace PersFinanceManager.UI.ViewModels
                 Amount = ToAmount(Amount),
                 PeriodCount = SelectedPeriodCount,
                 PeriodUnit = SelectedPeriodUnit,
-                ColorIndex = ColorIndex,
+                ColorIndex = _savedColorIndex,
                 SortOrder = SortOrder,
                 CategoryId = _categories.GetId(CategoryIndex),
                 DueDate = DueDate is DateTimeOffset dueDate ? DateOnly.FromDateTime(dueDate.DateTime) : null

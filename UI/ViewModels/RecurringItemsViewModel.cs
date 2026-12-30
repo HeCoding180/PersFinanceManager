@@ -1,6 +1,7 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using PersFinanceManager.Models;
+using PersFinanceManager.Resources;
 using PersFinanceManager.UI.Formatting;
 using System.Collections.ObjectModel;
 
@@ -11,10 +12,22 @@ namespace PersFinanceManager.UI.ViewModels
     /// </summary>
     public abstract partial class RecurringItemsViewModel : DatabaseViewModel
     {
+        /// <summary>
+        /// Ids of the items that are combined in the last part of <see cref="Breakdown"/>, starting with the largest one.
+        /// </summary>
+        private List<Guid> _combinedIds = [];
+
         protected RecurringItemsViewModel()
         {
             UpdateTotals();
         }
+
+        //   ---   Events   ---
+
+        /// <summary>
+        /// Raised with the item that changed its position because the user changed its size.
+        /// </summary>
+        public event EventHandler<RecurringItemViewModel>? ItemMoved;
 
         //   ---   Properties   ---
 
@@ -42,19 +55,33 @@ namespace PersFinanceManager.UI.ViewModels
         public partial bool IsBreakdownVisible { get; private set; }
 
         /// <summary>
+        /// Gets whether the items are ordered by size, starting with the largest one.
+        /// </summary>
+        private bool IsSortedBySize => ColorLimit is not null;
+
+        /// <summary>
+        /// Gets or sets the item that had the keyboard focus last.
+        /// </summary>
+        public RecurringItemViewModel? FocusedItem { get; set; }
+
+        /// <summary>
         /// Gets or sets the item at the top of the visible area, or <see langword="null"/>
         /// while the page is scrolled to the top and the overview of all items is displayed.
         /// </summary>
         [ObservableProperty]
-        [NotifyPropertyChangedFor(nameof(CurrentItemId))]
+        [NotifyPropertyChangedFor(nameof(CurrentPartId))]
         [NotifyPropertyChangedFor(nameof(IsOverviewCompact))]
         [NotifyPropertyChangedFor(nameof(IsOverviewExpanded))]
         public partial RecurringItemViewModel? CurrentItem { get; set; }
 
         /// <summary>
-        /// Gets the id of <see cref="CurrentItem"/> or <see cref="Guid.Empty"/> if there is none.
+        /// Gets the id of the part of <see cref="Breakdown"/> that contains <see cref="CurrentItem"/>,
+        /// or <see cref="Guid.Empty"/> if there is no current item.
         /// </summary>
-        public Guid CurrentItemId => CurrentItem?.Id ?? Guid.Empty;
+        public Guid CurrentPartId
+            => CurrentItem is null ? Guid.Empty
+                : _combinedIds.Contains(CurrentItem.Id) ? _combinedIds[0]
+                : CurrentItem.Id;
 
         public bool IsOverviewCompact => CurrentItem is not null;
 
@@ -64,6 +91,12 @@ namespace PersFinanceManager.UI.ViewModels
         /// Gets the sign of the balance the items are expected to have: 1 for incomes, -1 for expenses.
         /// </summary>
         protected abstract int BalanceSign { get; }
+
+        /// <summary>
+        /// Gets how many of the largest items have their own color, or <see langword="null"/> if all of them do.
+        /// If there is a limit, the items are ordered by size and the remaining ones are combined in the breakdown.
+        /// </summary>
+        protected virtual int? ColorLimit => null;
 
         //   ---   Public Methods   ---
 
@@ -111,13 +144,14 @@ namespace PersFinanceManager.UI.ViewModels
 
             RecurringItemViewModel? item = await CreateItemAsync(
                 ColorSelector.GetNextColorIndex(Items.Select(existing => existing.ColorIndex)),
-                Items.Count == 0 ? 0 : Items[^1].SortOrder + 1);
+                Items.Count == 0 ? 0 : Items.Max(existing => existing.SortOrder) + 1);
 
             // The database could have been changed while the dialog was open.
             if (item is null || loadAttempt != LoadAttempt)
                 return;
 
             AddItem(item);
+            SortItems();
             Refresh();
             await RunDatabaseOperationAsync(() => SaveItemsAsync(item));
         }
@@ -173,6 +207,7 @@ namespace PersFinanceManager.UI.ViewModels
                 foreach (RecurringItemViewModel item in items)
                     AddItem(item);
 
+                SortItems();
                 Refresh();
             };
         }
@@ -185,12 +220,53 @@ namespace PersFinanceManager.UI.ViewModels
             Items.Add(item);
         }
 
+        /// <remarks>
+        /// Only moves the other items around <see cref="FocusedItem"/>, as a moved item loses the keyboard focus.
+        /// </remarks>
+        private void SortItems()
+        {
+            if (!IsSortedBySize)
+                return;
+
+            List<RecurringItemViewModel> sorted =
+                [.. Items.OrderByDescending(item => Math.Abs(item.ToModel().GetYearlyBalance()))];
+
+            for (int i = 0; i < sorted.Count; i++)
+            {
+                int index = Items.IndexOf(sorted[i]);
+
+                if (index != i && sorted[i] != FocusedItem)
+                {
+                    Items.Move(index, i);
+                    continue;
+                }
+
+                for (; index > i; index--)
+                    Items.Move(index - 1, index);
+            }
+        }
+
         private async void Item_Changed(object? sender, EventArgs e)
         {
             UpdateTotals();
 
-            if (sender is RecurringItemViewModel item)
-                await RunDatabaseOperationAsync(() => SaveItemsAsync(item));
+            if (sender is not RecurringItemViewModel item)
+                return;
+
+            Task save = RunDatabaseOperationAsync(() => SaveItemsAsync(item));
+
+            // Let the control that changed the value finish first, as it could be removed and added again.
+            await Task.Yield();
+            int previousIndex = Items.IndexOf(item);
+            SortItems();
+
+            if (Items.IndexOf(item) != previousIndex)
+            {
+                Refresh();
+                ItemMoved?.Invoke(this, item);
+            }
+
+            await save;
         }
 
         private void Refresh()
@@ -215,20 +291,56 @@ namespace PersFinanceManager.UI.ViewModels
 
             // An income with more deductions than income can't be displayed as a part of the total.
             List<RecurringItem> parts = [.. items.Where(item => Math.Sign(item.GetYearlyBalance()) == BalanceSign)];
-            decimal partsTotal = parts.Sum(item => item.GetYearlyBalance());
 
-            Breakdown = parts
-                .Select(item => new BreakdownItem(
-                    item.Id,
-                    item.Name,
-                    item.ColorIndex,
-                    (double)(item.GetYearlyBalance() / partsTotal),
-                    item.GetYearlyBalance() / TimeUnitExtensions.MONTHS_PER_YEAR,
-                    item.GetYearlyBalance()))
-                .ToList();
+            if (ColorLimit is int limit)
+            {
+                parts = [.. parts.OrderByDescending(item => Math.Abs(item.GetYearlyBalance()))];
+                UpdateColors([.. parts.Take(limit).Select(item => item.Id)]);
+                _combinedIds = [.. parts.Skip(limit).Select(item => item.Id)];
+            }
+
+            Breakdown = CreateBreakdown(parts);
+            OnPropertyChanged(nameof(CurrentPartId));
 
             IsBreakdownVisible = Items.Count > 1 && Breakdown.Count > 0;
             OnTotalsUpdated();
+        }
+
+        /// <summary>
+        /// Assigns the colors in their defined order, as neighboring ones are easy to distinguish.
+        /// </summary>
+        /// <param name="coloredIds">Ids of the items that have their own color, starting with the largest one.</param>
+        private void UpdateColors(List<Guid> coloredIds)
+        {
+            foreach (RecurringItemViewModel item in Items)
+                item.ColorIndex = coloredIds.IndexOf(item.Id) is int index and >= 0 ? index : BreakdownItem.NO_COLOR_INDEX;
+        }
+
+        private List<BreakdownItem> CreateBreakdown(List<RecurringItem> parts)
+        {
+            decimal total = parts.Sum(item => item.GetYearlyBalance());
+            Dictionary<Guid, int> colors = Items.ToDictionary(item => item.Id, item => item.ColorIndex);
+
+            List<BreakdownItem> breakdown = parts
+                .Where(item => !_combinedIds.Contains(item.Id))
+                .Select(item => CreatePart(item.Id, item.Name, colors[item.Id], item.GetYearlyBalance()))
+                .ToList();
+
+            // Uses the id of the largest combined item, so clicking this part jumps to the first one of them.
+            if (_combinedIds.Count > 0)
+            {
+                breakdown.Add(CreatePart(
+                    _combinedIds[0],
+                    ResourceManager.GetGenericString("Other"),
+                    BreakdownItem.NO_COLOR_INDEX,
+                    parts.Where(item => _combinedIds.Contains(item.Id)).Sum(item => item.GetYearlyBalance())));
+            }
+
+            return breakdown;
+
+            BreakdownItem CreatePart(Guid id, string name, int colorIndex, decimal yearlyBalance)
+                => new(id, name, colorIndex, (double)(yearlyBalance / total),
+                    yearlyBalance / TimeUnitExtensions.MONTHS_PER_YEAR, yearlyBalance);
         }
     }
 }

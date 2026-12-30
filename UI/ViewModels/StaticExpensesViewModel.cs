@@ -1,3 +1,4 @@
+using PersFinanceManager.Configuration;
 using PersFinanceManager.Database;
 using PersFinanceManager.Models;
 using PersFinanceManager.UI.Dialogs;
@@ -12,6 +13,9 @@ namespace PersFinanceManager.UI.ViewModels
         private ExpenseCategoryOptions _categories = new([]);
 
         protected override int BalanceSign => -1;
+
+        protected override int? ColorLimit
+            => Math.Clamp(ConfigManager.Config.ColoredExpenseCount, 0, Enum.GetValues<ItemColor>().Length);
 
         //   ---   Public Methods   ---
 

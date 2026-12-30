@@ -366,8 +366,17 @@
   <data name="ExpenseSettingsPage.CategoriesTitleText.Text" xml:space="preserve">
     <value>Categories</value>
   </data>
+  <data name="ExpenseSettingsPage.ColorCountCard.Description" xml:space="preserve">
+    <value>The largest expenses are colored, all others are combined as Other</value>
+  </data>
+  <data name="ExpenseSettingsPage.ColorCountCard.Header" xml:space="preserve">
+    <value>Expenses with their own color</value>
+  </data>
   <data name="ExpenseSettingsPage.ErrorBar.Title" xml:space="preserve">
     <value>The categories could not be loaded or saved</value>
+  </data>
+  <data name="ExpenseSettingsPage.StaticTitleText.Text" xml:space="preserve">
+    <value>Static expenses</value>
   </data>
   <data name="ExpensesPage.ErrorBar.Title" xml:space="preserve">
     <value>The expenses could not be loaded or saved</value>
@@ -479,6 +488,9 @@
   </data>
   <data name="Generic.OptionsButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
     <value>Options</value>
+  </data>
+  <data name="Generic.Other" xml:space="preserve">
+    <value>Other</value>
   </data>
   <data name="Generic.PercentItem.Content" xml:space="preserve">
     <value>%</value>
@@ -664,7 +676,7 @@
     <value>Savings</value>
   </data>
   <data name="SettingsPage.ExpensesCard.Description" xml:space="preserve">
-    <value>Categories</value>
+    <value>Colors, categories</value>
   </data>
   <data name="SettingsPage.ExpensesCard.Header" xml:space="preserve">
     <value>Expenses</value>

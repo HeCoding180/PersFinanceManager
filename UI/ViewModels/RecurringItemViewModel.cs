@@ -55,7 +55,16 @@ namespace PersFinanceManager.UI.ViewModels
 
         public Guid Id { get; }
 
-        public int ColorIndex { get; }
+        /// <summary>
+        /// Gets or sets the index of the displayed color. Set by the list if it depends on the size of the item.
+        /// </summary>
+        [ObservableProperty]
+        public partial int ColorIndex { get; set; }
+
+        /// <summary>
+        /// Gets whether the user can change the position in the list.
+        /// </summary>
+        public virtual bool IsMovable => true;
 
         /// <summary>
         /// Gets or sets the position in the list. Set by the list, which also saves it.

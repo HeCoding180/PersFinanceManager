@@ -3,8 +3,11 @@ using Microsoft.UI.Dispatching;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Input;
+using Microsoft.UI.Xaml.Media;
+using Microsoft.UI.Xaml.Media.Animation;
 using PersFinanceManager.UI.ViewModels;
 using System.Collections.Specialized;
+using global::Windows.UI.ViewManagement;
 
 namespace PersFinanceManager.UI.Controls
 {
@@ -52,9 +55,35 @@ namespace PersFinanceManager.UI.Controls
         private double _jumpOffset;
         private bool _isJumping;
 
+        /// <summary>
+        /// If the view isn't scrolled for this long, the scrolling is completed or wasn't necessary.
+        /// </summary>
+        private static readonly TimeSpan _scrollTimeout = TimeSpan.FromMilliseconds(150);
+
+        private static readonly TimeSpan _highlightDuration = TimeSpan.FromMilliseconds(900);
+
+        /// <summary>
+        /// The user can turn off animations in the Windows settings.
+        /// </summary>
+        private readonly bool _areAnimationsEnabled = new UISettings().AnimationsEnabled;
+
+        private readonly DispatcherQueueTimer _highlightTimer;
+
+        /// <summary>
+        /// The item to highlight as soon as the scrolling is completed.
+        /// </summary>
+        private RecurringItemViewModel? _highlightTarget;
+
+        private Storyboard? _highlightStoryboard;
+
         public RecurringItemsView()
         {
             InitializeComponent();
+
+            _highlightTimer = DispatcherQueue.CreateTimer();
+            _highlightTimer.Interval = _scrollTimeout;
+            _highlightTimer.IsRepeating = false;
+            _highlightTimer.Tick += (_, _) => ShowHighlight();
         }
 
         //   ---   Properties   ---
@@ -115,10 +144,16 @@ namespace PersFinanceManager.UI.Controls
         private void OnViewModelChanged(DependencyPropertyChangedEventArgs e)
         {
             if (e.OldValue is RecurringItemsViewModel oldViewModel)
+            {
                 oldViewModel.Items.CollectionChanged -= Items_CollectionChanged;
+                oldViewModel.ItemMoved -= ViewModel_ItemMoved;
+            }
 
             if (e.NewValue is RecurringItemsViewModel newViewModel)
+            {
                 newViewModel.Items.CollectionChanged += Items_CollectionChanged;
+                newViewModel.ItemMoved += ViewModel_ItemMoved;
+            }
         }
 
         /// <remarks>
@@ -127,10 +162,41 @@ namespace PersFinanceManager.UI.Controls
         private void Items_CollectionChanged(object? sender, NotifyCollectionChangedEventArgs e)
             => DispatcherQueue.TryEnqueue(DispatcherQueuePriority.Low, UpdateCurrentItem);
 
+        /// <summary>
+        /// Keeps the moved item in view, so the user doesn't lose track of it.
+        /// </summary>
+        private void ViewModel_ItemMoved(object? sender, RecurringItemViewModel item)
+            => DispatcherQueue.TryEnqueue(DispatcherQueuePriority.Low, () =>
+            {
+                ItemsList.UpdateLayout();
+                (ItemsList.ContainerFromItem(item) as UIElement)?.StartBringIntoView();
+                HighlightAfterScrolling(item);
+            });
+
+        private void ItemsList_GotFocus(object sender, RoutedEventArgs e)
+        {
+            DependencyObject? element = e.OriginalSource as DependencyObject;
+
+            while (element is not null && element != ItemsList)
+            {
+                if (ViewModel is not null && ItemsList.ItemFromContainer(element) is RecurringItemViewModel item)
+                {
+                    ViewModel.FocusedItem = item;
+                    return;
+                }
+
+                element = VisualTreeHelper.GetParent(element);
+            }
+        }
+
         private void PageScrollViewer_ViewChanged(object? sender, ScrollViewerViewChangedEventArgs e)
         {
             if (!e.IsIntermediate)
                 _isJumping = false;
+
+            // Wait until the scrolling is completed.
+            if (_highlightTarget is not null)
+                _highlightTimer.Start();
 
             UpdateCurrentItem();
         }
@@ -190,6 +256,71 @@ namespace PersFinanceManager.UI.Controls
                 && PageScrollViewer.ChangeView(null, _jumpOffset, null);
 
             UpdateCurrentItem();
+            HighlightAfterScrolling(item);
+        }
+
+        private void HighlightAfterScrolling(RecurringItemViewModel item)
+        {
+            _highlightTarget = item;
+            _highlightTimer.Start();
+        }
+
+        /// <summary>
+        /// Flashes the border of the item once, so it is clearly visible which one the view jumped to.
+        /// </summary>
+        private void ShowHighlight()
+        {
+            RecurringItemViewModel? item = _highlightTarget;
+            _highlightTarget = null;
+
+            // The item could have been deleted in the meantime.
+            if (item is null || ItemsList.ContainerFromItem(item) is not FrameworkElement container)
+                return;
+
+            _highlightStoryboard?.Stop();
+
+            // The container includes the space below the item.
+            HighlightBorder.Margin = new Thickness(0, GetTop(item, ItemsList), 0, 0);
+            HighlightBorder.Height = Math.Max(0, container.ActualHeight - SPACING);
+            HighlightBorder.Visibility = Visibility.Visible;
+
+            Storyboard storyboard = new() { Children = { CreateHighlightAnimation() } };
+            storyboard.Completed += (_, _) =>
+            {
+                if (storyboard == _highlightStoryboard)
+                    HighlightBorder.Visibility = Visibility.Collapsed;
+            };
+
+            _highlightStoryboard = storyboard;
+            storyboard.Begin();
+        }
+
+        private DoubleAnimationUsingKeyFrames CreateHighlightAnimation()
+        {
+            DoubleAnimationUsingKeyFrames animation = new() { Duration = _highlightDuration };
+
+            if (_areAnimationsEnabled)
+            {
+                double[] opacities = [0, 1, 1, 0];
+
+                for (int i = 0; i < opacities.Length; i++)
+                {
+                    animation.KeyFrames.Add(new LinearDoubleKeyFrame
+                    {
+                        KeyTime = KeyTime.FromTimeSpan(_highlightDuration * i / (opacities.Length - 1)),
+                        Value = opacities[i]
+                    });
+                }
+            }
+            else
+            {
+                // Only show the border for a moment without fading.
+                animation.KeyFrames.Add(new DiscreteDoubleKeyFrame { KeyTime = KeyTime.FromTimeSpan(TimeSpan.Zero), Value = 1 });
+            }
+
+            Storyboard.SetTarget(animation, HighlightBorder);
+            Storyboard.SetTargetProperty(animation, nameof(Opacity));
+            return animation;
         }
 
         private void UpdateCurrentItem()
