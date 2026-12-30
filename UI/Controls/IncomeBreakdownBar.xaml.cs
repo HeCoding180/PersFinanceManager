@@ -11,6 +11,7 @@ namespace PersFinanceManager.UI.Controls
 {
     /// <summary>
     /// Bar with a colored section for every source of income. Hovering over a section shows its details.
+    /// Clicking it raises <see cref="SectionClicked"/>.
     /// </summary>
     public sealed partial class IncomeBreakdownBar : UserControl
     {
@@ -23,9 +24,18 @@ namespace PersFinanceManager.UI.Controls
 
         private const double HIGHLIGHT_OPACITY = 0.25;
 
+        /// <summary>
+        /// Opacity of all other sections while one is selected.
+        /// </summary>
+        private const double UNSELECTED_OPACITY = 0.35;
+
         public static readonly DependencyProperty ItemsProperty = DependencyProperty.Register(
             nameof(Items), typeof(IReadOnlyList<IncomeBreakdownItem>), typeof(IncomeBreakdownBar),
             new PropertyMetadata(null, (sender, _) => ((IncomeBreakdownBar)sender).UpdateSections()));
+
+        public static readonly DependencyProperty SelectedIdProperty = DependencyProperty.Register(
+            nameof(SelectedId), typeof(Guid), typeof(IncomeBreakdownBar),
+            new PropertyMetadata(Guid.Empty, (sender, _) => ((IncomeBreakdownBar)sender).UpdateSelection()));
 
         public IncomeBreakdownBar()
         {
@@ -34,12 +44,26 @@ namespace PersFinanceManager.UI.Controls
         }
 
         /// <summary>
+        /// Raised with the id of the income stream when the user clicks its section.
+        /// </summary>
+        public event EventHandler<Guid>? SectionClicked;
+
+        /// <summary>
         /// Gets or sets the sources of income, displayed from left to right.
         /// </summary>
         public IReadOnlyList<IncomeBreakdownItem>? Items
         {
             get => (IReadOnlyList<IncomeBreakdownItem>?)GetValue(ItemsProperty);
             set => SetValue(ItemsProperty, value);
+        }
+
+        /// <summary>
+        /// Gets or sets the id of the income stream to emphasize, or <see cref="Guid.Empty"/> to display all of them equally.
+        /// </summary>
+        public Guid SelectedId
+        {
+            get => (Guid)GetValue(SelectedIdProperty);
+            set => SetValue(SelectedIdProperty, value);
         }
 
         private void UpdateSections()
@@ -64,6 +88,14 @@ namespace PersFinanceManager.UI.Controls
                 Grid.SetColumn(section, i);
                 SectionsGrid.Children.Add(section);
             }
+
+            UpdateSelection();
+        }
+
+        private void UpdateSelection()
+        {
+            foreach (FrameworkElement section in SectionsGrid.Children.Cast<FrameworkElement>())
+                section.Opacity = SelectedId == Guid.Empty || SelectedId.Equals(section.Tag) ? 1 : UNSELECTED_OPACITY;
         }
 
         private Border CreateSection(IncomeBreakdownItem item, CornerRadius cornerRadius)
@@ -79,7 +111,8 @@ namespace PersFinanceManager.UI.Controls
             {
                 Background = IncomeColors.CreateBrush(item.ColorIndex, ActualTheme),
                 CornerRadius = cornerRadius,
-                Child = highlight
+                Child = highlight,
+                Tag = item.IncomeStreamId
             };
 
             ToolTip toolTip = new() { Content = CreateDetails(item), Placement = PlacementMode.Top };
@@ -92,6 +125,7 @@ namespace PersFinanceManager.UI.Controls
                 toolTip.IsOpen = true;
             };
 
+            section.Tapped += (_, _) => SectionClicked?.Invoke(this, item.IncomeStreamId);
             section.PointerExited += (_, _) => EndHover();
             section.PointerCanceled += (_, _) => EndHover();
             section.Unloaded += (_, _) => EndHover();

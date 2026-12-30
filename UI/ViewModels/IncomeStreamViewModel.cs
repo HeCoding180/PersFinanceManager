@@ -4,6 +4,7 @@ using PersFinanceManager.Configuration;
 using PersFinanceManager.Models;
 using PersFinanceManager.Resources;
 using PersFinanceManager.UI.Dialogs;
+using PersFinanceManager.UI.Formatting;
 using System.Collections.ObjectModel;
 
 namespace PersFinanceManager.UI.ViewModels
@@ -108,6 +109,17 @@ namespace PersFinanceManager.UI.ViewModels
         public IReadOnlyList<TimeUnitOption> TimeUnits { get; }
 
         public ObservableCollection<DeductionViewModel> Deductions { get; } = [];
+
+        /// <summary>
+        /// Gets the monthly income after deductions.
+        /// </summary>
+        public string MonthlyIncome
+            => AmountFormatter.Format(ToModel().GetYearlyNet() / TimeUnitExtensions.MONTHS_PER_YEAR);
+
+        /// <summary>
+        /// Gets the yearly income after deductions.
+        /// </summary>
+        public string YearlyIncome => AmountFormatter.Format(ToModel().GetYearlyNet());
 
         //   ---   Public Methods   ---
 
@@ -222,6 +234,15 @@ namespace PersFinanceManager.UI.ViewModels
 
         partial void OnTimeUnitIndexChanged(int value) => NotifyChanged();
 
-        private void NotifyChanged() => Changed?.Invoke(this, EventArgs.Empty);
+        private void NotifyChanged()
+        {
+            // The values are still being set by the constructor before.
+            if (!_isInitialized)
+                return;
+
+            OnPropertyChanged(nameof(MonthlyIncome));
+            OnPropertyChanged(nameof(YearlyIncome));
+            Changed?.Invoke(this, EventArgs.Empty);
+        }
     }
 }

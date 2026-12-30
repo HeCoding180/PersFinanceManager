@@ -9,7 +9,7 @@ using System.Collections.ObjectModel;
 namespace PersFinanceManager.UI.ViewModels
 {
     /// <summary>
-    /// View model of the income streams card. Every change is saved immediately.
+    /// View model of the income streams page. Every change is saved immediately.
     /// </summary>
     public sealed partial class IncomeStreamsViewModel : ObservableObject
     {
@@ -56,6 +56,25 @@ namespace PersFinanceManager.UI.ViewModels
 
         [ObservableProperty]
         public partial bool IsBreakdownVisible { get; private set; }
+
+        /// <summary>
+        /// Gets or sets the income stream at the top of the visible area, or <see langword="null"/>
+        /// while the page is scrolled to the top and the overview of all income streams is displayed.
+        /// </summary>
+        [ObservableProperty]
+        [NotifyPropertyChangedFor(nameof(CurrentStreamId))]
+        [NotifyPropertyChangedFor(nameof(IsOverviewCompact))]
+        [NotifyPropertyChangedFor(nameof(IsOverviewExpanded))]
+        public partial IncomeStreamViewModel? CurrentStream { get; set; }
+
+        /// <summary>
+        /// Gets the id of <see cref="CurrentStream"/> or <see cref="Guid.Empty"/> if there is none.
+        /// </summary>
+        public Guid CurrentStreamId => CurrentStream?.Id ?? Guid.Empty;
+
+        public bool IsOverviewCompact => CurrentStream is not null;
+
+        public bool IsOverviewExpanded => CurrentStream is null;
 
         [ObservableProperty]
         public partial bool IsErrorOpen { get; set; }
@@ -204,6 +223,9 @@ namespace PersFinanceManager.UI.ViewModels
 
         private void Refresh()
         {
+            if (CurrentStream is not null && !Streams.Contains(CurrentStream))
+                CurrentStream = null;
+
             UpdateTotals();
 
             foreach (IncomeStreamViewModel stream in Streams)
@@ -224,6 +246,7 @@ namespace PersFinanceManager.UI.ViewModels
 
             Breakdown = sources
                 .Select(stream => new IncomeBreakdownItem(
+                    stream.Id,
                     stream.Name,
                     stream.ColorIndex,
                     (double)(stream.GetYearlyNet() / sourcesTotal),
