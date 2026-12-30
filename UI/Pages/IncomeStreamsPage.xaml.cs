@@ -74,9 +74,12 @@ namespace PersFinanceManager.UI.Pages
 
         private void Overview_SizeChanged(object sender, SizeChangedEventArgs e)
         {
-            // The space must not change with the compact version, as this would change the scroll position.
-            if (ViewModel.IsOverviewExpanded)
-                OverviewSpacer.Height = Math.Max(0, Overview.ActualHeight + SPACING - PageScrollViewer.Margin.Top);
+            double height = Math.Max(0, Overview.ExpandedHeight + SPACING - PageScrollViewer.Margin.Top);
+
+            // Only change the space at the top of the page, as the income streams would move while scrolling otherwise.
+            // This is also called while the overview is animated, when rounding causes tiny differences.
+            if (ViewModel.IsOverviewExpanded && !(Math.Abs(OverviewSpacer.Height - height) < SCROLL_TOLERANCE))
+                OverviewSpacer.Height = height;
 
             UpdateCurrentStream();
         }
@@ -103,7 +106,7 @@ namespace PersFinanceManager.UI.Pages
         private void ContentPanel_BringIntoViewRequested(UIElement sender, BringIntoViewRequestedEventArgs args)
         {
             Rect target = args.TargetRect;
-            double covered = Overview.ActualHeight - PageScrollViewer.Margin.Top;
+            double covered = Overview.CompactHeight - PageScrollViewer.Margin.Top;
 
             args.TargetRect = new Rect(target.X, target.Y - covered, target.Width, target.Height + covered);
         }
@@ -112,11 +115,7 @@ namespace PersFinanceManager.UI.Pages
 
         private void JumpTo(IncomeStreamViewModel stream)
         {
-            // Switch to the compact overview first, as its height is needed.
-            ViewModel.CurrentStream = stream;
-            Overview.UpdateLayout();
-
-            double distance = GetTop(stream) - Overview.ActualHeight - SPACING;
+            double distance = GetTop(stream) - Overview.CompactHeight - SPACING;
 
             _jumpTarget = stream;
             _jumpOffset = Math.Clamp(PageScrollViewer.VerticalOffset + distance, 0, PageScrollViewer.ScrollableHeight);
@@ -148,7 +147,7 @@ namespace PersFinanceManager.UI.Pages
         /// </summary>
         private IncomeStreamViewModel? GetTopStream()
         {
-            double limit = Overview.ActualHeight + SPACING + SCROLL_TOLERANCE;
+            double limit = Overview.CompactHeight + SPACING + SCROLL_TOLERANCE;
 
             return ViewModel.Streams.LastOrDefault(stream => GetTop(stream) <= limit) ?? ViewModel.Streams.FirstOrDefault();
         }

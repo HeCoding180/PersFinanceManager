@@ -16,49 +16,61 @@
         BorderThickness="1"
         CornerRadius="8">
         <StackPanel Spacing="12">
-            <StackPanel
-                Orientation="Horizontal"
-                Spacing="48"
-                Visibility="{x:Bind ViewModel.IsOverviewExpanded, Mode=OneWay}">
-                <StackPanel>
-                    <TextBlock x:Uid="IncomeOverview/MonthlyIncomeText" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
-                    <TextBlock Style="{StaticResource SubtitleTextBlockStyle}" Text="{x:Bind ViewModel.MonthlyIncome, Mode=OneWay}" />
+            <!-- Both versions overlap. The automatic row height lets them keep their own height while the grid is resized. -->
+            <Grid x:Name="HeaderGrid">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <StackPanel
+                    x:Name="TotalPanel"
+                    VerticalAlignment="Top"
+                    Orientation="Horizontal"
+                    Spacing="48">
+                    <StackPanel>
+                        <TextBlock x:Uid="IncomeOverview/MonthlyIncomeText" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                        <TextBlock Style="{StaticResource SubtitleTextBlockStyle}" Text="{x:Bind ViewModel.MonthlyIncome, Mode=OneWay}" />
+                    </StackPanel>
+                    <StackPanel>
+                        <TextBlock x:Uid="IncomeOverview/YearlyIncomeText" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                        <TextBlock Style="{StaticResource SubtitleTextBlockStyle}" Text="{x:Bind ViewModel.YearlyIncome, Mode=OneWay}" />
+                    </StackPanel>
                 </StackPanel>
-                <StackPanel>
-                    <TextBlock x:Uid="IncomeOverview/YearlyIncomeText" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
-                    <TextBlock Style="{StaticResource SubtitleTextBlockStyle}" Text="{x:Bind ViewModel.YearlyIncome, Mode=OneWay}" />
-                </StackPanel>
-            </StackPanel>
 
-            <Grid ColumnSpacing="10" Visibility="{x:Bind ViewModel.IsOverviewCompact, Mode=OneWay, FallbackValue=Collapsed}">
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="Auto" />
-                    <ColumnDefinition Width="*" />
-                    <ColumnDefinition Width="Auto" />
-                    <ColumnDefinition Width="Auto" />
-                    <ColumnDefinition Width="Auto" />
-                    <ColumnDefinition Width="Auto" />
-                </Grid.ColumnDefinitions>
+                <Grid
+                    x:Name="CurrentStreamPanel"
+                    VerticalAlignment="Top"
+                    ColumnSpacing="10"
+                    Opacity="0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
 
-                <controls:IncomeColorDot VerticalAlignment="Center" ColorIndex="{x:Bind ViewModel.CurrentStream.ColorIndex, Mode=OneWay}" />
-                <TextBlock
-                    Grid.Column="1"
-                    Style="{StaticResource BodyStrongTextBlockStyle}"
-                    Text="{x:Bind ViewModel.CurrentStream.Name, Mode=OneWay}"
-                    TextTrimming="CharacterEllipsis" />
+                    <controls:IncomeColorDot VerticalAlignment="Center" ColorIndex="{x:Bind ViewModel.CurrentStream.ColorIndex, Mode=OneWay}" />
+                    <TextBlock
+                        Grid.Column="1"
+                        Style="{StaticResource BodyStrongTextBlockStyle}"
+                        Text="{x:Bind ViewModel.CurrentStream.Name, Mode=OneWay}"
+                        TextTrimming="CharacterEllipsis" />
 
-                <TextBlock
-                    x:Uid="IncomeOverview/CurrentMonthlyText"
-                    Grid.Column="2"
-                    Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
-                <TextBlock Grid.Column="3" Text="{x:Bind ViewModel.CurrentStream.MonthlyIncome, Mode=OneWay}" />
+                    <TextBlock
+                        x:Uid="IncomeOverview/CurrentMonthlyText"
+                        Grid.Column="2"
+                        Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                    <TextBlock Grid.Column="3" Text="{x:Bind ViewModel.CurrentStream.MonthlyIncome, Mode=OneWay}" />
 
-                <TextBlock
-                    x:Uid="IncomeOverview/CurrentYearlyText"
-                    Grid.Column="4"
-                    Margin="14,0,0,0"
-                    Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
-                <TextBlock Grid.Column="5" Text="{x:Bind ViewModel.CurrentStream.YearlyIncome, Mode=OneWay}" />
+                    <TextBlock
+                        x:Uid="IncomeOverview/CurrentYearlyText"
+                        Grid.Column="4"
+                        Margin="14,0,0,0"
+                        Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                    <TextBlock Grid.Column="5" Text="{x:Bind ViewModel.CurrentStream.YearlyIncome, Mode=OneWay}" />
+                </Grid>
             </Grid>
 
             <controls:IncomeBreakdownBar
