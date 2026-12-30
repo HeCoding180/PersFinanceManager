@@ -84,6 +84,8 @@
                     <ItemsControl.ItemTemplate>
                         <DataTemplate x:DataType="viewmodels:ExpenseCategoryViewModel">
                             <toolkit:SettingsExpander
+                                AutomationProperties.Name="{x:Bind Name, Mode=OneWay}"
+                                IsExpanded="{x:Bind IsExpanded, Mode=TwoWay}"
                                 ItemTemplate="{StaticResource FilterTemplate}"
                                 ItemsSource="{x:Bind Filters, Mode=OneWay}">
                                 <toolkit:SettingsExpander.Header>
