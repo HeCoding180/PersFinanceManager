@@ -220,8 +220,20 @@ namespace PersFinanceManager.UI.ViewModels
                 return null;
 
             // The number of rows before the column names can be different in every file.
-            int index = CsvReader.Parse(_text, saved.Format.Delimiter).FindIndex(row => row.SequenceEqual(saved.ColumnNames));
-            return index >= 0 ? saved.Format with { HeaderRow = index + 1 } : null;
+            List<string[]> rows = CsvReader.Parse(_text, saved.Format.Delimiter);
+            int index = rows.FindIndex(row => row.SequenceEqual(saved.ColumnNames));
+
+            if (index < 0)
+                return null;
+
+            CsvFormat format = saved.Format with { HeaderRow = index + 1 };
+            CsvFormat detected = CsvFormatDetector.DetectColumns(rows, format);
+
+            // Previous versions used the description as the beneficiary if there was no other text.
+            return format.DescriptionColumn is null && detected.BeneficiaryColumn is null
+                && detected.DescriptionColumn == format.BeneficiaryColumn
+                ? format with { BeneficiaryColumn = null, DescriptionColumn = format.BeneficiaryColumn }
+                : format;
         }
 
         private CsvFormat GetFormat()
