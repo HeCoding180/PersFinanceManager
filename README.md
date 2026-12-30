@@ -1,6 +1,12 @@
 # PersFinanceManager
 A personal finance manager that helps getting an overview of expenses, increase savings, sets savings goals and plan on how leftover money is used.
 
+## Dashboard
+
+Shows what happens to your income in an average month. Every bar starts where the one above ends, so the last one is what is left over. Point at a row to see its yearly amount.
+
+If you use more than you receive, the bars continue past the end of your income, which is marked with a line. The part that is too much is red.
+
 ## Income streams
 
 Open **Income Streams** and select **+** to add an income with its time period and deductions. Changes are saved automatically.
