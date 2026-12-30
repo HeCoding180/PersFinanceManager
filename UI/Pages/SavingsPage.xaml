@@ -3,17 +3,39 @@
     x:Class="PersFinanceManager.UI.Pages.SavingsPage"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:PersFinanceManager.UI.Controls"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:local="using:PersFinanceManager.UI.Pages"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:viewmodels="using:PersFinanceManager.UI.ViewModels"
     mc:Ignorable="d">
 
-    <Grid Padding="24,16,24,16" RowSpacing="24">
+    <Grid Padding="0,16,0,0" RowSpacing="24">
         <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
             <RowDefinition Height="Auto" />
             <RowDefinition Height="*" />
         </Grid.RowDefinitions>
-        <TextBlock x:Uid="SavingsPage/TitleText" Style="{StaticResource TitleTextBlockStyle}" />
-        <TextBlock x:Uid="SavingsPage/DescriptionText" Grid.Row="1" />
+
+        <TextBlock x:Uid="SavingsPage/TitleText" Margin="24,0,24,0" Style="{StaticResource TitleTextBlockStyle}" />
+
+        <InfoBar
+            x:Uid="SavingsPage/ErrorBar"
+            Grid.Row="1"
+            Margin="24,0,24,0"
+            IsOpen="{x:Bind ViewModel.IsErrorOpen, Mode=TwoWay}"
+            Message="{x:Bind ViewModel.ErrorMessage, Mode=OneWay}"
+            Severity="Error" />
+
+        <controls:RecurringItemsView
+            x:Uid="SavingsPage/ItemsView"
+            Grid.Row="2"
+            ViewModel="{x:Bind ViewModel}">
+            <controls:RecurringItemsView.ItemTemplate>
+                <DataTemplate x:DataType="viewmodels:SavingViewModel">
+                    <controls:SavingView ViewModel="{x:Bind}" />
+                </DataTemplate>
+            </controls:RecurringItemsView.ItemTemplate>
+        </controls:RecurringItemsView>
     </Grid>
 </Page>

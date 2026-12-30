@@ -182,7 +182,8 @@ namespace PersFinanceManager.UI.ViewModels
                 foreach (Beneficiary beneficiary in beneficiaries)
                     _beneficiaries.Add(beneficiary.Id, beneficiary);
 
-                foreach (IGrouping<DateOnly, VariableExpense> group in expenses.GroupBy(expense => GetMonth(expense.Date)))
+                foreach (IGrouping<DateOnly, VariableExpense> group in expenses.GroupBy(
+                    expense => VariableExpenseAverage.GetMonth(expense.Date)))
                 {
                     VariableExpenseMonthViewModel month = new(group.Key, this);
 
@@ -199,8 +200,6 @@ namespace PersFinanceManager.UI.ViewModels
         }
 
         //   ---   Private Methods   ---
-
-        private static DateOnly GetMonth(DateOnly date) => new(date.Year, date.Month, 1);
 
         private static VariableExpense CopyWithCategory(VariableExpense expense, bool hasOwnCategory, Guid? categoryId)
             => new()
@@ -307,13 +306,9 @@ namespace PersFinanceManager.UI.ViewModels
 
         private void UpdateAverage()
         {
-            // The current month is not over yet, so it would make the average too low.
-            DateOnly currentMonth = GetMonth(DateOnly.FromDateTime(DateTime.Today));
-            List<VariableExpenseMonthViewModel> months = [.. Months.Where(month => month.Month != currentMonth)];
-            bool isCurrentMonthExcluded = months.Count > 0 && months.Count < Months.Count;
-
-            if (months.Count == 0)
-                months = [.. Months];
+            IReadOnlySet<DateOnly> includedMonths = VariableExpenseAverage.SelectMonths(
+                Months.Select(month => month.Month), DateOnly.FromDateTime(DateTime.Today));
+            List<VariableExpenseMonthViewModel> months = [.. Months.Where(month => includedMonths.Contains(month.Month))];
 
             IReadOnlyList<BreakdownItem> breakdown = CreateBreakdown(
                 months.SelectMany(month => month).Select(item => item.Expense), Math.Max(1, months.Count));
@@ -321,7 +316,7 @@ namespace PersFinanceManager.UI.ViewModels
             AverageBreakdown = breakdown;
             AverageBalance = AmountFormatter.Format(breakdown.Sum(item => item.MonthlyAmount));
             AverageDescription = string.Format(
-                ResourceManager.GetString(isCurrentMonthExcluded
+                ResourceManager.GetString(months.Count < Months.Count
                     ? "VariableExpensesView/AverageDescriptionWithoutCurrent"
                     : "VariableExpensesView/AverageDescription"),
                 months.Count,

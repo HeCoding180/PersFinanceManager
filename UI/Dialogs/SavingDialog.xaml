@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentDialog
+    x:Class="PersFinanceManager.UI.Dialogs.SavingDialog"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:PersFinanceManager.UI.Controls"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    x:Uid="SavingDialog/Dialog"
+    IsPrimaryButtonEnabled="{x:Bind ViewModel.HasName, Mode=OneWay}"
+    Style="{StaticResource DefaultContentDialogStyle}"
+    mc:Ignorable="d">
+
+    <StackPanel Width="480" Spacing="12">
+        <Grid ColumnSpacing="10">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <controls:ColorDot VerticalAlignment="Center" ColorIndex="{x:Bind ViewModel.ColorIndex}" />
+
+            <TextBox
+                x:Uid="SavingDialog/NameBox"
+                Grid.Column="1"
+                Text="{x:Bind ViewModel.Name, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+        </Grid>
+
+        <controls:SavingEditor ViewModel="{x:Bind ViewModel}" />
+    </StackPanel>
+</ContentDialog>

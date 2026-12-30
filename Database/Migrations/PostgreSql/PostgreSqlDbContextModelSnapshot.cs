@@ -123,6 +123,49 @@ namespace PersFinanceManager.Database.Migrations.PostgreSql
                     b.ToTable("IncomeStreams");
                 });
 
+            modelBuilder.Entity("PersFinanceManager.Models.Saving", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uuid");
+
+                    b.Property<decimal>("Amount")
+                        .HasColumnType("numeric");
+
+                    b.Property<int>("ColorIndex")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<int>("PeriodCount")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("PeriodUnit")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<int>("ProjectionYears")
+                        .HasColumnType("integer");
+
+                    b.Property<decimal>("SavedAmount")
+                        .HasColumnType("numeric");
+
+                    b.Property<int>("SortOrder")
+                        .HasColumnType("integer");
+
+                    b.Property<decimal>("TargetAmount")
+                        .HasColumnType("numeric");
+
+                    b.Property<string>("Type")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Savings");
+                });
+
             modelBuilder.Entity("PersFinanceManager.Models.StaticExpense", b =>
                 {
                     b.Property<Guid>("Id")

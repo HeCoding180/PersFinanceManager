@@ -25,6 +25,9 @@ namespace PersFinanceManager.UI.Dialogs
         public async Task<bool> EditNewStaticExpenseAsync(StaticExpenseViewModel expense)
             => await ShowAsync(new StaticExpenseDialog(expense)) == ContentDialogResult.Primary;
 
+        public async Task<bool> EditNewSavingAsync(SavingViewModel saving)
+            => await ShowAsync(new SavingDialog(saving)) == ContentDialogResult.Primary;
+
         public async Task<bool> EditExpenseCategoryAsync(ExpenseCategoryEditorViewModel category)
             => await ShowAsync(new ExpenseCategoryDialog(category)) == ContentDialogResult.Primary;
 
@@ -60,6 +63,9 @@ namespace PersFinanceManager.UI.Dialogs
 
         public Task<bool> ConfirmDeleteExpenseMonthAsync(string month)
             => ConfirmDeleteAsync("DeleteExpenseMonthDialog", month);
+
+        public Task<bool> ConfirmDeleteSavingAsync(string name)
+            => ConfirmDeleteAsync("DeleteSavingDialog", name);
 
         public Task<bool> ConfirmDeleteExpenseCategoryAsync(string name)
             => ConfirmDeleteAsync("DeleteExpenseCategoryDialog", name);

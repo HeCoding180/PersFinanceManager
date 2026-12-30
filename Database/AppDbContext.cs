@@ -25,6 +25,8 @@ namespace PersFinanceManager.Database
 
         public DbSet<ExpenseCategory> ExpenseCategories => Set<ExpenseCategory>();
 
+        public DbSet<Saving> Savings => Set<Saving>();
+
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             modelBuilder.Entity<IncomeStream>(entity =>
@@ -78,6 +80,13 @@ namespace PersFinanceManager.Database
                     .WithMany()
                     .HasForeignKey(expense => expense.CategoryId)
                     .OnDelete(DeleteBehavior.SetNull);
+            });
+
+            modelBuilder.Entity<Saving>(entity =>
+            {
+                entity.Property(saving => saving.Id).ValueGeneratedNever();
+                entity.Property(saving => saving.PeriodUnit).HasConversion<string>();
+                entity.Property(saving => saving.Type).HasConversion<string>();
             });
         }
     }
