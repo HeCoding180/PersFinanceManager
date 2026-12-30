@@ -4,6 +4,7 @@ using Microsoft.UI.Xaml.Data;
 using Microsoft.UI.Xaml.Input;
 using Microsoft.UI.Xaml.Media;
 using Microsoft.UI.Xaml.Navigation;
+using PersFinanceManager.Configuration;
 using PersFinanceManager.UI.Windows;
 
 // To learn more about WinUI, the WinUI project structure,
@@ -33,7 +34,10 @@ namespace PersFinanceManager
         /// <param name="args">Details about the launch request and process.</param>
         protected override void OnLaunched(Microsoft.UI.Xaml.LaunchActivatedEventArgs args)
         {
+            ConfigManager.Load();
+
             _window = new MainWindow();
+            _window.Closed += (_, _) => ConfigManager.Save();
             _window.Activate();
         }
     }
