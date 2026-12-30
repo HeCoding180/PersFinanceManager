@@ -180,10 +180,12 @@ namespace PersFinanceManager.UI.Controls
 
         private void JumpTo(RecurringItemViewModel item)
         {
-            double distance = GetTop(item) - Overview.CompactHeight - SPACING;
+            // Relative to the content, as this doesn't change if the page is still being scrolled.
+            double top = PageScrollViewer.Margin.Top + GetTop(item, ContentPanel);
+            double offset = top - Overview.CompactHeight - SPACING;
 
             _jumpTarget = item;
-            _jumpOffset = Math.Clamp(PageScrollViewer.VerticalOffset + distance, 0, PageScrollViewer.ScrollableHeight);
+            _jumpOffset = Math.Clamp(offset, 0, PageScrollViewer.ScrollableHeight);
             _isJumping = Math.Abs(PageScrollViewer.VerticalOffset - _jumpOffset) > SCROLL_TOLERANCE
                 && PageScrollViewer.ChangeView(null, _jumpOffset, null);
 
@@ -217,15 +219,15 @@ namespace PersFinanceManager.UI.Controls
         {
             double limit = Overview.CompactHeight + SPACING + SCROLL_TOLERANCE;
 
-            return items.LastOrDefault(item => GetTop(item) <= limit) ?? items.FirstOrDefault();
+            return items.LastOrDefault(item => GetTop(item, Overview) <= limit) ?? items.FirstOrDefault();
         }
 
         /// <summary>
-        /// Gets the vertical position of an item relative to the overview.
+        /// Gets the vertical position of an item relative to another element.
         /// </summary>
-        private double GetTop(RecurringItemViewModel item)
+        private double GetTop(RecurringItemViewModel item, UIElement reference)
             => ItemsList.ContainerFromItem(item) is UIElement container
-                ? container.TransformToVisual(Overview).TransformPoint(new Point()).Y
+                ? container.TransformToVisual(reference).TransformPoint(new Point()).Y
                 : double.PositiveInfinity;
     }
 }
