@@ -12,19 +12,7 @@
     mc:Ignorable="d">
 
     <StackPanel Width="480" Spacing="12">
-        <Grid ColumnSpacing="10">
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="Auto" />
-                <ColumnDefinition Width="*" />
-            </Grid.ColumnDefinitions>
-
-            <controls:ColorDot VerticalAlignment="Center" ColorIndex="{x:Bind ViewModel.ColorIndex}" />
-
-            <TextBox
-                x:Uid="StaticExpenseDialog/NameBox"
-                Grid.Column="1"
-                Text="{x:Bind ViewModel.Name, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
-        </Grid>
+        <TextBox x:Uid="StaticExpenseDialog/NameBox" Text="{x:Bind ViewModel.Name, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
 
         <controls:StaticExpenseEditor ViewModel="{x:Bind ViewModel}" />
     </StackPanel>

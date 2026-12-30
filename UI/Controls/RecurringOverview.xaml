@@ -76,7 +76,7 @@
             <controls:BreakdownBar
                 Items="{x:Bind ViewModel.Breakdown, Mode=OneWay}"
                 SectionClicked="BreakdownBar_SectionClicked"
-                SelectedId="{x:Bind ViewModel.CurrentItemId, Mode=OneWay}"
+                SelectedId="{x:Bind ViewModel.CurrentPartId, Mode=OneWay}"
                 ShareFormat="{x:Bind ShareFormat, Mode=OneWay}"
                 Visibility="{x:Bind ViewModel.IsBreakdownVisible, Mode=OneWay}" />
         </StackPanel>
