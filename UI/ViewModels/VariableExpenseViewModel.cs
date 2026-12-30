@@ -9,7 +9,7 @@ namespace PersFinanceManager.UI.ViewModels
     /// View model of a row in the table of variable expenses.
     /// </summary>
     public sealed partial class VariableExpenseViewModel(
-        VariableExpense expense, string beneficiary, VariableExpensesViewModel owner) : ObservableObject
+        VariableExpense expense, VariableExpensesViewModel owner) : ObservableObject
     {
         //   ---   Properties   ---
 
@@ -18,9 +18,15 @@ namespace PersFinanceManager.UI.ViewModels
         /// </summary>
         public VariableExpense Expense { get; set; } = expense;
 
-        public string Beneficiary { get; } = beneficiary;
+        /// <summary>
+        /// Gets the name of the beneficiary. Empty if it is not known.
+        /// </summary>
+        [ObservableProperty]
+        public partial string Beneficiary { get; private set; } = "";
 
-        public string Description => Expense.Description;
+        [ObservableProperty]
+        [NotifyPropertyChangedFor(nameof(DescriptionToolTip))]
+        public partial string Description { get; private set; } = "";
 
         /// <summary>
         /// Gets the complete description, as it may not fit into the table, or <see langword="null"/> if there is none.
@@ -43,6 +49,19 @@ namespace PersFinanceManager.UI.ViewModels
         //   ---   Public Methods   ---
 
         /// <summary>
+        /// Updates the displayed beneficiary.
+        /// </summary>
+        /// <param name="beneficiary">Name of the beneficiary. Empty if it is not known.</param>
+        /// <param name="text">The text the beneficiary was assigned to.</param>
+        public void UpdateBeneficiary(string beneficiary, string text)
+        {
+            Beneficiary = beneficiary;
+
+            // The text can also be the imported beneficiary, which doesn't have to be displayed twice.
+            Description = text == beneficiary ? Expense.Description : text;
+        }
+
+        /// <summary>
         /// Updates the displayed category.
         /// </summary>
         public void UpdateCategory(ExpenseCategoryOption category)
@@ -55,6 +74,9 @@ namespace PersFinanceManager.UI.ViewModels
 
         [RelayCommand]
         private Task EditCategoryAsync() => owner.EditCategoryAsync(this);
+
+        [RelayCommand]
+        private Task SetBeneficiaryAsync() => owner.SetBeneficiaryAsync(this);
 
         [RelayCommand]
         private Task DeleteAsync() => owner.DeleteAsync(this);

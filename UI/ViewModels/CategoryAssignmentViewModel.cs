@@ -52,6 +52,8 @@ namespace PersFinanceManager.UI.ViewModels
 
         public bool HasBeneficiary { get; }
 
+        public bool IsBeneficiaryMissing => !HasBeneficiary;
+
         /// <summary>
         /// Gets the text of the option that applies the category to the beneficiary.
         /// </summary>

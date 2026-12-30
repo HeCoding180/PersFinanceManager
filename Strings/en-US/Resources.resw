@@ -117,6 +117,24 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
+  <data name="BeneficiaryAssignmentDialog.Dialog.Title" xml:space="preserve">
+    <value>Set beneficiary</value>
+  </data>
+  <data name="BeneficiaryAssignmentDialog.InvalidRegex" xml:space="preserve">
+    <value>The regular expression is invalid or not supported.</value>
+  </data>
+  <data name="BeneficiaryAssignmentDialog.Matches" xml:space="preserve">
+    <value>Matching expenses: {0}</value>
+  </data>
+  <data name="BeneficiaryAssignmentDialog.MatchTypeBox.Header" xml:space="preserve">
+    <value>Use for expenses whose description</value>
+  </data>
+  <data name="BeneficiaryAssignmentDialog.NameBox.Header" xml:space="preserve">
+    <value>Beneficiary</value>
+  </data>
+  <data name="BeneficiaryAssignmentDialog.PatternBox.Header" xml:space="preserve">
+    <value>Description</value>
+  </data>
   <data name="BudgetChart.Expenses" xml:space="preserve">
     <value>Expenses</value>
   </data>
@@ -143,6 +161,9 @@
   </data>
   <data name="CategoryAssignmentDialog.ExpenseScopeButton.Content" xml:space="preserve">
     <value>Only for this expense</value>
+  </data>
+  <data name="CategoryAssignmentDialog.NoBeneficiaryText.Text" xml:space="preserve">
+    <value>This only applies to this expense. Set a beneficiary first to use a category for several expenses.</value>
   </data>
   <data name="Colors.Aqua" xml:space="preserve">
     <value>Aqua</value>
@@ -344,6 +365,21 @@
   </data>
   <data name="DeleteVariableExpenseDialog.Title" xml:space="preserve">
     <value>Delete expense?</value>
+  </data>
+  <data name="DescriptionMatchTypes.ContainsAllItem.Content" xml:space="preserve">
+    <value>Contains all of the texts</value>
+  </data>
+  <data name="DescriptionMatchTypes.ContainsAnyItem.Content" xml:space="preserve">
+    <value>Contains any of the texts</value>
+  </data>
+  <data name="DescriptionMatchTypes.ExactItem.Content" xml:space="preserve">
+    <value>Is exactly the same</value>
+  </data>
+  <data name="DescriptionMatchTypes.RegexItem.Content" xml:space="preserve">
+    <value>Matches a regular expression</value>
+  </data>
+  <data name="DescriptionMatchTypes.SeveralTextsText.Text" xml:space="preserve">
+    <value>Enter each text on its own line</value>
   </data>
   <data name="ExpenseCategoryDialog.ColorBox.Header" xml:space="preserve">
     <value>Color</value>
@@ -839,6 +875,9 @@
   </data>
   <data name="VariableExpensesView.Uncategorized" xml:space="preserve">
     <value>Uncategorized</value>
+  </data>
+  <data name="VariableExpenseView.BeneficiaryItem.Text" xml:space="preserve">
+    <value>Set beneficiary</value>
   </data>
   <data name="VariableExpenseView.CategoryItem.Text" xml:space="preserve">
     <value>Select category</value>

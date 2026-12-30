@@ -16,6 +16,8 @@ namespace PersFinanceManager.UI.ViewModels
     public sealed partial class VariableExpensesViewModel(IDialogService dialogs) : DatabaseViewModel
     {
         private readonly Dictionary<Guid, Beneficiary> _beneficiaries = [];
+        private readonly List<BeneficiaryRule> _rules = [];
+        private ExpenseClassifier _classifier = new([], []);
         private List<ExpenseCategory> _categories = [];
         private ExpenseCategoryOptions _categoryOptions = new([]);
 
@@ -65,7 +67,7 @@ namespace PersFinanceManager.UI.ViewModels
         public async Task EditCategoryAsync(VariableExpenseViewModel item)
         {
             int loadAttempt = LoadAttempt;
-            Beneficiary? beneficiary = GetBeneficiary(item.Expense);
+            Beneficiary? beneficiary = _classifier.GetBeneficiary(item.Expense);
 
             CategoryAssignmentViewModel assignment = new(
                 item.Expense,
@@ -98,6 +100,49 @@ namespace PersFinanceManager.UI.ViewModels
 
             Refresh();
             await RunDatabaseOperationAsync(() => VariableExpenseStore.UpdateAsync(item.Expense, beneficiary));
+        }
+
+        /// <summary>
+        /// Lets the user assign a beneficiary to all expenses with a similar description.
+        /// </summary>
+        public async Task SetBeneficiaryAsync(VariableExpenseViewModel item)
+        {
+            int loadAttempt = LoadAttempt;
+            string text = _classifier.GetText(item.Expense);
+            BeneficiaryRule? currentRule = _classifier.GetRule(text);
+
+            // Other rules are kept, as they can also apply to other expenses.
+            BeneficiaryRule? replacedRule = currentRule?.MatchType == DescriptionMatchType.Exact ? currentRule : null;
+            List<BeneficiaryRule> remainingRules = [.. _rules.Where(rule => rule != replacedRule)];
+            List<string> texts = [.. GetExpenses().Select(_classifier.GetText)];
+
+            BeneficiaryAssignmentViewModel assignment = new(
+                item.Beneficiary == text ? "" : item.Beneficiary,
+                text,
+                [.. _beneficiaries.Values.Select(beneficiary => beneficiary.Name).Order(StringComparer.CurrentCultureIgnoreCase)],
+                rule =>
+                {
+                    ExpenseClassifier classifier = new([], remainingRules.Append(rule));
+                    return texts.Count(other => classifier.GetRule(other) == rule);
+                });
+
+            // The database could have been changed while the dialog was open.
+            if (!await dialogs.AssignBeneficiaryAsync(assignment) || loadAttempt != LoadAttempt)
+                return;
+
+            Beneficiary? beneficiary = _beneficiaries.Values.FirstOrDefault(
+                existing => existing.Name.Equals(assignment.TrimmedName, StringComparison.OrdinalIgnoreCase));
+            Beneficiary? newBeneficiary = beneficiary is null ? new Beneficiary { Name = assignment.TrimmedName } : null;
+
+            if (newBeneficiary is not null)
+                _beneficiaries.Add(newBeneficiary.Id, newBeneficiary);
+
+            BeneficiaryRule rule = assignment.CreateRule((beneficiary ?? newBeneficiary!).Id);
+            _rules.Clear();
+            _rules.AddRange(remainingRules.Append(rule));
+
+            Refresh();
+            await RunDatabaseOperationAsync(() => BeneficiaryRuleStore.AddAsync(rule, newBeneficiary, replacedRule));
         }
 
         public async Task DeleteAsync(VariableExpenseViewModel item)
@@ -165,6 +210,7 @@ namespace PersFinanceManager.UI.ViewModels
         {
             Months.Clear();
             _beneficiaries.Clear();
+            _rules.Clear();
             Refresh();
         }
 
@@ -172,6 +218,7 @@ namespace PersFinanceManager.UI.ViewModels
         {
             List<ExpenseCategory> categories = await ExpenseCategoryStore.LoadAsync();
             List<Beneficiary> beneficiaries = await VariableExpenseStore.LoadBeneficiariesAsync();
+            List<BeneficiaryRule> rules = await BeneficiaryRuleStore.LoadAsync();
             List<VariableExpense> expenses = await VariableExpenseStore.LoadAsync();
 
             return () =>
@@ -182,13 +229,16 @@ namespace PersFinanceManager.UI.ViewModels
                 foreach (Beneficiary beneficiary in beneficiaries)
                     _beneficiaries.Add(beneficiary.Id, beneficiary);
 
+                _rules.AddRange(rules);
+                UpdateClassifier();
+
                 foreach (IGrouping<DateOnly, VariableExpense> group in expenses.GroupBy(
                     expense => VariableExpenseAverage.GetMonth(expense.Date)))
                 {
                     VariableExpenseMonthViewModel month = new(group.Key, this);
 
                     foreach (VariableExpense expense in group)
-                        month.Add(new VariableExpenseViewModel(expense, GetBeneficiary(expense)?.Name ?? "", this));
+                        month.Add(new VariableExpenseViewModel(expense, this));
 
                     // Update the month before it is displayed.
                     UpdateMonth(month);
@@ -216,11 +266,13 @@ namespace PersFinanceManager.UI.ViewModels
 
         private IEnumerable<VariableExpense> GetExpenses() => Months.SelectMany(month => month).Select(item => item.Expense);
 
-        private Beneficiary? GetBeneficiary(VariableExpense expense)
-            => expense.BeneficiaryId is Guid id ? _beneficiaries.GetValueOrDefault(id) : null;
-
         private ImportedExpense ToImportedExpense(VariableExpense expense)
-            => new(expense.Date, expense.Time, GetBeneficiary(expense)?.Name ?? "", expense.Description, expense.Amount);
+            => new(
+                expense.Date,
+                expense.Time,
+                _classifier.GetImportedBeneficiary(expense)?.Name ?? "",
+                expense.Description,
+                expense.Amount);
 
         /// <summary>
         /// Saves imported expenses. New beneficiaries are created for unknown names.
@@ -283,6 +335,8 @@ namespace PersFinanceManager.UI.ViewModels
         /// </summary>
         private void Refresh()
         {
+            UpdateClassifier();
+
             foreach (VariableExpenseMonthViewModel month in Months)
                 UpdateMonth(month);
 
@@ -293,11 +347,16 @@ namespace PersFinanceManager.UI.ViewModels
             ImportCommand.NotifyCanExecuteChanged();
         }
 
+        private void UpdateClassifier() => _classifier = new ExpenseClassifier(_beneficiaries.Values, _rules);
+
         private void UpdateMonth(VariableExpenseMonthViewModel month)
         {
             foreach (VariableExpenseViewModel item in month)
             {
-                Guid? categoryId = item.Expense.GetEffectiveCategoryId(GetBeneficiary(item.Expense));
+                Beneficiary? beneficiary = _classifier.GetBeneficiary(item.Expense);
+                Guid? categoryId = item.Expense.GetEffectiveCategoryId(beneficiary);
+
+                item.UpdateBeneficiary(beneficiary?.Name ?? "", _classifier.GetText(item.Expense));
                 item.UpdateCategory(_categoryOptions.Items[_categoryOptions.GetIndex(categoryId)]);
             }
 
@@ -325,7 +384,7 @@ namespace PersFinanceManager.UI.ViewModels
 
         private IReadOnlyList<BreakdownItem> CreateBreakdown(IEnumerable<VariableExpense> expenses, int monthCount)
             => ExpenseBreakdown.Create(
-                expenses.Select(expense => (expense.GetEffectiveCategoryId(GetBeneficiary(expense)), expense.Amount)),
+                expenses.Select(expense => (expense.GetEffectiveCategoryId(_classifier.GetBeneficiary(expense)), expense.Amount)),
                 _categories,
                 ResourceManager.GetString("VariableExpensesView/Uncategorized"),
                 monthCount);
