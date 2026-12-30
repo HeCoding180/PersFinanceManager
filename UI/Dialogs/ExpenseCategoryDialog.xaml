@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentDialog
+    x:Class="PersFinanceManager.UI.Dialogs.ExpenseCategoryDialog"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:PersFinanceManager.UI.Controls"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:viewmodels="using:PersFinanceManager.UI.ViewModels"
+    DefaultButton="Primary"
+    IsPrimaryButtonEnabled="{x:Bind ViewModel.HasName, Mode=OneWay}"
+    Style="{StaticResource DefaultContentDialogStyle}"
+    mc:Ignorable="d">
+
+    <StackPanel Spacing="12">
+        <TextBox x:Uid="ExpenseCategoryDialog/NameBox" Text="{x:Bind ViewModel.Name, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+
+        <ComboBox
+            x:Uid="ExpenseCategoryDialog/ColorBox"
+            HorizontalAlignment="Stretch"
+            ItemsSource="{x:Bind ViewModel.Colors}"
+            SelectedIndex="{x:Bind ViewModel.ColorIndex, Mode=TwoWay}">
+            <ComboBox.ItemTemplate>
+                <DataTemplate x:DataType="viewmodels:ColorOption">
+                    <StackPanel Orientation="Horizontal" Spacing="10">
+                        <controls:ColorDot VerticalAlignment="Center" ColorIndex="{x:Bind ColorIndex}" />
+                        <TextBlock Text="{x:Bind Name}" />
+                    </StackPanel>
+                </DataTemplate>
+            </ComboBox.ItemTemplate>
+        </ComboBox>
+    </StackPanel>
+</ContentDialog>

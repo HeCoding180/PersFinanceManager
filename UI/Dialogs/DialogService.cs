@@ -21,21 +21,34 @@ namespace PersFinanceManager.UI.Dialogs
         public async Task<bool> EditNewDeductionAsync(DeductionViewModel deduction)
             => await ShowAsync(new DeductionDialog(deduction)) == ContentDialogResult.Primary;
 
+        public async Task<bool> EditExpenseCategoryAsync(ExpenseCategoryEditorViewModel category)
+            => await ShowAsync(new ExpenseCategoryDialog(category)) == ContentDialogResult.Primary;
+
         public async Task<string?> RenameAsync(string currentName)
         {
             RenameDialog dialog = new(currentName);
             return await ShowAsync(dialog) == ContentDialogResult.Primary ? dialog.NewName : null;
         }
 
-        public async Task<bool> ConfirmDeleteIncomeStreamAsync(string name)
+        public Task<bool> ConfirmDeleteIncomeStreamAsync(string name)
+            => ConfirmDeleteAsync("DeleteIncomeStreamDialog", name);
+
+        public Task<bool> ConfirmDeleteExpenseCategoryAsync(string name)
+            => ConfirmDeleteAsync("DeleteExpenseCategoryDialog", name);
+
+        //   ---   Private Methods   ---
+
+        /// <param name="resourceName">Name of the dialog in the resource file, which contains its title and message.</param>
+        /// <param name="itemName">Name of the item to delete.</param>
+        private async Task<bool> ConfirmDeleteAsync(string resourceName, string itemName)
         {
             ContentDialog dialog = new()
             {
                 Style = (Style)Application.Current.Resources["DefaultContentDialogStyle"],
-                Title = ResourceManager.GetString("DeleteIncomeStreamDialog/Title"),
+                Title = ResourceManager.GetString($"{resourceName}/Title"),
                 Content = new TextBlock
                 {
-                    Text = string.Format(ResourceManager.GetString("DeleteIncomeStreamDialog/Message"), name),
+                    Text = string.Format(ResourceManager.GetString($"{resourceName}/Message"), itemName),
                     TextWrapping = TextWrapping.Wrap
                 },
                 PrimaryButtonText = ResourceManager.GetGenericString("Delete"),
@@ -45,8 +58,6 @@ namespace PersFinanceManager.UI.Dialogs
 
             return await ShowAsync(dialog) == ContentDialogResult.Primary;
         }
-
-        //   ---   Private Methods   ---
 
         /// <remarks>
         /// Only one <see cref="ContentDialog"/> can be displayed at a time.

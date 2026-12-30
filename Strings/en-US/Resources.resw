@@ -123,6 +123,30 @@
   <data name="BreakdownBar.YearlyText" xml:space="preserve">
     <value>Yearly: {0}</value>
   </data>
+  <data name="Colors.Aqua" xml:space="preserve">
+    <value>Aqua</value>
+  </data>
+  <data name="Colors.Blue" xml:space="preserve">
+    <value>Blue</value>
+  </data>
+  <data name="Colors.Green" xml:space="preserve">
+    <value>Green</value>
+  </data>
+  <data name="Colors.Magenta" xml:space="preserve">
+    <value>Magenta</value>
+  </data>
+  <data name="Colors.Orange" xml:space="preserve">
+    <value>Orange</value>
+  </data>
+  <data name="Colors.Red" xml:space="preserve">
+    <value>Red</value>
+  </data>
+  <data name="Colors.Violet" xml:space="preserve">
+    <value>Violet</value>
+  </data>
+  <data name="Colors.Yellow" xml:space="preserve">
+    <value>Yellow</value>
+  </data>
   <data name="DeductionDialog.Dialog.Title" xml:space="preserve">
     <value>New deduction</value>
   </data>
@@ -138,11 +162,41 @@
   <data name="DeductionView.ValueBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
     <value>Value</value>
   </data>
+  <data name="DeleteExpenseCategoryDialog.Message" xml:space="preserve">
+    <value>"{0}" will be deleted. Expenses in this category are kept without a category.</value>
+  </data>
+  <data name="DeleteExpenseCategoryDialog.Title" xml:space="preserve">
+    <value>Delete category?</value>
+  </data>
   <data name="DeleteIncomeStreamDialog.Message" xml:space="preserve">
     <value>"{0}" and its deductions will be deleted. This can't be undone.</value>
   </data>
   <data name="DeleteIncomeStreamDialog.Title" xml:space="preserve">
     <value>Delete income?</value>
+  </data>
+  <data name="ExpenseCategoryDialog.ColorBox.Header" xml:space="preserve">
+    <value>Color</value>
+  </data>
+  <data name="ExpenseCategoryDialog.EditTitle" xml:space="preserve">
+    <value>Edit category</value>
+  </data>
+  <data name="ExpenseCategoryDialog.NameBox.Header" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="ExpenseCategoryDialog.NewTitle" xml:space="preserve">
+    <value>New category</value>
+  </data>
+  <data name="ExpenseCategoryOptions.None" xml:space="preserve">
+    <value>No category</value>
+  </data>
+  <data name="ExpenseSettingsPage.AddCategoryButton.Content" xml:space="preserve">
+    <value>Add category</value>
+  </data>
+  <data name="ExpenseSettingsPage.CategoriesTitleText.Text" xml:space="preserve">
+    <value>Categories</value>
+  </data>
+  <data name="ExpenseSettingsPage.ErrorBar.Title" xml:space="preserve">
+    <value>The categories could not be loaded or saved</value>
   </data>
   <data name="ExpensesPage.DescriptionText.Text" xml:space="preserve">
     <value>This is the Expenses page</value>
@@ -207,6 +261,9 @@
   <data name="Generic.DeleteItem.Text" xml:space="preserve">
     <value>Delete</value>
   </data>
+  <data name="Generic.EditItem.Text" xml:space="preserve">
+    <value>Edit</value>
+  </data>
   <data name="Generic.MoveDownItem.Text" xml:space="preserve">
     <value>Move down</value>
   </data>
@@ -236,6 +293,9 @@
   </data>
   <data name="Generic.RenameItem.Text" xml:space="preserve">
     <value>Rename</value>
+  </data>
+  <data name="Generic.Save" xml:space="preserve">
+    <value>Save</value>
   </data>
   <data name="Generic.Yes" xml:space="preserve">
     <value>Yes</value>
@@ -344,6 +404,12 @@
   </data>
   <data name="SavingsPage.TitleText.Text" xml:space="preserve">
     <value>Savings</value>
+  </data>
+  <data name="SettingsPage.ExpensesCard.Description" xml:space="preserve">
+    <value>Categories</value>
+  </data>
+  <data name="SettingsPage.ExpensesCard.Header" xml:space="preserve">
+    <value>Expenses</value>
   </data>
   <data name="SettingsPage.GeneralCard.Description" xml:space="preserve">
     <value>Currency</value>

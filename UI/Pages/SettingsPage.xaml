@@ -26,6 +26,14 @@
                     </toolkit:SettingsCard.HeaderIcon>
                 </toolkit:SettingsCard>
                 <toolkit:SettingsCard
+                    x:Uid="SettingsPage/ExpensesCard"
+                    Click="ExpensesCard_Click"
+                    IsClickEnabled="True">
+                    <toolkit:SettingsCard.HeaderIcon>
+                        <FontIcon Glyph="&#xE8C7;" />
+                    </toolkit:SettingsCard.HeaderIcon>
+                </toolkit:SettingsCard>
+                <toolkit:SettingsCard
                     x:Uid="SettingsPage/StorageCard"
                     Click="StorageCard_Click"
                     IsClickEnabled="True">
