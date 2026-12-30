@@ -18,11 +18,6 @@ namespace PersFinanceManager.UI.Controls
         private const double SECTION_CORNER_RADIUS = 4;
 
         /// <summary>
-        /// Keeps very small sections visible.
-        /// </summary>
-        private const double SECTION_MIN_WIDTH = 6;
-
-        /// <summary>
         /// Space between the bar and the details of a section.
         /// </summary>
         private const double TOOL_TIP_SPACING = 8;
@@ -86,25 +81,18 @@ namespace PersFinanceManager.UI.Controls
 
         private void UpdateSections()
         {
-            SectionsGrid.Children.Clear();
-            SectionsGrid.ColumnDefinitions.Clear();
+            SectionsPanel.Children.Clear();
 
             IReadOnlyList<BreakdownItem> items = Items ?? [];
 
             for (int i = 0; i < items.Count; i++)
             {
-                SectionsGrid.ColumnDefinitions.Add(new ColumnDefinition
-                {
-                    Width = new GridLength(items[i].Share, GridUnitType.Star),
-                    MinWidth = SECTION_MIN_WIDTH
-                });
-
                 double left = i == 0 ? SECTION_CORNER_RADIUS : 0;
                 double right = i == items.Count - 1 ? SECTION_CORNER_RADIUS : 0;
 
                 Border section = CreateSection(items[i], new CornerRadius(left, right, right, left));
-                Grid.SetColumn(section, i);
-                SectionsGrid.Children.Add(section);
+                ProportionalPanel.SetShare(section, items[i].Share);
+                SectionsPanel.Children.Add(section);
             }
 
             UpdateSelection();
@@ -112,7 +100,7 @@ namespace PersFinanceManager.UI.Controls
 
         private void UpdateSelection()
         {
-            foreach (FrameworkElement section in SectionsGrid.Children.Cast<FrameworkElement>())
+            foreach (FrameworkElement section in SectionsPanel.Children.Cast<FrameworkElement>())
                 section.Opacity = SelectedId == Guid.Empty || SelectedId.Equals(section.Tag) ? 1 : UNSELECTED_OPACITY;
         }
 
