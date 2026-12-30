@@ -44,6 +44,29 @@ namespace PersFinanceManager.Database.Migrations.PostgreSql
                     b.ToTable("Beneficiaries");
                 });
 
+            modelBuilder.Entity("PersFinanceManager.Models.BeneficiaryRule", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid>("BeneficiaryId")
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("MatchType")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("Pattern")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("BeneficiaryId");
+
+                    b.ToTable("BeneficiaryRules");
+                });
+
             modelBuilder.Entity("PersFinanceManager.Models.ExpenseCategory", b =>
                 {
                     b.Property<Guid>("Id")
@@ -248,6 +271,15 @@ namespace PersFinanceManager.Database.Migrations.PostgreSql
                         .WithMany()
                         .HasForeignKey("CategoryId")
                         .OnDelete(DeleteBehavior.SetNull);
+                });
+
+            modelBuilder.Entity("PersFinanceManager.Models.BeneficiaryRule", b =>
+                {
+                    b.HasOne("PersFinanceManager.Models.Beneficiary", null)
+                        .WithMany()
+                        .HasForeignKey("BeneficiaryId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
                 });
 
             modelBuilder.Entity("PersFinanceManager.Models.IncomeDeduction", b =>

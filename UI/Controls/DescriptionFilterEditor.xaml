@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<UserControl
+    x:Class="PersFinanceManager.UI.Controls.DescriptionFilterEditor"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d">
+
+    <StackPanel Spacing="12">
+        <!-- Same order as the DescriptionMatchType enum -->
+        <ComboBox
+            x:Uid="DescriptionFilterEditor/MatchTypeBox"
+            HorizontalAlignment="Stretch"
+            SelectedIndex="{x:Bind ViewModel.MatchTypeIndex, Mode=TwoWay}">
+            <ComboBoxItem x:Uid="DescriptionFilterEditor/ExactItem" />
+            <ComboBoxItem x:Uid="DescriptionFilterEditor/ContainsAllItem" />
+            <ComboBoxItem x:Uid="DescriptionFilterEditor/ContainsAnyItem" />
+            <ComboBoxItem x:Uid="DescriptionFilterEditor/RegexItem" />
+        </ComboBox>
+
+        <StackPanel Spacing="4">
+            <TextBox
+                x:Uid="DescriptionFilterEditor/PatternBox"
+                MaxHeight="160"
+                AcceptsReturn="{x:Bind ViewModel.HasSeveralTexts, Mode=OneWay}"
+                Text="{x:Bind ViewModel.Pattern, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                TextWrapping="Wrap" />
+
+            <TextBlock
+                x:Uid="DescriptionFilterEditor/SeveralTextsText"
+                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                Style="{StaticResource CaptionTextBlockStyle}"
+                Visibility="{x:Bind ViewModel.HasSeveralTexts, Mode=OneWay, FallbackValue=Collapsed}" />
+        </StackPanel>
+
+        <TextBlock Text="{x:Bind ViewModel.Matches, Mode=OneWay}" TextWrapping="Wrap" />
+    </StackPanel>
+</UserControl>

@@ -56,6 +56,12 @@ namespace PersFinanceManager.UI.Dialogs
         Task<bool> AssignCategoryAsync(CategoryAssignmentViewModel assignment);
 
         /// <summary>
+        /// Lets the user assign a beneficiary to descriptions.
+        /// </summary>
+        /// <returns><see langword="true"/> if the beneficiary should be saved.</returns>
+        Task<bool> AssignBeneficiaryAsync(BeneficiaryAssignmentViewModel assignment);
+
+        /// <summary>
         /// Asks for a new name.
         /// </summary>
         /// <returns>The new name, or <see langword="null"/> if the user canceled.</returns>
