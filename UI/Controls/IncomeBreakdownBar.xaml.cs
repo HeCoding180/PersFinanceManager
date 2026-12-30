@@ -22,6 +22,11 @@ namespace PersFinanceManager.UI.Controls
         /// </summary>
         private const double SECTION_MIN_WIDTH = 6;
 
+        /// <summary>
+        /// Space between the bar and the details of a section.
+        /// </summary>
+        private const double TOOL_TIP_SPACING = 8;
+
         private const double HIGHLIGHT_OPACITY = 0.25;
 
         /// <summary>
@@ -115,7 +120,13 @@ namespace PersFinanceManager.UI.Controls
                 Tag = item.IncomeStreamId
             };
 
-            ToolTip toolTip = new() { Content = CreateDetails(item), Placement = PlacementMode.Top };
+            ToolTip toolTip = new()
+            {
+                Content = CreateDetails(item),
+                Placement = PlacementMode.Bottom,
+                VerticalOffset = TOOL_TIP_SPACING
+            };
+
             ToolTipService.SetToolTip(section, toolTip);
 
             // Open the tool tip directly, as it would only appear after a delay otherwise.
