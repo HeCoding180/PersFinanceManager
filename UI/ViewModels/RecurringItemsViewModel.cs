@@ -22,6 +22,13 @@ namespace PersFinanceManager.UI.ViewModels
             UpdateTotals();
         }
 
+        //   ---   Events   ---
+
+        /// <summary>
+        /// Raised with the item that changed its position because the user changed its size.
+        /// </summary>
+        public event EventHandler<RecurringItemViewModel>? ItemMoved;
+
         //   ---   Properties   ---
 
         public ObservableCollection<RecurringItemViewModel> Items { get; } = [];
@@ -46,6 +53,16 @@ namespace PersFinanceManager.UI.ViewModels
 
         [ObservableProperty]
         public partial bool IsBreakdownVisible { get; private set; }
+
+        /// <summary>
+        /// Gets whether the items are ordered by size, starting with the largest one.
+        /// </summary>
+        private bool IsSortedBySize => ColorLimit is not null;
+
+        /// <summary>
+        /// Gets or sets the item that had the keyboard focus last.
+        /// </summary>
+        public RecurringItemViewModel? FocusedItem { get; set; }
 
         /// <summary>
         /// Gets or sets the item at the top of the visible area, or <see langword="null"/>
@@ -204,11 +221,11 @@ namespace PersFinanceManager.UI.ViewModels
         }
 
         /// <remarks>
-        /// Not called when an item is changed, as it would move away while the user is still editing it.
+        /// Only moves the other items around <see cref="FocusedItem"/>, as a moved item loses the keyboard focus.
         /// </remarks>
         private void SortItems()
         {
-            if (ColorLimit is null)
+            if (!IsSortedBySize)
                 return;
 
             List<RecurringItemViewModel> sorted =
@@ -218,8 +235,14 @@ namespace PersFinanceManager.UI.ViewModels
             {
                 int index = Items.IndexOf(sorted[i]);
 
-                if (index != i)
+                if (index != i && sorted[i] != FocusedItem)
+                {
                     Items.Move(index, i);
+                    continue;
+                }
+
+                for (; index > i; index--)
+                    Items.Move(index - 1, index);
             }
         }
 
@@ -227,8 +250,23 @@ namespace PersFinanceManager.UI.ViewModels
         {
             UpdateTotals();
 
-            if (sender is RecurringItemViewModel item)
-                await RunDatabaseOperationAsync(() => SaveItemsAsync(item));
+            if (sender is not RecurringItemViewModel item)
+                return;
+
+            Task save = RunDatabaseOperationAsync(() => SaveItemsAsync(item));
+
+            // Let the control that changed the value finish first, as it could be removed and added again.
+            await Task.Yield();
+            int previousIndex = Items.IndexOf(item);
+            SortItems();
+
+            if (Items.IndexOf(item) != previousIndex)
+            {
+                Refresh();
+                ItemMoved?.Invoke(this, item);
+            }
+
+            await save;
         }
 
         private void Refresh()

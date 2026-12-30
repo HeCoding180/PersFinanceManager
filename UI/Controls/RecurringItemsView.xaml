@@ -25,6 +25,7 @@
 
                 <ItemsControl
                     x:Name="ItemsList"
+                    GotFocus="ItemsList_GotFocus"
                     ItemTemplate="{x:Bind ItemTemplate, Mode=OneWay}"
                     ItemsSource="{x:Bind ViewModel.Items, Mode=OneWay}">
                     <ItemsControl.ItemsPanel>

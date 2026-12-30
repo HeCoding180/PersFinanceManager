@@ -3,6 +3,7 @@ using Microsoft.UI.Dispatching;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Input;
+using Microsoft.UI.Xaml.Media;
 using PersFinanceManager.UI.ViewModels;
 using System.Collections.Specialized;
 
@@ -115,10 +116,16 @@ namespace PersFinanceManager.UI.Controls
         private void OnViewModelChanged(DependencyPropertyChangedEventArgs e)
         {
             if (e.OldValue is RecurringItemsViewModel oldViewModel)
+            {
                 oldViewModel.Items.CollectionChanged -= Items_CollectionChanged;
+                oldViewModel.ItemMoved -= ViewModel_ItemMoved;
+            }
 
             if (e.NewValue is RecurringItemsViewModel newViewModel)
+            {
                 newViewModel.Items.CollectionChanged += Items_CollectionChanged;
+                newViewModel.ItemMoved += ViewModel_ItemMoved;
+            }
         }
 
         /// <remarks>
@@ -126,6 +133,32 @@ namespace PersFinanceManager.UI.Controls
         /// </remarks>
         private void Items_CollectionChanged(object? sender, NotifyCollectionChangedEventArgs e)
             => DispatcherQueue.TryEnqueue(DispatcherQueuePriority.Low, UpdateCurrentItem);
+
+        /// <summary>
+        /// Keeps the moved item in view, so the user doesn't lose track of it.
+        /// </summary>
+        private void ViewModel_ItemMoved(object? sender, RecurringItemViewModel item)
+            => DispatcherQueue.TryEnqueue(DispatcherQueuePriority.Low, () =>
+            {
+                ItemsList.UpdateLayout();
+                (ItemsList.ContainerFromItem(item) as UIElement)?.StartBringIntoView();
+            });
+
+        private void ItemsList_GotFocus(object sender, RoutedEventArgs e)
+        {
+            DependencyObject? element = e.OriginalSource as DependencyObject;
+
+            while (element is not null && element != ItemsList)
+            {
+                if (ViewModel is not null && ItemsList.ItemFromContainer(element) is RecurringItemViewModel item)
+                {
+                    ViewModel.FocusedItem = item;
+                    return;
+                }
+
+                element = VisualTreeHelper.GetParent(element);
+            }
+        }
 
         private void PageScrollViewer_ViewChanged(object? sender, ScrollViewerViewChangedEventArgs e)
         {
