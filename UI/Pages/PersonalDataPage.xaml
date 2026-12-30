@@ -3,17 +3,115 @@
     x:Class="PersFinanceManager.UI.Pages.PersonalDataPage"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:PersFinanceManager.UI.Controls"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:local="using:PersFinanceManager.UI.Pages"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:viewmodels="using:PersFinanceManager.UI.ViewModels"
+    Loaded="Page_Loaded"
     mc:Ignorable="d">
 
-    <Grid Padding="24,16,24,16" RowSpacing="24">
+    <Grid Padding="0,16,0,0" RowSpacing="24">
         <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
             <RowDefinition Height="Auto" />
             <RowDefinition Height="*" />
         </Grid.RowDefinitions>
-        <TextBlock x:Uid="PersonalDataPage/TitleText" Style="{StaticResource TitleTextBlockStyle}" />
-        <TextBlock x:Uid="PersonalDataPage/DescriptionText" Grid.Row="1" />
+
+        <TextBlock x:Uid="PersonalDataPage/TitleText" Margin="24,0,24,0" Style="{StaticResource TitleTextBlockStyle}" />
+
+        <InfoBar
+            x:Uid="PersonalDataPage/ErrorBar"
+            Grid.Row="1"
+            Margin="24,0,24,0"
+            IsOpen="{x:Bind IncomeStreams.IsErrorOpen, Mode=TwoWay}"
+            Message="{x:Bind IncomeStreams.ErrorMessage, Mode=OneWay}"
+            Severity="Error" />
+
+        <ScrollViewer x:Name="PageScrollViewer" Grid.Row="2" Padding="24,0,24,16">
+            <StackPanel Spacing="16">
+
+                <!-- The colors have to be opaque, as the content is scrolled below the sticky header -->
+                <Border
+                    x:Name="IncomeStreamsCard"
+                    Background="{ThemeResource SolidBackgroundFillColorQuarternaryBrush}"
+                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                    BorderThickness="1"
+                    CornerRadius="8">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+
+                        <Border
+                            x:Name="IncomeStreamsHeader"
+                            Padding="16,12,16,12"
+                            Background="{ThemeResource SolidBackgroundFillColorQuarternaryBrush}"
+                            Canvas.ZIndex="1"
+                            CornerRadius="7,7,0,0">
+                            <TextBlock x:Uid="PersonalDataPage/IncomeStreamsText" Style="{StaticResource SubtitleTextBlockStyle}" />
+                        </Border>
+
+                        <StackPanel
+                            Grid.Row="1"
+                            Padding="16,0,16,16"
+                            Spacing="24">
+                            <StackPanel Orientation="Horizontal" Spacing="48">
+                                <StackPanel>
+                                    <TextBlock x:Uid="PersonalDataPage/MonthlyIncomeText" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                                    <TextBlock Style="{StaticResource SubtitleTextBlockStyle}" Text="{x:Bind IncomeStreams.MonthlyIncome, Mode=OneWay}" />
+                                </StackPanel>
+                                <StackPanel>
+                                    <TextBlock x:Uid="PersonalDataPage/YearlyIncomeText" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                                    <TextBlock Style="{StaticResource SubtitleTextBlockStyle}" Text="{x:Bind IncomeStreams.YearlyIncome, Mode=OneWay}" />
+                                </StackPanel>
+                            </StackPanel>
+
+                            <controls:IncomeBreakdownBar Items="{x:Bind IncomeStreams.Breakdown, Mode=OneWay}" Visibility="{x:Bind IncomeStreams.IsBreakdownVisible, Mode=OneWay}" />
+
+                            <ItemsControl ItemsSource="{x:Bind IncomeStreams.Streams}">
+                                <ItemsControl.ItemsPanel>
+                                    <ItemsPanelTemplate>
+                                        <StackPanel Spacing="32" />
+                                    </ItemsPanelTemplate>
+                                </ItemsControl.ItemsPanel>
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate x:DataType="viewmodels:IncomeStreamViewModel">
+                                        <controls:IncomeStreamView ViewModel="{x:Bind}" />
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+
+                            <Button
+                                x:Uid="PersonalDataPage/AddIncomeButton"
+                                Height="64"
+                                HorizontalAlignment="Stretch"
+                                BorderThickness="0"
+                                Command="{x:Bind IncomeStreams.AddCommand}">
+                                <Button.Resources>
+                                    <ResourceDictionary>
+                                        <ResourceDictionary.ThemeDictionaries>
+                                            <ResourceDictionary x:Key="Default">
+                                                <StaticResource x:Key="ButtonBackground" ResourceKey="ControlAltFillColorTertiaryBrush" />
+                                                <StaticResource x:Key="ButtonBackgroundPointerOver" ResourceKey="ControlAltFillColorQuarternaryBrush" />
+                                                <StaticResource x:Key="ButtonBackgroundPressed" ResourceKey="ControlAltFillColorSecondaryBrush" />
+                                            </ResourceDictionary>
+                                            <ResourceDictionary x:Key="Light">
+                                                <StaticResource x:Key="ButtonBackground" ResourceKey="ControlAltFillColorTertiaryBrush" />
+                                                <StaticResource x:Key="ButtonBackgroundPointerOver" ResourceKey="ControlAltFillColorQuarternaryBrush" />
+                                                <StaticResource x:Key="ButtonBackgroundPressed" ResourceKey="ControlAltFillColorSecondaryBrush" />
+                                            </ResourceDictionary>
+                                            <ResourceDictionary x:Key="HighContrast" />
+                                        </ResourceDictionary.ThemeDictionaries>
+                                    </ResourceDictionary>
+                                </Button.Resources>
+                                <FontIcon FontSize="24" Glyph="&#xE710;" />
+                            </Button>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
     </Grid>
 </Page>
