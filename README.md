@@ -35,6 +35,7 @@ Everything else, such as groceries. Export a CSV file from your bank, select **I
 - **Time frame:** Import the entire file, a single month or a custom time frame. Expenses that were already imported are skipped.
 - **Columns and file format:** Both are detected. If the preview is wrong, select the columns yourself or open **File format**. The settings are used again for files with the same column names.
 - **Received money:** Only expenses are imported, so incomes and refunds are ignored.
+- **Beneficiary:** Many files only contain a description. Select **...** > **Set beneficiary** to name the beneficiary of all expenses with the same or a similar description, including the ones you import later.
 - **Category:** Click the dot next to an expense. The category can be used for all expenses of the beneficiary or only for this one. Select **No category** to clear it.
 - **Average:** The current month is only included if there is no other one.
 
