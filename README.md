@@ -8,7 +8,7 @@ Open **Income Streams** and select **+** to add an income with its time period a
 - **Irregular incomes:** Set **Time period** to **Custom**, for example for every 6 weeks.
 - **Deductions:** A percentage is taken from the full amount. A fixed amount is deducted every time you receive the income.
 - **Totals:** All totals are after deductions and are averages, so a weekly income counts 365 / 7 times per year.
-- **Breakdown bar:** Appears with two or more incomes. Point at a section to see its share.
+- **Breakdown bar:** Appears with two or more incomes. Point at a section to see its share, or click it to jump to that income.
 
 Use the **...** menus to rename, move or delete entries. For deductions, it appears when you point at them.
 

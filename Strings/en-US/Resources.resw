@@ -243,6 +243,18 @@
   <data name="IncomeBreakdownBar.YearlyText" xml:space="preserve">
     <value>Yearly: {0}</value>
   </data>
+  <data name="IncomeOverview.CurrentMonthlyText.Text" xml:space="preserve">
+    <value>Monthly</value>
+  </data>
+  <data name="IncomeOverview.CurrentYearlyText.Text" xml:space="preserve">
+    <value>Yearly</value>
+  </data>
+  <data name="IncomeOverview.MonthlyIncomeText.Text" xml:space="preserve">
+    <value>Monthly income</value>
+  </data>
+  <data name="IncomeOverview.YearlyIncomeText.Text" xml:space="preserve">
+    <value>Yearly income</value>
+  </data>
   <data name="IncomeStreamDialog.Dialog.Title" xml:space="preserve">
     <value>New income</value>
   </data>
@@ -297,17 +309,8 @@
   <data name="IncomeStreamsPage.ErrorBar.Title" xml:space="preserve">
     <value>The income streams could not be loaded or saved</value>
   </data>
-  <data name="IncomeStreamsPage.IncomeStreamsText.Text" xml:space="preserve">
-    <value>Income Streams</value>
-  </data>
-  <data name="IncomeStreamsPage.MonthlyIncomeText.Text" xml:space="preserve">
-    <value>Monthly income</value>
-  </data>
   <data name="IncomeStreamsPage.TitleText.Text" xml:space="preserve">
     <value>Income Streams</value>
-  </data>
-  <data name="IncomeStreamsPage.YearlyIncomeText.Text" xml:space="preserve">
-    <value>Yearly income</value>
   </data>
   <data name="InvestingPage.DescriptionText.Text" xml:space="preserve">
     <value>This is the Investing page</value>
