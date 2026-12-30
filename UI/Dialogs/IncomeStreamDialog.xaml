@@ -6,7 +6,7 @@
     xmlns:controls="using:PersFinanceManager.UI.Controls"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-    x:Uid="IncomeStreamDialog"
+    x:Uid="IncomeStreamDialog/Dialog"
     IsPrimaryButtonEnabled="{x:Bind ViewModel.HasName, Mode=OneWay}"
     Style="{StaticResource DefaultContentDialogStyle}"
     mc:Ignorable="d">
