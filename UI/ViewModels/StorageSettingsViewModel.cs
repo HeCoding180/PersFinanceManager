@@ -7,11 +7,11 @@ using PersFinanceManager.Resources;
 namespace PersFinanceManager.UI.ViewModels
 {
     /// <summary>
-    /// View model of the settings page.
+    /// View model of the storage settings page.
     /// </summary>
-    public sealed partial class SettingsViewModel : ObservableObject
+    public sealed partial class StorageSettingsViewModel : ObservableObject
     {
-        public SettingsViewModel()
+        public StorageSettingsViewModel()
         {
             DatabaseConfig config = ConfigManager.Config.Database;
             ProviderIndex = (int)config.Provider;
@@ -111,7 +111,7 @@ namespace PersFinanceManager.UI.ViewModels
                 }
 
                 if (ConfigManager.HasUnsavedChanges)
-                    ShowError(ResourceManager.GetString("SettingsPage/SaveFailed"));
+                    ShowError(ResourceManager.GetString("StorageSettingsPage/SaveFailed"));
                 else
                     IsSuccessOpen = true;
             }

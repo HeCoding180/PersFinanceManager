@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Page
+    x:Class="PersFinanceManager.UI.Pages.Settings.StorageSettingsPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="using:PersFinanceManager.UI.Pages.Settings"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:toolkit="using:CommunityToolkit.WinUI.Controls"
+    mc:Ignorable="d">
+
+    <Grid Padding="0,16,0,0" RowSpacing="24">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        <BreadcrumbBar
+            Margin="24,0,24,0"
+            ItemClicked="BreadcrumbBar_ItemClicked"
+            ItemsSource="{x:Bind Breadcrumbs}">
+            <BreadcrumbBar.ItemTemplate>
+                <DataTemplate x:DataType="x:String">
+                    <TextBlock Style="{StaticResource TitleTextBlockStyle}" Text="{x:Bind}" />
+                </DataTemplate>
+            </BreadcrumbBar.ItemTemplate>
+        </BreadcrumbBar>
+        <ScrollViewer Grid.Row="1" Padding="24,0,24,16">
+            <StackPanel Spacing="4">
+                <TextBlock x:Uid="StorageSettingsPage/DatabaseTitleText" Style="{StaticResource BodyStrongTextBlockStyle}" />
+
+                <toolkit:SettingsCard x:Uid="StorageSettingsPage/ProviderCard">
+                    <toolkit:SettingsCard.HeaderIcon>
+                        <FontIcon Glyph="&#xEDA2;" />
+                    </toolkit:SettingsCard.HeaderIcon>
+                    <!-- Same order as the DatabaseProvider enum -->
+                    <ComboBox MinWidth="240" SelectedIndex="{x:Bind ViewModel.ProviderIndex, Mode=TwoWay}">
+                        <ComboBoxItem x:Uid="StorageSettingsPage/ProviderLocalItem" />
+                        <ComboBoxItem x:Uid="StorageSettingsPage/ProviderPostgreSqlItem" />
+                    </ComboBox>
+                </toolkit:SettingsCard>
+
+                <toolkit:SettingsExpander
+                    x:Uid="StorageSettingsPage/ConnectionExpander"
+                    IsExpanded="True"
+                    Visibility="{x:Bind ViewModel.IsExternalSelected, Mode=OneWay}">
+                    <toolkit:SettingsExpander.HeaderIcon>
+                        <FontIcon Glyph="&#xE968;" />
+                    </toolkit:SettingsExpander.HeaderIcon>
+                    <toolkit:SettingsExpander.Items>
+                        <toolkit:SettingsCard x:Uid="StorageSettingsPage/HostCard">
+                            <TextBox MinWidth="240" Text="{x:Bind ViewModel.Host, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                        </toolkit:SettingsCard>
+                        <toolkit:SettingsCard x:Uid="StorageSettingsPage/PortCard">
+                            <NumberBox
+                                MinWidth="240"
+                                Maximum="65535"
+                                Minimum="1"
+                                Value="{x:Bind ViewModel.Port, Mode=TwoWay}" />
+                        </toolkit:SettingsCard>
+                        <toolkit:SettingsCard x:Uid="StorageSettingsPage/DatabaseNameCard">
+                            <TextBox MinWidth="240" Text="{x:Bind ViewModel.DatabaseName, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                        </toolkit:SettingsCard>
+                        <toolkit:SettingsCard x:Uid="StorageSettingsPage/UsernameCard">
+                            <TextBox MinWidth="240" Text="{x:Bind ViewModel.Username, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                        </toolkit:SettingsCard>
+                        <toolkit:SettingsCard x:Uid="StorageSettingsPage/PasswordCard">
+                            <PasswordBox MinWidth="240" Password="{x:Bind ViewModel.Password, Mode=TwoWay}" />
+                        </toolkit:SettingsCard>
+                        <toolkit:SettingsCard x:Uid="StorageSettingsPage/EncryptionCard">
+                            <!-- Same order as the ConnectionEncryption enum -->
+                            <ComboBox MinWidth="240" SelectedIndex="{x:Bind ViewModel.EncryptionIndex, Mode=TwoWay}">
+                                <ComboBoxItem x:Uid="StorageSettingsPage/EncryptionVerifiedItem" />
+                                <ComboBoxItem x:Uid="StorageSettingsPage/EncryptionUnverifiedItem" />
+                                <ComboBoxItem x:Uid="StorageSettingsPage/EncryptionNoneItem" />
+                            </ComboBox>
+                        </toolkit:SettingsCard>
+                    </toolkit:SettingsExpander.Items>
+                </toolkit:SettingsExpander>
+
+                <StackPanel
+                    Margin="0,8,0,0"
+                    Orientation="Horizontal"
+                    Spacing="12">
+                    <Button
+                        x:Uid="StorageSettingsPage/ApplyButton"
+                        Command="{x:Bind ViewModel.ApplyCommand}"
+                        Style="{StaticResource AccentButtonStyle}" />
+                    <ProgressRing
+                        Width="20"
+                        Height="20"
+                        IsActive="{x:Bind ViewModel.ApplyCommand.IsRunning, Mode=OneWay}" />
+                </StackPanel>
+                <InfoBar
+                    x:Uid="StorageSettingsPage/SuccessBar"
+                    IsOpen="{x:Bind ViewModel.IsSuccessOpen, Mode=TwoWay}"
+                    Severity="Success" />
+                <InfoBar
+                    x:Uid="StorageSettingsPage/ErrorBar"
+                    IsOpen="{x:Bind ViewModel.IsErrorOpen, Mode=TwoWay}"
+                    Message="{x:Bind ViewModel.ErrorMessage, Mode=OneWay}"
+                    Severity="Error" />
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</Page>

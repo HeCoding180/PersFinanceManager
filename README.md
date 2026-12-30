@@ -6,7 +6,7 @@ By default, your data is stored in a local database on your PC. **Uninstalling t
 
 To use a PostgreSQL server instead:
 1. Create an empty database and a user that is allowed to create tables in it.
-2. In the app, open **Settings** and set **Storage location** to **PostgreSQL server**.
+2. In the app, open **Settings** > **Storage** and set **Storage location** to **PostgreSQL server**.
 3. Enter the connection details and select **Connect and save**.
 
 Existing data is not moved when you switch.

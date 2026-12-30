@@ -174,70 +174,76 @@
   <data name="SavingsPage.TitleText.Text" xml:space="preserve">
     <value>Savings</value>
   </data>
-  <data name="SettingsPage.ApplyButton.Content" xml:space="preserve">
-    <value>Connect and save</value>
-  </data>
-  <data name="SettingsPage.ConnectionExpander.Description" xml:space="preserve">
-    <value>The account needs permission to create tables in the database</value>
-  </data>
-  <data name="SettingsPage.ConnectionExpander.Header" xml:space="preserve">
-    <value>PostgreSQL connection</value>
-  </data>
-  <data name="SettingsPage.DatabaseNameCard.Header" xml:space="preserve">
-    <value>Database name</value>
-  </data>
-  <data name="SettingsPage.DatabaseTitleText.Text" xml:space="preserve">
+  <data name="SettingsPage.StorageCard.Description" xml:space="preserve">
     <value>Database</value>
   </data>
-  <data name="SettingsPage.EncryptionCard.Header" xml:space="preserve">
-    <value>Encryption</value>
-  </data>
-  <data name="SettingsPage.EncryptionNoneItem.Content" xml:space="preserve">
-    <value>Not encrypted</value>
-  </data>
-  <data name="SettingsPage.EncryptionUnverifiedItem.Content" xml:space="preserve">
-    <value>Encrypted, accept any certificate</value>
-  </data>
-  <data name="SettingsPage.EncryptionVerifiedItem.Content" xml:space="preserve">
-    <value>Encrypted, verify certificate</value>
-  </data>
-  <data name="SettingsPage.ErrorBar.Title" xml:space="preserve">
-    <value>The database was not changed</value>
-  </data>
-  <data name="SettingsPage.HostCard.Header" xml:space="preserve">
-    <value>Server</value>
-  </data>
-  <data name="SettingsPage.PasswordCard.Description" xml:space="preserve">
-    <value>Leave empty to use the saved password</value>
-  </data>
-  <data name="SettingsPage.PasswordCard.Header" xml:space="preserve">
-    <value>Password</value>
-  </data>
-  <data name="SettingsPage.PortCard.Header" xml:space="preserve">
-    <value>Port</value>
-  </data>
-  <data name="SettingsPage.ProviderCard.Description" xml:space="preserve">
-    <value>Existing data is not moved when you switch</value>
-  </data>
-  <data name="SettingsPage.ProviderCard.Header" xml:space="preserve">
-    <value>Storage location</value>
-  </data>
-  <data name="SettingsPage.ProviderLocalItem.Content" xml:space="preserve">
-    <value>This PC</value>
-  </data>
-  <data name="SettingsPage.ProviderPostgreSqlItem.Content" xml:space="preserve">
-    <value>PostgreSQL server</value>
-  </data>
-  <data name="SettingsPage.SaveFailed" xml:space="preserve">
-    <value>The database is connected, but the settings could not be saved.</value>
-  </data>
-  <data name="SettingsPage.SuccessBar.Title" xml:space="preserve">
-    <value>Connected and saved</value>
+  <data name="SettingsPage.StorageCard.Header" xml:space="preserve">
+    <value>Storage</value>
   </data>
   <data name="SettingsPage.TitleText.Text" xml:space="preserve">
     <value>Settings</value>
   </data>
-  <data name="SettingsPage.UsernameCard.Header" xml:space="preserve">
+  <data name="StorageSettingsPage.ApplyButton.Content" xml:space="preserve">
+    <value>Connect and save</value>
+  </data>
+  <data name="StorageSettingsPage.ConnectionExpander.Description" xml:space="preserve">
+    <value>The account needs permission to create tables in the database</value>
+  </data>
+  <data name="StorageSettingsPage.ConnectionExpander.Header" xml:space="preserve">
+    <value>PostgreSQL connection</value>
+  </data>
+  <data name="StorageSettingsPage.DatabaseNameCard.Header" xml:space="preserve">
+    <value>Database name</value>
+  </data>
+  <data name="StorageSettingsPage.DatabaseTitleText.Text" xml:space="preserve">
+    <value>Database</value>
+  </data>
+  <data name="StorageSettingsPage.EncryptionCard.Header" xml:space="preserve">
+    <value>Encryption</value>
+  </data>
+  <data name="StorageSettingsPage.EncryptionNoneItem.Content" xml:space="preserve">
+    <value>Not encrypted</value>
+  </data>
+  <data name="StorageSettingsPage.EncryptionUnverifiedItem.Content" xml:space="preserve">
+    <value>Encrypted, accept any certificate</value>
+  </data>
+  <data name="StorageSettingsPage.EncryptionVerifiedItem.Content" xml:space="preserve">
+    <value>Encrypted, verify certificate</value>
+  </data>
+  <data name="StorageSettingsPage.ErrorBar.Title" xml:space="preserve">
+    <value>The database was not changed</value>
+  </data>
+  <data name="StorageSettingsPage.HostCard.Header" xml:space="preserve">
+    <value>Server</value>
+  </data>
+  <data name="StorageSettingsPage.PasswordCard.Description" xml:space="preserve">
+    <value>Leave empty to use the saved password</value>
+  </data>
+  <data name="StorageSettingsPage.PasswordCard.Header" xml:space="preserve">
+    <value>Password</value>
+  </data>
+  <data name="StorageSettingsPage.PortCard.Header" xml:space="preserve">
+    <value>Port</value>
+  </data>
+  <data name="StorageSettingsPage.ProviderCard.Description" xml:space="preserve">
+    <value>Existing data is not moved when you switch</value>
+  </data>
+  <data name="StorageSettingsPage.ProviderCard.Header" xml:space="preserve">
+    <value>Storage location</value>
+  </data>
+  <data name="StorageSettingsPage.ProviderLocalItem.Content" xml:space="preserve">
+    <value>This PC</value>
+  </data>
+  <data name="StorageSettingsPage.ProviderPostgreSqlItem.Content" xml:space="preserve">
+    <value>PostgreSQL server</value>
+  </data>
+  <data name="StorageSettingsPage.SaveFailed" xml:space="preserve">
+    <value>The database is connected, but the settings could not be saved.</value>
+  </data>
+  <data name="StorageSettingsPage.SuccessBar.Title" xml:space="preserve">
+    <value>Connected and saved</value>
+  </data>
+  <data name="StorageSettingsPage.UsernameCard.Header" xml:space="preserve">
     <value>User name</value>
   </data>
   <data name="Words.Day.Plural" xml:space="preserve">
