@@ -144,7 +144,7 @@ namespace PersFinanceManager.UI.ViewModels
                     return;
 
                 string text = await CsvReader.ReadTextAsync(path);
-                CsvImportViewModel import = new(Path.GetFileName(path), text, [.. GetExpenses().Select(ToImportedExpense)]);
+                CsvImportViewModel import = new(Path.GetFileName(path), text, GetExpenses().Select(ToImportedExpense).ToList());
 
                 // The database could have been changed while the dialog was open.
                 if (!await dialogs.ImportCsvAsync(import) || loadAttempt != LoadAttempt)

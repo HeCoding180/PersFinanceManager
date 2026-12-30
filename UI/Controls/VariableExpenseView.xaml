@@ -20,7 +20,7 @@
         </Grid.ColumnDefinitions>
 
         <Button
-            Padding="12"
+            Padding="11"
             AutomationProperties.Name="{x:Bind ViewModel.CategoryName, Mode=OneWay}"
             Command="{x:Bind ViewModel.EditCategoryCommand, Mode=OneWay}"
             Style="{StaticResource SubtleButtonStyle}"
