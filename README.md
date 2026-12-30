@@ -33,6 +33,15 @@ Everything else, such as groceries. Export a CSV file from your bank, select **I
 
 To rename, recolor, reorder or delete categories, open **Settings** > **Expenses**.
 
+## Savings
+
+Open **Savings** and select **+** to add an amount that you save regularly. Totals, breakdown bar and menus work as for income streams.
+
+- **Left per time period:** What remains of your income after all expenses and the other savings. It is red and negative if you already use more than you receive. Variable expenses count with their monthly average.
+- **Target amount:** Shows how long it takes to reach an amount.
+- **Endless:** Shows how much you will have saved over the next 5 to 50 years, without interest.
+- **Already saved:** The amount you start with. It doesn't increase on its own, so update it from time to time.
+
 ## Where your data is stored
 By default, your data is stored in a local database on your PC. **Uninstalling the app deletes it.**
 
