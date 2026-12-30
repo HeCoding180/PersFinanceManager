@@ -48,6 +48,7 @@
 
         <TextBlock
             Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+            Style="{StaticResource BodyTextBlockStyle}"
             Text="{x:Bind ViewModel.LinkedPayments, Mode=OneWay}"
             Visibility="{x:Bind ViewModel.HasLinkedPayments, Mode=OneWay, FallbackValue=Collapsed}" />
 
