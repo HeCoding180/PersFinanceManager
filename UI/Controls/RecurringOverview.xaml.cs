@@ -90,12 +90,20 @@ namespace PersFinanceManager.UI.Controls
         /// <summary>
         /// Gets the height of the expanded version, regardless of which one is displayed.
         /// </summary>
-        public double ExpandedHeight => ActualHeight - HeaderGrid.ActualHeight + TotalPanel.ActualHeight;
+        public double ExpandedHeight => ActualHeight - HeaderHeight + TotalPanel.ActualHeight;
 
         /// <summary>
         /// Gets the height of the compact version, regardless of which one is displayed.
         /// </summary>
-        public double CompactHeight => ActualHeight - HeaderGrid.ActualHeight + CurrentItemPanel.ActualHeight;
+        public double CompactHeight => ActualHeight - HeaderHeight + CurrentItemPanel.ActualHeight;
+
+        /// <summary>
+        /// Gets the height the header takes up in the card.
+        /// </summary>
+        /// <remarks>
+        /// The actual height can't be used, as it includes the part of the hidden version that is cut off.
+        /// </remarks>
+        private double HeaderHeight => HeaderGrid.DesiredSize.Height;
 
         private void OnViewModelChanged(DependencyPropertyChangedEventArgs e)
         {
@@ -129,7 +137,7 @@ namespace PersFinanceManager.UI.Controls
             CurrentItemPanel.Opacity = targetOpacity;
             TotalPanel.Opacity = 1 - targetOpacity;
 
-            double previousHeight = HeaderGrid.ActualHeight;
+            double previousHeight = HeaderHeight;
             UpdateHeaderHeight();
 
             if (_areAnimationsEnabled)
