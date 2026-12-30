@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<UserControl
+    x:Class="PersFinanceManager.UI.Controls.IncomeStreamEditor"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:PersFinanceManager.UI.Controls"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:viewmodels="using:PersFinanceManager.UI.ViewModels"
+    mc:Ignorable="d">
+
+    <StackPanel Spacing="12">
+        <Grid ColumnSpacing="12">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <NumberBox
+                x:Name="AmountBox"
+                Header="{x:Bind ViewModel.AmountHeader, Mode=OneWay}"
+                Minimum="0"
+                Value="{x:Bind ViewModel.Amount, Mode=TwoWay}" />
+
+            <!-- Same order as the TimeUnit enum, followed by the custom period -->
+            <ComboBox
+                x:Uid="IncomeStreamEditor/PeriodBox"
+                Grid.Column="1"
+                HorizontalAlignment="Stretch"
+                SelectedIndex="{x:Bind ViewModel.PeriodIndex, Mode=TwoWay}">
+                <ComboBoxItem x:Uid="IncomeStreamEditor/DailyItem" />
+                <ComboBoxItem x:Uid="IncomeStreamEditor/WeeklyItem" />
+                <ComboBoxItem x:Uid="IncomeStreamEditor/MonthlyItem" />
+                <ComboBoxItem x:Uid="IncomeStreamEditor/YearlyItem" />
+                <ComboBoxItem x:Uid="IncomeStreamEditor/CustomItem" />
+            </ComboBox>
+        </Grid>
+
+        <Grid ColumnSpacing="12" Visibility="{x:Bind ViewModel.IsCustomPeriod, Mode=OneWay, FallbackValue=Collapsed}">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <TextBlock x:Uid="IncomeStreamEditor/EveryText" VerticalAlignment="Center" />
+
+            <NumberBox
+                x:Name="PeriodCountBox"
+                x:Uid="IncomeStreamEditor/PeriodCountBox"
+                Grid.Column="1"
+                Minimum="1"
+                SpinButtonPlacementMode="Compact"
+                Value="{x:Bind ViewModel.PeriodCount, Mode=TwoWay}" />
+
+            <ComboBox
+                x:Uid="IncomeStreamEditor/TimeUnitBox"
+                Grid.Column="2"
+                HorizontalAlignment="Stretch"
+                ItemsSource="{x:Bind ViewModel.TimeUnits, Mode=OneWay}"
+                SelectedIndex="{x:Bind ViewModel.TimeUnitIndex, Mode=TwoWay}">
+                <ComboBox.ItemTemplate>
+                    <DataTemplate x:DataType="viewmodels:TimeUnitOption">
+                        <TextBlock Text="{x:Bind Text, Mode=OneWay}" />
+                    </DataTemplate>
+                </ComboBox.ItemTemplate>
+            </ComboBox>
+        </Grid>
+
+        <Grid>
+            <TextBlock
+                x:Uid="IncomeStreamEditor/DeductionsText"
+                VerticalAlignment="Center"
+                Style="{StaticResource BodyStrongTextBlockStyle}" />
+
+            <Button
+                x:Uid="IncomeStreamEditor/AddDeductionButton"
+                HorizontalAlignment="Right"
+                Command="{x:Bind ViewModel.AddDeductionCommand, Mode=OneWay}"
+                Style="{StaticResource SubtleButtonStyle}">
+                <FontIcon FontSize="16" Glyph="&#xE710;" />
+            </Button>
+        </Grid>
+
+        <ItemsControl ItemsSource="{x:Bind ViewModel.Deductions, Mode=OneWay}">
+            <ItemsControl.ItemsPanel>
+                <ItemsPanelTemplate>
+                    <StackPanel Spacing="8" />
+                </ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
+            <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="viewmodels:DeductionViewModel">
+                    <controls:DeductionView ViewModel="{x:Bind}" />
+                </DataTemplate>
+            </ItemsControl.ItemTemplate>
+        </ItemsControl>
+    </StackPanel>
+</UserControl>
