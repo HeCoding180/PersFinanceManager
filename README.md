@@ -1,6 +1,17 @@
 # PersFinanceManager
 A personal finance manager that helps getting an overview of expenses, increase savings, sets savings goals and plan on how leftover money is used.
 
+## Income streams
+
+Open **Personal Data** and select **+** to add an income with its time period and deductions. Changes are saved automatically.
+
+- **Irregular incomes:** Set **Time period** to **Custom**, for example for every 6 weeks.
+- **Deductions:** A percentage is taken from the full amount. A fixed amount is deducted every time you receive the income.
+- **Totals:** All totals are after deductions and are averages, so a weekly income counts 365 / 7 times per year.
+- **Breakdown bar:** Appears with two or more incomes. Point at a section to see its share.
+
+Use the **...** menus to rename, move or delete entries. For deductions, it appears when you point at them.
+
 ## Where your data is stored
 By default, your data is stored in a local database on your PC. **Uninstalling the app deletes it.**
 
