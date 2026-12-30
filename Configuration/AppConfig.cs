@@ -12,6 +12,12 @@ namespace PersFinanceManager.Configuration
     public sealed partial class AppConfig : ObservableObject
     {
         /// <summary>
+        /// Gets or sets the currency amounts are displayed in. Amounts are not converted when it changes.
+        /// </summary>
+        [ObservableProperty]
+        public partial Currency Currency { get; set; } = Currency.CHF;
+
+        /// <summary>
         /// Gets or sets where the user data is stored.
         /// </summary>
         [ObservableProperty]
