@@ -33,7 +33,7 @@ namespace PersFinanceManager.UI.ViewModels
             Id = stream.Id;
             ColorIndex = stream.ColorIndex;
             SortOrder = stream.SortOrder;
-            TimeUnits = [.. Enum.GetValues<TimeUnit>().Select(unit => new TimeUnitOption(unit, stream.PeriodCount))];
+            TimeUnits = Enum.GetValues<TimeUnit>().Select(unit => new TimeUnitOption(unit, stream.PeriodCount)).ToList();
 
             Name = stream.Name;
             Amount = (double)stream.Amount;

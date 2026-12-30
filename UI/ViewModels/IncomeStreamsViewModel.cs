@@ -222,15 +222,14 @@ namespace PersFinanceManager.UI.ViewModels
             List<IncomeStream> sources = [.. streams.Where(stream => stream.GetYearlyNet() > 0m)];
             decimal sourcesTotal = sources.Sum(stream => stream.GetYearlyNet());
 
-            Breakdown =
-            [
-                .. sources.Select(stream => new IncomeBreakdownItem(
+            Breakdown = sources
+                .Select(stream => new IncomeBreakdownItem(
                     stream.Name,
                     stream.ColorIndex,
                     (double)(stream.GetYearlyNet() / sourcesTotal),
                     stream.GetYearlyNet() / TimeUnitExtensions.MONTHS_PER_YEAR,
                     stream.GetYearlyNet()))
-            ];
+                .ToList();
 
             IsBreakdownVisible = Streams.Count > 1 && Breakdown.Count > 0;
         }
