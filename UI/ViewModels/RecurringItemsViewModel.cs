@@ -145,6 +145,16 @@ namespace PersFinanceManager.UI.ViewModels
         /// <returns>The new item, or <see langword="null"/> if the user canceled.</returns>
         protected abstract Task<RecurringItemViewModel?> CreateItemAsync(int colorIndex, int sortOrder);
 
+        /// <summary>
+        /// Called after the totals were updated, for example because an item was added, changed or deleted.
+        /// </summary>
+        /// <remarks>
+        /// Also called by the constructor of this class.
+        /// </remarks>
+        protected virtual void OnTotalsUpdated()
+        {
+        }
+
         protected override void Clear()
         {
             foreach (RecurringItemViewModel item in Items)
@@ -218,6 +228,7 @@ namespace PersFinanceManager.UI.ViewModels
                 .ToList();
 
             IsBreakdownVisible = Items.Count > 1 && Breakdown.Count > 0;
+            OnTotalsUpdated();
         }
     }
 }
