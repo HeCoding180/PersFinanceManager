@@ -22,7 +22,7 @@ namespace PersFinanceManager.Database
         //   ---   Events   ---
 
         /// <summary>
-        /// Raised when <see cref="LastError"/> was updated.
+        /// Raised when <see cref="LastError"/> and <see cref="IsReady"/> were updated, also after switching to another database.
         /// </summary>
         public static event EventHandler? StateChanged;
 
@@ -32,6 +32,11 @@ namespace PersFinanceManager.Database
         /// Gets the reason why the selected database can't be used, or <see langword="null"/> if there is no problem.
         /// </summary>
         public static Exception? LastError { get; private set; }
+
+        /// <summary>
+        /// Gets whether the selected database can be used. This is <see langword="false"/> until it was opened on startup.
+        /// </summary>
+        public static bool IsReady { get; private set; }
 
         //   ---   Public Methods   ---
 
@@ -90,6 +95,7 @@ namespace PersFinanceManager.Database
         private static void SetState(Exception? error)
         {
             LastError = error;
+            IsReady = error is null;
             StateChanged?.Invoke(null, EventArgs.Empty);
         }
 

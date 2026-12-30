@@ -38,7 +38,11 @@ namespace PersFinanceManager
             ConfigManager.Load();
 
             _window = new MainWindow();
-            _window.Closed += (_, _) => ConfigManager.Save();
+            _window.Closed += (_, _) =>
+            {
+                ConfigManager.Save();
+                DatabaseQueue.WaitForCompletion(TimeSpan.FromSeconds(5));
+            };
             _window.Activate();
 
             await DatabaseManager.InitializeAsync();
