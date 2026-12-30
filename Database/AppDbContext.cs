@@ -23,6 +23,8 @@ namespace PersFinanceManager.Database
 
         public DbSet<Beneficiary> Beneficiaries => Set<Beneficiary>();
 
+        public DbSet<BeneficiaryRule> BeneficiaryRules => Set<BeneficiaryRule>();
+
         public DbSet<ExpenseCategory> ExpenseCategories => Set<ExpenseCategory>();
 
         public DbSet<Saving> Savings => Set<Saving>();
@@ -66,6 +68,16 @@ namespace PersFinanceManager.Database
                     .WithMany()
                     .HasForeignKey(beneficiary => beneficiary.CategoryId)
                     .OnDelete(DeleteBehavior.SetNull);
+            });
+
+            modelBuilder.Entity<BeneficiaryRule>(entity =>
+            {
+                entity.Property(rule => rule.Id).ValueGeneratedNever();
+                entity.Property(rule => rule.MatchType).HasConversion<string>();
+                entity.HasOne<Beneficiary>()
+                    .WithMany()
+                    .HasForeignKey(rule => rule.BeneficiaryId)
+                    .OnDelete(DeleteBehavior.Cascade);
             });
 
             modelBuilder.Entity<VariableExpense>(entity =>

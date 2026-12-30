@@ -65,6 +65,12 @@
                             <FontIcon Glyph="&#xE8EC;" />
                         </MenuFlyoutItem.Icon>
                     </MenuFlyoutItem>
+                    <MenuFlyoutItem x:Uid="VariableExpenseView/BeneficiaryItem" Command="{x:Bind ViewModel.SetBeneficiaryCommand, Mode=OneWay}">
+                        <MenuFlyoutItem.Icon>
+                            <FontIcon Glyph="&#xE77B;" />
+                        </MenuFlyoutItem.Icon>
+                    </MenuFlyoutItem>
+                    <MenuFlyoutSeparator />
                     <MenuFlyoutItem x:Uid="Generic/DeleteItem" Command="{x:Bind ViewModel.DeleteCommand, Mode=OneWay}">
                         <MenuFlyoutItem.Icon>
                             <FontIcon Glyph="&#xE74D;" />

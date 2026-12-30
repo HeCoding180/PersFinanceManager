@@ -127,16 +127,11 @@ namespace PersFinanceManager.Import
                 => IsMostly(samples, column, cell => !IsDate(cell) && !IsAmount(cell) && !DateParser.TryParseTime(cell, out _)))];
 
             int? beneficiaryColumn = FindNamed(textColumns, names, _beneficiaryNames, _otherBeneficiaryNames);
-            int? descriptionColumn = FindNamed(
-                textColumns.Where(column => column != beneficiaryColumn), names, _descriptionNames, []);
+            List<int> otherColumns = [.. textColumns.Where(column => column != beneficiaryColumn)];
 
-            // Many files only have a single text that contains the beneficiary.
-            if (beneficiaryColumn is null)
-            {
-                beneficiaryColumn = descriptionColumn ?? FindLongestText(samples, textColumns);
-                descriptionColumn = FindNamed(
-                    textColumns.Where(column => column != beneficiaryColumn), names, _descriptionNames, []);
-            }
+            // Many files only have a description that contains the beneficiary, so it can't be the beneficiary itself.
+            int? descriptionColumn = FindNamed(otherColumns, names, _descriptionNames, [])
+                ?? (beneficiaryColumn is null ? FindLongestText(samples, otherColumns) : null);
 
             return DetectValues(rows, format with
             {

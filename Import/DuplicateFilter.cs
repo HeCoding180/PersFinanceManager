@@ -28,7 +28,15 @@ namespace PersFinanceManager.Import
             return result;
         }
 
+        /// <remarks>
+        /// The same text can be imported as the beneficiary or as the description, depending on the selected columns.
+        /// </remarks>
         private static ImportedExpense GetKey(ImportedExpense expense)
-            => expense with { Time = null, Beneficiary = expense.Beneficiary.ToUpperInvariant() };
+            => expense with
+            {
+                Time = null,
+                Beneficiary = "",
+                Description = $"{expense.Beneficiary} {expense.Description}".Trim().ToUpperInvariant()
+            };
     }
 }
