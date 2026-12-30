@@ -4,15 +4,15 @@ using Microsoft.UI.Xaml.Controls;
 namespace PersFinanceManager.UI.Controls
 {
     /// <summary>
-    /// Dot in the color of an income stream.
+    /// Dot in the color of an item.
     /// </summary>
-    public sealed partial class IncomeColorDot : UserControl
+    public sealed partial class ColorDot : UserControl
     {
         public static readonly DependencyProperty ColorIndexProperty = DependencyProperty.Register(
-            nameof(ColorIndex), typeof(int), typeof(IncomeColorDot),
-            new PropertyMetadata(0, (sender, _) => ((IncomeColorDot)sender).UpdateColor()));
+            nameof(ColorIndex), typeof(int), typeof(ColorDot),
+            new PropertyMetadata(0, (sender, _) => ((ColorDot)sender).UpdateColor()));
 
-        public IncomeColorDot()
+        public ColorDot()
         {
             InitializeComponent();
 
@@ -26,6 +26,6 @@ namespace PersFinanceManager.UI.Controls
             set => SetValue(ColorIndexProperty, value);
         }
 
-        private void UpdateColor() => Dot.Fill = IncomeColors.CreateBrush(ColorIndex, ActualTheme);
+        private void UpdateColor() => Dot.Fill = ItemColors.CreateBrush(ColorIndex, ActualTheme);
     }
 }

@@ -1,11 +1,12 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <UserControl
-    x:Class="PersFinanceManager.UI.Controls.IncomeColorDot"
+    x:Class="PersFinanceManager.UI.Controls.BreakdownBar"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     mc:Ignorable="d">
 
-    <Ellipse x:Name="Dot" Width="12" Height="12" />
+    <!-- The sections are created in the code, as their widths depend on the items -->
+    <Grid x:Name="SectionsGrid" Height="24" ColumnSpacing="2" />
 </UserControl>

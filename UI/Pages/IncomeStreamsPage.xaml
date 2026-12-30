@@ -27,79 +27,15 @@
             Message="{x:Bind ViewModel.ErrorMessage, Mode=OneWay}"
             Severity="Error" />
 
-        <!-- The top margin hides the scrolled content behind the overview, so it can't be seen at its rounded top corners -->
-        <ScrollViewer
-            x:Name="PageScrollViewer"
+        <controls:RecurringItemsView
+            x:Uid="IncomeStreamsPage/ItemsView"
             Grid.Row="2"
-            Margin="0,8,0,0"
-            Padding="24,0,24,16"
-            ViewChanged="PageScrollViewer_ViewChanged">
-            <StackPanel
-                x:Name="ContentPanel"
-                BringIntoViewRequested="ContentPanel_BringIntoViewRequested"
-                SizeChanged="ContentPanel_SizeChanged">
-
-                <!-- Keeps the space below the expanded overview free -->
-                <Border x:Name="OverviewSpacer" />
-
-                <ItemsControl x:Name="StreamsControl" ItemsSource="{x:Bind ViewModel.Streams}">
-                    <ItemsControl.ItemsPanel>
-                        <ItemsPanelTemplate>
-                            <StackPanel />
-                        </ItemsPanelTemplate>
-                    </ItemsControl.ItemsPanel>
-                    <ItemsControl.ItemTemplate>
-                        <DataTemplate x:DataType="viewmodels:IncomeStreamViewModel">
-                            <Border
-                                Margin="0,0,0,16"
-                                Padding="16"
-                                Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
-                                BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
-                                BorderThickness="1"
-                                CornerRadius="8">
-                                <controls:IncomeStreamView ViewModel="{x:Bind}" />
-                            </Border>
-                        </DataTemplate>
-                    </ItemsControl.ItemTemplate>
-                </ItemsControl>
-
-                <Button
-                    x:Uid="IncomeStreamsPage/AddIncomeButton"
-                    Height="54"
-                    HorizontalAlignment="Stretch"
-                    BorderThickness="0"
-                    Command="{x:Bind ViewModel.AddCommand}"
-                    CornerRadius="8">
-                    <Button.Resources>
-                        <ResourceDictionary>
-                            <ResourceDictionary.ThemeDictionaries>
-                                <ResourceDictionary x:Key="Default">
-                                    <StaticResource x:Key="ButtonBackground" ResourceKey="ControlAltFillColorTertiaryBrush" />
-                                    <StaticResource x:Key="ButtonBackgroundPointerOver" ResourceKey="ControlAltFillColorQuarternaryBrush" />
-                                    <StaticResource x:Key="ButtonBackgroundPressed" ResourceKey="ControlAltFillColorSecondaryBrush" />
-                                </ResourceDictionary>
-                                <ResourceDictionary x:Key="Light">
-                                    <StaticResource x:Key="ButtonBackground" ResourceKey="ControlAltFillColorTertiaryBrush" />
-                                    <StaticResource x:Key="ButtonBackgroundPointerOver" ResourceKey="ControlAltFillColorQuarternaryBrush" />
-                                    <StaticResource x:Key="ButtonBackgroundPressed" ResourceKey="ControlAltFillColorSecondaryBrush" />
-                                </ResourceDictionary>
-                                <ResourceDictionary x:Key="HighContrast" />
-                            </ResourceDictionary.ThemeDictionaries>
-                        </ResourceDictionary>
-                    </Button.Resources>
-                    <FontIcon FontSize="24" Glyph="&#xE710;" />
-                </Button>
-            </StackPanel>
-        </ScrollViewer>
-
-        <controls:IncomeOverview
-            x:Name="Overview"
-            Grid.Row="2"
-            Margin="24,0,24,0"
-            VerticalAlignment="Top"
-            PointerWheelChanged="Overview_PointerWheelChanged"
-            SizeChanged="Overview_SizeChanged"
-            StreamClicked="Overview_StreamClicked"
-            ViewModel="{x:Bind ViewModel}" />
+            ViewModel="{x:Bind ViewModel}">
+            <controls:RecurringItemsView.ItemTemplate>
+                <DataTemplate x:DataType="viewmodels:IncomeStreamViewModel">
+                    <controls:IncomeStreamView ViewModel="{x:Bind}" />
+                </DataTemplate>
+            </controls:RecurringItemsView.ItemTemplate>
+        </controls:RecurringItemsView>
     </Grid>
 </Page>

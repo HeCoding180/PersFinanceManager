@@ -10,10 +10,10 @@ using PersFinanceManager.UI.Formatting;
 namespace PersFinanceManager.UI.Controls
 {
     /// <summary>
-    /// Bar with a colored section for every source of income. Hovering over a section shows its details.
+    /// Bar with a colored section for every part of a total. Hovering over a section shows its details.
     /// Clicking it raises <see cref="SectionClicked"/>.
     /// </summary>
-    public sealed partial class IncomeBreakdownBar : UserControl
+    public sealed partial class BreakdownBar : UserControl
     {
         private const double SECTION_CORNER_RADIUS = 4;
 
@@ -35,35 +35,39 @@ namespace PersFinanceManager.UI.Controls
         private const double UNSELECTED_OPACITY = 0.35;
 
         public static readonly DependencyProperty ItemsProperty = DependencyProperty.Register(
-            nameof(Items), typeof(IReadOnlyList<IncomeBreakdownItem>), typeof(IncomeBreakdownBar),
-            new PropertyMetadata(null, (sender, _) => ((IncomeBreakdownBar)sender).UpdateSections()));
+            nameof(Items), typeof(IReadOnlyList<BreakdownItem>), typeof(BreakdownBar),
+            new PropertyMetadata(null, (sender, _) => ((BreakdownBar)sender).UpdateSections()));
 
         public static readonly DependencyProperty SelectedIdProperty = DependencyProperty.Register(
-            nameof(SelectedId), typeof(Guid), typeof(IncomeBreakdownBar),
-            new PropertyMetadata(Guid.Empty, (sender, _) => ((IncomeBreakdownBar)sender).UpdateSelection()));
+            nameof(SelectedId), typeof(Guid), typeof(BreakdownBar),
+            new PropertyMetadata(Guid.Empty, (sender, _) => ((BreakdownBar)sender).UpdateSelection()));
 
-        public IncomeBreakdownBar()
+        public static readonly DependencyProperty ShareFormatProperty = DependencyProperty.Register(
+            nameof(ShareFormat), typeof(string), typeof(BreakdownBar),
+            new PropertyMetadata("", (sender, _) => ((BreakdownBar)sender).UpdateSections()));
+
+        public BreakdownBar()
         {
             InitializeComponent();
             ActualThemeChanged += (_, _) => UpdateSections();
         }
 
         /// <summary>
-        /// Raised with the id of the income stream when the user clicks its section.
+        /// Raised with the id of the item when the user clicks its section.
         /// </summary>
         public event EventHandler<Guid>? SectionClicked;
 
         /// <summary>
-        /// Gets or sets the sources of income, displayed from left to right.
+        /// Gets or sets the parts of the total, displayed from left to right.
         /// </summary>
-        public IReadOnlyList<IncomeBreakdownItem>? Items
+        public IReadOnlyList<BreakdownItem>? Items
         {
-            get => (IReadOnlyList<IncomeBreakdownItem>?)GetValue(ItemsProperty);
+            get => (IReadOnlyList<BreakdownItem>?)GetValue(ItemsProperty);
             set => SetValue(ItemsProperty, value);
         }
 
         /// <summary>
-        /// Gets or sets the id of the income stream to emphasize, or <see cref="Guid.Empty"/> to display all of them equally.
+        /// Gets or sets the id of the item to emphasize, or <see cref="Guid.Empty"/> to display all of them equally.
         /// </summary>
         public Guid SelectedId
         {
@@ -71,12 +75,21 @@ namespace PersFinanceManager.UI.Controls
             set => SetValue(SelectedIdProperty, value);
         }
 
+        /// <summary>
+        /// Gets or sets the text that describes the share of a section. <c>{0}</c> is replaced with the percentage.
+        /// </summary>
+        public string ShareFormat
+        {
+            get => (string)GetValue(ShareFormatProperty);
+            set => SetValue(ShareFormatProperty, value);
+        }
+
         private void UpdateSections()
         {
             SectionsGrid.Children.Clear();
             SectionsGrid.ColumnDefinitions.Clear();
 
-            IReadOnlyList<IncomeBreakdownItem> items = Items ?? [];
+            IReadOnlyList<BreakdownItem> items = Items ?? [];
 
             for (int i = 0; i < items.Count; i++)
             {
@@ -103,7 +116,7 @@ namespace PersFinanceManager.UI.Controls
                 section.Opacity = SelectedId == Guid.Empty || SelectedId.Equals(section.Tag) ? 1 : UNSELECTED_OPACITY;
         }
 
-        private Border CreateSection(IncomeBreakdownItem item, CornerRadius cornerRadius)
+        private Border CreateSection(BreakdownItem item, CornerRadius cornerRadius)
         {
             Border highlight = new()
             {
@@ -114,10 +127,10 @@ namespace PersFinanceManager.UI.Controls
 
             Border section = new()
             {
-                Background = IncomeColors.CreateBrush(item.ColorIndex, ActualTheme),
+                Background = ItemColors.CreateBrush(item.ColorIndex, ActualTheme),
                 CornerRadius = cornerRadius,
                 Child = highlight,
-                Tag = item.IncomeStreamId
+                Tag = item.Id
             };
 
             ToolTip toolTip = new()
@@ -136,7 +149,7 @@ namespace PersFinanceManager.UI.Controls
                 toolTip.IsOpen = true;
             };
 
-            section.Tapped += (_, _) => SectionClicked?.Invoke(this, item.IncomeStreamId);
+            section.Tapped += (_, _) => SectionClicked?.Invoke(this, item.Id);
             section.PointerExited += (_, _) => EndHover();
             section.PointerCanceled += (_, _) => EndHover();
             section.Unloaded += (_, _) => EndHover();
@@ -150,7 +163,7 @@ namespace PersFinanceManager.UI.Controls
             }
         }
 
-        private static StackPanel CreateDetails(IncomeBreakdownItem item)
+        private StackPanel CreateDetails(BreakdownItem item)
         {
             StackPanel details = new() { Spacing = 2 };
 
@@ -160,14 +173,14 @@ namespace PersFinanceManager.UI.Controls
                 Style = (Style)Application.Current.Resources["BodyStrongTextBlockStyle"]
             });
 
-            details.Children.Add(new TextBlock { Text = Format("ShareText", item.Share.ToString("P1")) });
-            details.Children.Add(new TextBlock { Text = Format("MonthlyText", AmountFormatter.Format(item.MonthlyIncome)) });
-            details.Children.Add(new TextBlock { Text = Format("YearlyText", AmountFormatter.Format(item.YearlyIncome)) });
+            details.Children.Add(new TextBlock { Text = string.Format(ShareFormat, item.Share.ToString("P1")) });
+            details.Children.Add(new TextBlock { Text = Format("MonthlyText", AmountFormatter.Format(item.MonthlyAmount)) });
+            details.Children.Add(new TextBlock { Text = Format("YearlyText", AmountFormatter.Format(item.YearlyAmount)) });
 
             return details;
         }
 
         private static string Format(string name, string value)
-            => string.Format(ResourceManager.GetString($"IncomeBreakdownBar/{name}"), value);
+            => string.Format(ResourceManager.GetString($"BreakdownBar/{name}"), value);
     }
 }

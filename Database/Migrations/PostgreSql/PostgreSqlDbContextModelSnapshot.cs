@@ -22,6 +22,26 @@ namespace PersFinanceManager.Database.Migrations.PostgreSql
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
+            modelBuilder.Entity("PersFinanceManager.Models.ExpenseCategory", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uuid");
+
+                    b.Property<int>("ColorIndex")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<int>("SortOrder")
+                        .HasColumnType("integer");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("ExpenseCategories");
+                });
+
             modelBuilder.Entity("PersFinanceManager.Models.IncomeDeduction", b =>
                 {
                     b.Property<Guid>("Id")
@@ -81,6 +101,44 @@ namespace PersFinanceManager.Database.Migrations.PostgreSql
                     b.ToTable("IncomeStreams");
                 });
 
+            modelBuilder.Entity("PersFinanceManager.Models.StaticExpense", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uuid");
+
+                    b.Property<decimal>("Amount")
+                        .HasColumnType("numeric");
+
+                    b.Property<Guid?>("CategoryId")
+                        .HasColumnType("uuid");
+
+                    b.Property<int>("ColorIndex")
+                        .HasColumnType("integer");
+
+                    b.Property<DateOnly?>("DueDate")
+                        .HasColumnType("date");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<int>("PeriodCount")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("PeriodUnit")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<int>("SortOrder")
+                        .HasColumnType("integer");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CategoryId");
+
+                    b.ToTable("StaticExpenses");
+                });
+
             modelBuilder.Entity("PersFinanceManager.Models.IncomeDeduction", b =>
                 {
                     b.HasOne("PersFinanceManager.Models.IncomeStream", null)
@@ -88,6 +146,14 @@ namespace PersFinanceManager.Database.Migrations.PostgreSql
                         .HasForeignKey("IncomeStreamId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+                });
+
+            modelBuilder.Entity("PersFinanceManager.Models.StaticExpense", b =>
+                {
+                    b.HasOne("PersFinanceManager.Models.ExpenseCategory", null)
+                        .WithMany()
+                        .HasForeignKey("CategoryId")
+                        .OnDelete(DeleteBehavior.SetNull);
                 });
 
             modelBuilder.Entity("PersFinanceManager.Models.IncomeStream", b =>

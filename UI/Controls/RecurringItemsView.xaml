@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<UserControl
+    x:Class="PersFinanceManager.UI.Controls.RecurringItemsView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:PersFinanceManager.UI.Controls"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d">
+
+    <Grid>
+        <!-- The top margin hides the scrolled content behind the overview, so it can't be seen at its rounded top corners -->
+        <ScrollViewer
+            x:Name="PageScrollViewer"
+            Margin="0,8,0,0"
+            Padding="24,0,24,16"
+            ViewChanged="PageScrollViewer_ViewChanged">
+            <StackPanel
+                x:Name="ContentPanel"
+                BringIntoViewRequested="ContentPanel_BringIntoViewRequested"
+                SizeChanged="ContentPanel_SizeChanged">
+
+                <!-- Keeps the space below the expanded overview free -->
+                <Border x:Name="OverviewSpacer" />
+
+                <ItemsControl
+                    x:Name="ItemsList"
+                    ItemTemplate="{x:Bind ItemTemplate, Mode=OneWay}"
+                    ItemsSource="{x:Bind ViewModel.Items, Mode=OneWay}">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <StackPanel />
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                </ItemsControl>
+
+                <Button
+                    Height="54"
+                    HorizontalAlignment="Stretch"
+                    AutomationProperties.Name="{x:Bind AddText, Mode=OneWay}"
+                    BorderThickness="0"
+                    Command="{x:Bind ViewModel.AddCommand, Mode=OneWay}"
+                    CornerRadius="8"
+                    ToolTipService.ToolTip="{x:Bind AddText, Mode=OneWay}">
+                    <Button.Resources>
+                        <ResourceDictionary>
+                            <ResourceDictionary.ThemeDictionaries>
+                                <ResourceDictionary x:Key="Default">
+                                    <StaticResource x:Key="ButtonBackground" ResourceKey="ControlAltFillColorTertiaryBrush" />
+                                    <StaticResource x:Key="ButtonBackgroundPointerOver" ResourceKey="ControlAltFillColorQuarternaryBrush" />
+                                    <StaticResource x:Key="ButtonBackgroundPressed" ResourceKey="ControlAltFillColorSecondaryBrush" />
+                                </ResourceDictionary>
+                                <ResourceDictionary x:Key="Light">
+                                    <StaticResource x:Key="ButtonBackground" ResourceKey="ControlAltFillColorTertiaryBrush" />
+                                    <StaticResource x:Key="ButtonBackgroundPointerOver" ResourceKey="ControlAltFillColorQuarternaryBrush" />
+                                    <StaticResource x:Key="ButtonBackgroundPressed" ResourceKey="ControlAltFillColorSecondaryBrush" />
+                                </ResourceDictionary>
+                                <ResourceDictionary x:Key="HighContrast" />
+                            </ResourceDictionary.ThemeDictionaries>
+                        </ResourceDictionary>
+                    </Button.Resources>
+                    <FontIcon FontSize="24" Glyph="&#xE710;" />
+                </Button>
+            </StackPanel>
+        </ScrollViewer>
+
+        <controls:RecurringOverview
+            x:Name="Overview"
+            Margin="24,0,24,0"
+            VerticalAlignment="Top"
+            ItemClicked="Overview_ItemClicked"
+            MonthlyHeader="{x:Bind MonthlyHeader, Mode=OneWay}"
+            PointerWheelChanged="Overview_PointerWheelChanged"
+            ShareFormat="{x:Bind ShareFormat, Mode=OneWay}"
+            SizeChanged="Overview_SizeChanged"
+            ViewModel="{x:Bind ViewModel, Mode=OneWay}"
+            YearlyHeader="{x:Bind YearlyHeader, Mode=OneWay}" />
+    </Grid>
+</UserControl>

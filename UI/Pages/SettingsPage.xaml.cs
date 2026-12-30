@@ -22,6 +22,11 @@ namespace PersFinanceManager.UI.Pages
             Frame.Navigate(typeof(GeneralSettingsPage));
         }
 
+        private void ExpensesCard_Click(object sender, RoutedEventArgs e)
+        {
+            Frame.Navigate(typeof(ExpenseSettingsPage));
+        }
+
         private void StorageCard_Click(object sender, RoutedEventArgs e)
         {
             Frame.Navigate(typeof(StorageSettingsPage));

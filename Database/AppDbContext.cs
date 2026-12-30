@@ -17,6 +17,10 @@ namespace PersFinanceManager.Database
     {
         public DbSet<IncomeStream> IncomeStreams => Set<IncomeStream>();
 
+        public DbSet<StaticExpense> StaticExpenses => Set<StaticExpense>();
+
+        public DbSet<ExpenseCategory> ExpenseCategories => Set<ExpenseCategory>();
+
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             modelBuilder.Entity<IncomeStream>(entity =>
@@ -34,6 +38,18 @@ namespace PersFinanceManager.Database
                 entity.ToTable("IncomeDeductions");
                 entity.Property(deduction => deduction.Id).ValueGeneratedNever();
                 entity.Property(deduction => deduction.Type).HasConversion<string>();
+            });
+
+            modelBuilder.Entity<ExpenseCategory>(entity => entity.Property(category => category.Id).ValueGeneratedNever());
+
+            modelBuilder.Entity<StaticExpense>(entity =>
+            {
+                entity.Property(expense => expense.Id).ValueGeneratedNever();
+                entity.Property(expense => expense.PeriodUnit).HasConversion<string>();
+                entity.HasOne<ExpenseCategory>()
+                    .WithMany()
+                    .HasForeignKey(expense => expense.CategoryId)
+                    .OnDelete(DeleteBehavior.SetNull);
             });
         }
     }

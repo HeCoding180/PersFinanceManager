@@ -12,6 +12,15 @@ Open **Income Streams** and select **+** to add an income with its time period a
 
 Use the **...** menus to rename, move or delete entries. For deductions, it appears when you point at them.
 
+## Expenses
+
+Open **Expenses** and select **+** to add a cost that stays about the same, such as an insurance, a tax or a subscription. Enter the amount as a positive number. Totals, breakdown bar and menus work as for income streams, but show negative amounts.
+
+- **Due date:** Pick any date on which the expense is due. The next one is calculated using the time period.
+- **Category:** Select an existing category, or **+** next to the list to create one.
+
+To rename, recolor, reorder or delete categories, open **Settings** > **Expenses**.
+
 ## Where your data is stored
 By default, your data is stored in a local database on your PC. **Uninstalling the app deletes it.**
 

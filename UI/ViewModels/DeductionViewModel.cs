@@ -57,7 +57,7 @@ namespace PersFinanceManager.UI.ViewModels
         public partial int TypeIndex { get; set; }
 
         public double MaximumValue
-            => TypeIndex == (int)DeductionType.Percentage ? MAXIMUM_PERCENTAGE : IncomeStreamViewModel.MAXIMUM_AMOUNT;
+            => TypeIndex == (int)DeductionType.Percentage ? MAXIMUM_PERCENTAGE : RecurringItemViewModel.MAXIMUM_AMOUNT;
 
         public string CurrencyCode { get; } = ConfigManager.Config.Currency.ToString();
 
@@ -70,7 +70,7 @@ namespace PersFinanceManager.UI.ViewModels
                 IncomeStreamId = incomeStreamId,
                 Name = Name.Trim(),
                 Type = (DeductionType)TypeIndex,
-                Value = IncomeStreamViewModel.ToAmount(Value),
+                Value = RecurringItemViewModel.ToAmount(Value),
                 SortOrder = sortOrder
             };
 

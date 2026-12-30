@@ -117,6 +117,36 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
+  <data name="BreakdownBar.MonthlyText" xml:space="preserve">
+    <value>Monthly: {0}</value>
+  </data>
+  <data name="BreakdownBar.YearlyText" xml:space="preserve">
+    <value>Yearly: {0}</value>
+  </data>
+  <data name="Colors.Aqua" xml:space="preserve">
+    <value>Aqua</value>
+  </data>
+  <data name="Colors.Blue" xml:space="preserve">
+    <value>Blue</value>
+  </data>
+  <data name="Colors.Green" xml:space="preserve">
+    <value>Green</value>
+  </data>
+  <data name="Colors.Magenta" xml:space="preserve">
+    <value>Magenta</value>
+  </data>
+  <data name="Colors.Orange" xml:space="preserve">
+    <value>Orange</value>
+  </data>
+  <data name="Colors.Red" xml:space="preserve">
+    <value>Red</value>
+  </data>
+  <data name="Colors.Violet" xml:space="preserve">
+    <value>Violet</value>
+  </data>
+  <data name="Colors.Yellow" xml:space="preserve">
+    <value>Yellow</value>
+  </data>
   <data name="DeductionDialog.Dialog.Title" xml:space="preserve">
     <value>New deduction</value>
   </data>
@@ -132,14 +162,62 @@
   <data name="DeductionView.ValueBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
     <value>Value</value>
   </data>
+  <data name="DeleteExpenseCategoryDialog.Message" xml:space="preserve">
+    <value>"{0}" will be deleted. Expenses in this category are kept without a category.</value>
+  </data>
+  <data name="DeleteExpenseCategoryDialog.Title" xml:space="preserve">
+    <value>Delete category?</value>
+  </data>
   <data name="DeleteIncomeStreamDialog.Message" xml:space="preserve">
     <value>"{0}" and its deductions will be deleted. This can't be undone.</value>
   </data>
   <data name="DeleteIncomeStreamDialog.Title" xml:space="preserve">
     <value>Delete income?</value>
   </data>
-  <data name="ExpensesPage.DescriptionText.Text" xml:space="preserve">
-    <value>This is the Expenses page</value>
+  <data name="DeleteStaticExpenseDialog.Message" xml:space="preserve">
+    <value>"{0}" will be deleted. This can't be undone.</value>
+  </data>
+  <data name="DeleteStaticExpenseDialog.Title" xml:space="preserve">
+    <value>Delete expense?</value>
+  </data>
+  <data name="ExpenseCategoryDialog.ColorBox.Header" xml:space="preserve">
+    <value>Color</value>
+  </data>
+  <data name="ExpenseCategoryDialog.EditTitle" xml:space="preserve">
+    <value>Edit category</value>
+  </data>
+  <data name="ExpenseCategoryDialog.NameBox.Header" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="ExpenseCategoryDialog.NewTitle" xml:space="preserve">
+    <value>New category</value>
+  </data>
+  <data name="ExpenseCategoryOptions.None" xml:space="preserve">
+    <value>No category</value>
+  </data>
+  <data name="ExpenseSettingsPage.AddCategoryButton.Content" xml:space="preserve">
+    <value>Add category</value>
+  </data>
+  <data name="ExpenseSettingsPage.CategoriesTitleText.Text" xml:space="preserve">
+    <value>Categories</value>
+  </data>
+  <data name="ExpenseSettingsPage.ErrorBar.Title" xml:space="preserve">
+    <value>The categories could not be loaded or saved</value>
+  </data>
+  <data name="ExpensesPage.ErrorBar.Title" xml:space="preserve">
+    <value>The expenses could not be loaded or saved</value>
+  </data>
+  <data name="ExpensesPage.ItemsView.AddText" xml:space="preserve">
+    <value>Add expense</value>
+  </data>
+  <data name="ExpensesPage.ItemsView.MonthlyHeader" xml:space="preserve">
+    <value>Monthly expenses</value>
+  </data>
+  <data name="ExpensesPage.ItemsView.ShareFormat" xml:space="preserve">
+    <value>{0} of the total static expenses</value>
+  </data>
+  <data name="ExpensesPage.ItemsView.YearlyHeader" xml:space="preserve">
+    <value>Yearly expenses</value>
   </data>
   <data name="ExpensesPage.TitleText.Text" xml:space="preserve">
     <value>Expenses</value>
@@ -201,6 +279,9 @@
   <data name="Generic.DeleteItem.Text" xml:space="preserve">
     <value>Delete</value>
   </data>
+  <data name="Generic.EditItem.Text" xml:space="preserve">
+    <value>Edit</value>
+  </data>
   <data name="Generic.MoveDownItem.Text" xml:space="preserve">
     <value>Move down</value>
   </data>
@@ -231,29 +312,11 @@
   <data name="Generic.RenameItem.Text" xml:space="preserve">
     <value>Rename</value>
   </data>
+  <data name="Generic.Save" xml:space="preserve">
+    <value>Save</value>
+  </data>
   <data name="Generic.Yes" xml:space="preserve">
     <value>Yes</value>
-  </data>
-  <data name="IncomeBreakdownBar.MonthlyText" xml:space="preserve">
-    <value>Monthly: {0}</value>
-  </data>
-  <data name="IncomeBreakdownBar.ShareText" xml:space="preserve">
-    <value>{0} of the total income</value>
-  </data>
-  <data name="IncomeBreakdownBar.YearlyText" xml:space="preserve">
-    <value>Yearly: {0}</value>
-  </data>
-  <data name="IncomeOverview.CurrentMonthlyText.Text" xml:space="preserve">
-    <value>Monthly</value>
-  </data>
-  <data name="IncomeOverview.CurrentYearlyText.Text" xml:space="preserve">
-    <value>Yearly</value>
-  </data>
-  <data name="IncomeOverview.MonthlyIncomeText.Text" xml:space="preserve">
-    <value>Monthly income</value>
-  </data>
-  <data name="IncomeOverview.YearlyIncomeText.Text" xml:space="preserve">
-    <value>Yearly income</value>
   </data>
   <data name="IncomeStreamDialog.Dialog.Title" xml:space="preserve">
     <value>New income</value>
@@ -267,47 +330,23 @@
   <data name="IncomeStreamEditor.AddDeductionButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
     <value>Add deduction</value>
   </data>
-  <data name="IncomeStreamEditor.AmountHeader" xml:space="preserve">
-    <value>Amount ({0})</value>
-  </data>
-  <data name="IncomeStreamEditor.CustomItem.Content" xml:space="preserve">
-    <value>Custom</value>
-  </data>
-  <data name="IncomeStreamEditor.DailyItem.Content" xml:space="preserve">
-    <value>Daily</value>
-  </data>
   <data name="IncomeStreamEditor.DeductionsText.Text" xml:space="preserve">
     <value>Deductions</value>
   </data>
-  <data name="IncomeStreamEditor.EveryText.Text" xml:space="preserve">
-    <value>Every</value>
-  </data>
-  <data name="IncomeStreamEditor.MonthlyItem.Content" xml:space="preserve">
-    <value>Monthly</value>
-  </data>
-  <data name="IncomeStreamEditor.PeriodBox.Header" xml:space="preserve">
-    <value>Time period</value>
-  </data>
-  <data name="IncomeStreamEditor.PeriodCountBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
-    <value>Number of time units</value>
-  </data>
-  <data name="IncomeStreamEditor.TimeUnitBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
-    <value>Time unit</value>
-  </data>
-  <data name="IncomeStreamEditor.WeeklyItem.Content" xml:space="preserve">
-    <value>Weekly</value>
-  </data>
-  <data name="IncomeStreamEditor.YearlyItem.Content" xml:space="preserve">
-    <value>Yearly</value>
-  </data>
-  <data name="IncomeStreamsPage.AddIncomeButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
-    <value>Add income</value>
-  </data>
-  <data name="IncomeStreamsPage.AddIncomeButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
-    <value>Add income</value>
-  </data>
   <data name="IncomeStreamsPage.ErrorBar.Title" xml:space="preserve">
     <value>The income streams could not be loaded or saved</value>
+  </data>
+  <data name="IncomeStreamsPage.ItemsView.AddText" xml:space="preserve">
+    <value>Add income</value>
+  </data>
+  <data name="IncomeStreamsPage.ItemsView.MonthlyHeader" xml:space="preserve">
+    <value>Monthly income</value>
+  </data>
+  <data name="IncomeStreamsPage.ItemsView.ShareFormat" xml:space="preserve">
+    <value>{0} of the total income</value>
+  </data>
+  <data name="IncomeStreamsPage.ItemsView.YearlyHeader" xml:space="preserve">
+    <value>Yearly income</value>
   </data>
   <data name="IncomeStreamsPage.TitleText.Text" xml:space="preserve">
     <value>Income Streams</value>
@@ -336,6 +375,42 @@
   <data name="MainWindow.SavingsItem.Content" xml:space="preserve">
     <value>Savings</value>
   </data>
+  <data name="RecurringAmountEditor.AmountHeader" xml:space="preserve">
+    <value>Amount ({0})</value>
+  </data>
+  <data name="RecurringAmountEditor.CustomItem.Content" xml:space="preserve">
+    <value>Custom</value>
+  </data>
+  <data name="RecurringAmountEditor.DailyItem.Content" xml:space="preserve">
+    <value>Daily</value>
+  </data>
+  <data name="RecurringAmountEditor.EveryText.Text" xml:space="preserve">
+    <value>Every</value>
+  </data>
+  <data name="RecurringAmountEditor.MonthlyItem.Content" xml:space="preserve">
+    <value>Monthly</value>
+  </data>
+  <data name="RecurringAmountEditor.PeriodBox.Header" xml:space="preserve">
+    <value>Time period</value>
+  </data>
+  <data name="RecurringAmountEditor.PeriodCountBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Number of time units</value>
+  </data>
+  <data name="RecurringAmountEditor.TimeUnitBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Time unit</value>
+  </data>
+  <data name="RecurringAmountEditor.WeeklyItem.Content" xml:space="preserve">
+    <value>Weekly</value>
+  </data>
+  <data name="RecurringAmountEditor.YearlyItem.Content" xml:space="preserve">
+    <value>Yearly</value>
+  </data>
+  <data name="RecurringOverview.CurrentMonthlyText.Text" xml:space="preserve">
+    <value>Monthly</value>
+  </data>
+  <data name="RecurringOverview.CurrentYearlyText.Text" xml:space="preserve">
+    <value>Yearly</value>
+  </data>
   <data name="RenameDialog.Dialog.Title" xml:space="preserve">
     <value>Rename</value>
   </data>
@@ -347,6 +422,12 @@
   </data>
   <data name="SavingsPage.TitleText.Text" xml:space="preserve">
     <value>Savings</value>
+  </data>
+  <data name="SettingsPage.ExpensesCard.Description" xml:space="preserve">
+    <value>Categories</value>
+  </data>
+  <data name="SettingsPage.ExpensesCard.Header" xml:space="preserve">
+    <value>Expenses</value>
   </data>
   <data name="SettingsPage.GeneralCard.Description" xml:space="preserve">
     <value>Currency</value>
@@ -362,6 +443,36 @@
   </data>
   <data name="SettingsPage.TitleText.Text" xml:space="preserve">
     <value>Settings</value>
+  </data>
+  <data name="StaticExpenseDialog.Dialog.Title" xml:space="preserve">
+    <value>New expense</value>
+  </data>
+  <data name="StaticExpenseDialog.NameBox.PlaceholderText" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="StaticExpenseEditor.AddCategoryButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Add category</value>
+  </data>
+  <data name="StaticExpenseEditor.AddCategoryButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Add category</value>
+  </data>
+  <data name="StaticExpenseEditor.CategoryBox.Header" xml:space="preserve">
+    <value>Category</value>
+  </data>
+  <data name="StaticExpenseEditor.ClearDueDateButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Clear due date</value>
+  </data>
+  <data name="StaticExpenseEditor.ClearDueDateButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Clear due date</value>
+  </data>
+  <data name="StaticExpenseEditor.DueDatePicker.Header" xml:space="preserve">
+    <value>Due date</value>
+  </data>
+  <data name="StaticExpenseEditor.DueDatePicker.PlaceholderText" xml:space="preserve">
+    <value>Not set</value>
+  </data>
+  <data name="StaticExpenseEditor.NextDue" xml:space="preserve">
+    <value>Next due: {0}</value>
   </data>
   <data name="StorageSettingsPage.AppDataCard.Description" xml:space="preserve">
     <value>Contains the settings file and the local database</value>

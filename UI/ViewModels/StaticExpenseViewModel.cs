@@ -1,0 +1,108 @@
+using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
+using PersFinanceManager.Models;
+using PersFinanceManager.Resources;
+using PersFinanceManager.UI.Dialogs;
+using System.Collections.ObjectModel;
+
+namespace PersFinanceManager.UI.ViewModels
+{
+    /// <summary>
+    /// View model of a single static expense.
+    /// </summary>
+    public sealed partial class StaticExpenseViewModel : RecurringItemViewModel
+    {
+        private readonly StaticExpensesViewModel _owner;
+        private readonly ExpenseCategoryOptions _categories;
+
+        public StaticExpenseViewModel(
+            StaticExpense expense, ExpenseCategoryOptions categories, StaticExpensesViewModel owner, IDialogService dialogs)
+            : base(expense, owner, dialogs)
+        {
+            _owner = owner;
+            _categories = categories;
+
+            CategoryIndex = categories.GetIndex(expense.CategoryId);
+
+            // Noon exists on every day, unlike midnight when the daylight saving time starts.
+            if (expense.DueDate is DateOnly dueDate)
+                DueDate = new DateTimeOffset(dueDate.ToDateTime(new TimeOnly(12, 0)));
+
+            CompleteInitialization();
+        }
+
+        //   ---   Properties   ---
+
+        /// <summary>
+        /// Gets the categories to choose from. The first one stands for no category.
+        /// </summary>
+        public ObservableCollection<ExpenseCategoryOption> Categories => _categories.Items;
+
+        /// <summary>
+        /// Gets or sets the selected entry of <see cref="Categories"/>.
+        /// </summary>
+        [ObservableProperty]
+        public partial int CategoryIndex { get; set; }
+
+        /// <summary>
+        /// Gets or sets a date on which the expense is due, or <see langword="null"/> if it is not known.
+        /// </summary>
+        [ObservableProperty]
+        [NotifyPropertyChangedFor(nameof(HasDueDate))]
+        public partial DateTimeOffset? DueDate { get; set; }
+
+        public bool HasDueDate => DueDate is not null;
+
+        /// <summary>
+        /// Gets the first due date that is not in the past.
+        /// </summary>
+        public string NextDueText
+            => ToModel().GetNextDueDate(DateOnly.FromDateTime(DateTime.Today)) is DateOnly date
+                ? string.Format(ResourceManager.GetString("StaticExpenseEditor/NextDue"), date.ToString("d"))
+                : "";
+
+        //   ---   Public Methods   ---
+
+        public override StaticExpense ToModel()
+            => new()
+            {
+                Id = Id,
+                Name = Name.Trim(),
+                Amount = ToAmount(Amount),
+                PeriodCount = SelectedPeriodCount,
+                PeriodUnit = SelectedPeriodUnit,
+                ColorIndex = ColorIndex,
+                SortOrder = SortOrder,
+                CategoryId = _categories.GetId(CategoryIndex),
+                DueDate = DueDate is DateTimeOffset dueDate ? DateOnly.FromDateTime(dueDate.DateTime) : null
+            };
+
+        //   ---   Commands   ---
+
+        [RelayCommand]
+        private async Task AddCategoryAsync()
+        {
+            if (await _owner.CreateCategoryAsync(_categories) is ExpenseCategory category)
+                CategoryIndex = _categories.GetIndex(category.Id);
+        }
+
+        [RelayCommand]
+        private void ClearDueDate() => DueDate = null;
+
+        //   ---   Protected Methods   ---
+
+        protected override Task<bool> ConfirmDeleteAsync() => Dialogs.ConfirmDeleteStaticExpenseAsync(Name);
+
+        protected override void UpdateCalculatedValues()
+        {
+            base.UpdateCalculatedValues();
+            OnPropertyChanged(nameof(NextDueText));
+        }
+
+        //   ---   Private Methods   ---
+
+        partial void OnCategoryIndexChanged(int value) => NotifyChanged();
+
+        partial void OnDueDateChanged(DateTimeOffset? value) => NotifyChanged();
+    }
+}
