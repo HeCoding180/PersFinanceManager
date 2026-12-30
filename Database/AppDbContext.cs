@@ -19,6 +19,10 @@ namespace PersFinanceManager.Database
 
         public DbSet<StaticExpense> StaticExpenses => Set<StaticExpense>();
 
+        public DbSet<VariableExpense> VariableExpenses => Set<VariableExpense>();
+
+        public DbSet<Beneficiary> Beneficiaries => Set<Beneficiary>();
+
         public DbSet<ExpenseCategory> ExpenseCategories => Set<ExpenseCategory>();
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
@@ -46,6 +50,30 @@ namespace PersFinanceManager.Database
             {
                 entity.Property(expense => expense.Id).ValueGeneratedNever();
                 entity.Property(expense => expense.PeriodUnit).HasConversion<string>();
+                entity.HasOne<ExpenseCategory>()
+                    .WithMany()
+                    .HasForeignKey(expense => expense.CategoryId)
+                    .OnDelete(DeleteBehavior.SetNull);
+            });
+
+            modelBuilder.Entity<Beneficiary>(entity =>
+            {
+                entity.Property(beneficiary => beneficiary.Id).ValueGeneratedNever();
+                entity.HasIndex(beneficiary => beneficiary.Name).IsUnique();
+                entity.HasOne<ExpenseCategory>()
+                    .WithMany()
+                    .HasForeignKey(beneficiary => beneficiary.CategoryId)
+                    .OnDelete(DeleteBehavior.SetNull);
+            });
+
+            modelBuilder.Entity<VariableExpense>(entity =>
+            {
+                entity.Property(expense => expense.Id).ValueGeneratedNever();
+                entity.HasIndex(expense => expense.Date);
+                entity.HasOne<Beneficiary>()
+                    .WithMany()
+                    .HasForeignKey(expense => expense.BeneficiaryId)
+                    .OnDelete(DeleteBehavior.SetNull);
                 entity.HasOne<ExpenseCategory>()
                     .WithMany()
                     .HasForeignKey(expense => expense.CategoryId)
