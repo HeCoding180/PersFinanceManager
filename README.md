@@ -14,10 +14,22 @@ Use the **...** menus to rename, move or delete entries. For deductions, it appe
 
 ## Expenses
 
-Open **Expenses** and select **+** to add a cost that stays about the same, such as an insurance, a tax or a subscription. Enter the amount as a positive number. Totals, breakdown bar and menus work as for income streams, but show negative amounts.
+### Static
+
+Costs that stay about the same, such as an insurance, a tax or a subscription. Select **+** to add one and enter the amount as a positive number. Totals, breakdown bar and menus work as for income streams, but show negative amounts.
 
 - **Due date:** Pick any date on which the expense is due. The next one is calculated using the time period.
 - **Category:** Select an existing category, or **+** next to the list to create one.
+
+### Variable
+
+Everything else, such as groceries. Export a CSV file from your bank, select **Import CSV file** and check the preview before you import it.
+
+- **Time frame:** Import the entire file, a single month or a custom time frame. Expenses that were already imported are skipped.
+- **Columns and file format:** Both are detected. If the preview is wrong, select the columns yourself or open **File format**. The settings are used again for files with the same column names.
+- **Received money:** Only expenses are imported, so incomes and refunds are ignored.
+- **Category:** Click the dot next to an expense. The category can be used for all expenses of the beneficiary or only for this one. Select **No category** to clear it.
+- **Average:** The current month is only included if there is no other one.
 
 To rename, recolor, reorder or delete categories, open **Settings** > **Expenses**.
 
