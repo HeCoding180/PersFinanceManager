@@ -403,7 +403,7 @@
     <value>Use for expenses whose description</value>
   </data>
   <data name="DescriptionFilterEditor.PatternBox.Header" xml:space="preserve">
-    <value>Description</value>
+    <value>Text to match in the description</value>
   </data>
   <data name="DescriptionFilterEditor.RegexItem.Content" xml:space="preserve">
     <value>Matches a regular expression</value>
