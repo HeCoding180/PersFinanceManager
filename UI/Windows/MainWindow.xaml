@@ -37,11 +37,11 @@
             SelectionChanged="NavView_SelectionChanged">
             <NavigationView.MenuItems>
                 <NavigationViewItem
-                    x:Uid="MainWindow/PersonalDataItem"
+                    x:Uid="MainWindow/IncomeStreamsItem"
                     IsSelected="True"
-                    Tag="PersonalData">
+                    Tag="IncomeStreams">
                     <NavigationViewItem.Icon>
-                        <FontIcon Glyph="&#xE77B;" />
+                        <FontIcon Glyph="&#xE821;" />
                     </NavigationViewItem.Icon>
                 </NavigationViewItem>
                 <NavigationViewItem

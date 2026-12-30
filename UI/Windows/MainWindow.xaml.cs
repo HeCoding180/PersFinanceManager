@@ -46,8 +46,8 @@ namespace PersFinanceManager.UI.Windows
             {
                 switch (item.Tag)
                 {
-                    case "PersonalData":
-                        NavFrame.Navigate(typeof(PersonalDataPage));
+                    case "IncomeStreams":
+                        NavFrame.Navigate(typeof(IncomeStreamsPage));
                         break;
                     case "Expenses":
                         NavFrame.Navigate(typeof(ExpensesPage));

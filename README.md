@@ -3,7 +3,7 @@ A personal finance manager that helps getting an overview of expenses, increase 
 
 ## Income streams
 
-Open **Personal Data** and select **+** to add an income with its time period and deductions. Changes are saved automatically.
+Open **Income Streams** and select **+** to add an income with its time period and deductions. Changes are saved automatically.
 
 - **Irregular incomes:** Set **Time period** to **Custom**, for example for every 6 weeks.
 - **Deductions:** A percentage is taken from the full amount. A fixed amount is deducted every time you receive the income.

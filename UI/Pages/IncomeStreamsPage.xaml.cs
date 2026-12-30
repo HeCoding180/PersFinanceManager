@@ -8,13 +8,13 @@ using PersFinanceManager.UI.ViewModels;
 namespace PersFinanceManager.UI.Pages
 {
     /// <summary>
-    /// Shows the personal data all calculations are based on.
+    /// Lets the user manage the income streams.
     /// </summary>
-    public sealed partial class PersonalDataPage : Page
+    public sealed partial class IncomeStreamsPage : Page
     {
         public IncomeStreamsViewModel IncomeStreams { get; }
 
-        public PersonalDataPage()
+        public IncomeStreamsPage()
         {
             IncomeStreams = new IncomeStreamsViewModel(new DialogService(this));
             InitializeComponent();

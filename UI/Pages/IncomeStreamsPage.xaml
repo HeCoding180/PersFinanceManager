@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <Page
-    x:Class="PersFinanceManager.UI.Pages.PersonalDataPage"
+    x:Class="PersFinanceManager.UI.Pages.IncomeStreamsPage"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:controls="using:PersFinanceManager.UI.Controls"
@@ -18,10 +18,10 @@
             <RowDefinition Height="*" />
         </Grid.RowDefinitions>
 
-        <TextBlock x:Uid="PersonalDataPage/TitleText" Margin="24,0,24,0" Style="{StaticResource TitleTextBlockStyle}" />
+        <TextBlock x:Uid="IncomeStreamsPage/TitleText" Margin="24,0,24,0" Style="{StaticResource TitleTextBlockStyle}" />
 
         <InfoBar
-            x:Uid="PersonalDataPage/ErrorBar"
+            x:Uid="IncomeStreamsPage/ErrorBar"
             Grid.Row="1"
             Margin="24,0,24,0"
             IsOpen="{x:Bind IncomeStreams.IsErrorOpen, Mode=TwoWay}"
@@ -50,7 +50,7 @@
                             Background="{ThemeResource SolidBackgroundFillColorQuarternaryBrush}"
                             Canvas.ZIndex="1"
                             CornerRadius="7,7,0,0">
-                            <TextBlock x:Uid="PersonalDataPage/IncomeStreamsText" Style="{StaticResource SubtitleTextBlockStyle}" />
+                            <TextBlock x:Uid="IncomeStreamsPage/IncomeStreamsText" Style="{StaticResource SubtitleTextBlockStyle}" />
                         </Border>
 
                         <StackPanel
@@ -59,11 +59,11 @@
                             Spacing="24">
                             <StackPanel Orientation="Horizontal" Spacing="48">
                                 <StackPanel>
-                                    <TextBlock x:Uid="PersonalDataPage/MonthlyIncomeText" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                                    <TextBlock x:Uid="IncomeStreamsPage/MonthlyIncomeText" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
                                     <TextBlock Style="{StaticResource SubtitleTextBlockStyle}" Text="{x:Bind IncomeStreams.MonthlyIncome, Mode=OneWay}" />
                                 </StackPanel>
                                 <StackPanel>
-                                    <TextBlock x:Uid="PersonalDataPage/YearlyIncomeText" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                                    <TextBlock x:Uid="IncomeStreamsPage/YearlyIncomeText" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
                                     <TextBlock Style="{StaticResource SubtitleTextBlockStyle}" Text="{x:Bind IncomeStreams.YearlyIncome, Mode=OneWay}" />
                                 </StackPanel>
                             </StackPanel>
@@ -84,7 +84,7 @@
                             </ItemsControl>
 
                             <Button
-                                x:Uid="PersonalDataPage/AddIncomeButton"
+                                x:Uid="IncomeStreamsPage/AddIncomeButton"
                                 Height="64"
                                 HorizontalAlignment="Stretch"
                                 BorderThickness="0"
