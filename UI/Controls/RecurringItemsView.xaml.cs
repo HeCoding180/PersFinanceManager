@@ -60,7 +60,7 @@ namespace PersFinanceManager.UI.Controls
         /// </summary>
         private static readonly TimeSpan _scrollTimeout = TimeSpan.FromMilliseconds(150);
 
-        private static readonly TimeSpan _highlightDuration = TimeSpan.FromMilliseconds(1200);
+        private static readonly TimeSpan _highlightDuration = TimeSpan.FromMilliseconds(900);
 
         /// <summary>
         /// The user can turn off animations in the Windows settings.
@@ -266,7 +266,7 @@ namespace PersFinanceManager.UI.Controls
         }
 
         /// <summary>
-        /// Flashes the border of the item twice, so it is clearly visible which one the view jumped to.
+        /// Flashes the border of the item once, so it is clearly visible which one the view jumped to.
         /// </summary>
         private void ShowHighlight()
         {
@@ -301,7 +301,7 @@ namespace PersFinanceManager.UI.Controls
 
             if (_areAnimationsEnabled)
             {
-                double[] opacities = [0, 1, 0, 1, 1, 0];
+                double[] opacities = [0, 1, 1, 0];
 
                 for (int i = 0; i < opacities.Length; i++)
                 {
