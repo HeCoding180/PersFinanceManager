@@ -26,7 +26,7 @@ Costs that stay about the same, such as an insurance, a tax or a subscription. S
 
 - **Due date:** Pick any date on which the expense is due. The next one is calculated using the time period.
 - **Category:** Select an existing category, or **+** next to the list to create one.
-- **Order and colors:** The largest expenses come first. If you change an amount, the list is sorted again the next time you open the page. Only the 5 largest expenses have their own color, the rest is combined as **Other**. You can change this number in **Settings** > **Expenses**.
+- **Order and colors:** The largest expenses come first. Only the 5 largest expenses have their own color, the rest is combined as **Other**. You can change this number in **Settings** > **Expenses**.
 
 ### Variable
 
