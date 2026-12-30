@@ -49,6 +49,9 @@ namespace PersFinanceManager.UI.Dialogs
         public async Task<bool> AssignBeneficiaryAsync(BeneficiaryAssignmentViewModel assignment)
             => await ShowAsync(new BeneficiaryAssignmentDialog(assignment)) == ContentDialogResult.Primary;
 
+        public async Task<bool> AssignLinkAsync(LinkAssignmentViewModel assignment)
+            => await ShowAsync(new LinkAssignmentDialog(assignment)) == ContentDialogResult.Primary;
+
         public async Task<string?> RenameAsync(string currentName)
         {
             RenameDialog dialog = new(currentName);

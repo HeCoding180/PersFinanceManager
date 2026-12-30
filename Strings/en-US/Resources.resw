@@ -325,7 +325,7 @@
     <value>Delete category?</value>
   </data>
   <data name="DeleteExpenseMonthDialog.Message" xml:space="preserve">
-    <value>All variable expenses of {0} will be deleted. This can't be undone.</value>
+    <value>All variable expenses of {0} will be deleted, including the payments linked to static expenses. This can't be undone.</value>
   </data>
   <data name="DeleteExpenseMonthDialog.Title" xml:space="preserve">
     <value>Delete month?</value>
@@ -343,7 +343,7 @@
     <value>Delete saving?</value>
   </data>
   <data name="DeleteStaticExpenseDialog.Message" xml:space="preserve">
-    <value>"{0}" will be deleted. This can't be undone.</value>
+    <value>"{0}" will be deleted. Payments linked to it are shown as variable expenses again. This can't be undone.</value>
   </data>
   <data name="DeleteStaticExpenseDialog.Title" xml:space="preserve">
     <value>Delete expense?</value>
@@ -380,6 +380,18 @@
   </data>
   <data name="DescriptionFilterEditor.SeveralTextsText.Text" xml:space="preserve">
     <value>Enter each text on its own line</value>
+  </data>
+  <data name="DescriptionFilters.ContainsAll" xml:space="preserve">
+    <value>Description contains all of: {0}</value>
+  </data>
+  <data name="DescriptionFilters.ContainsAny" xml:space="preserve">
+    <value>Description contains any of: {0}</value>
+  </data>
+  <data name="DescriptionFilters.Exact" xml:space="preserve">
+    <value>Description: {0}</value>
+  </data>
+  <data name="DescriptionFilters.Regex" xml:space="preserve">
+    <value>Description matches the regular expression: {0}</value>
   </data>
   <data name="ExpenseCategoryDialog.ColorBox.Header" xml:space="preserve">
     <value>Color</value>
@@ -585,6 +597,27 @@
   <data name="InvestingPage.TitleText.Text" xml:space="preserve">
     <value>Investing</value>
   </data>
+  <data name="LinkAssignmentDialog.BeneficiaryScope" xml:space="preserve">
+    <value>All payments to "{0}"</value>
+  </data>
+  <data name="LinkAssignmentDialog.DescriptionScopeButton.Content" xml:space="preserve">
+    <value>Payments with a certain description</value>
+  </data>
+  <data name="LinkAssignmentDialog.DescriptionText.Text" xml:space="preserve">
+    <value>Linked payments are hidden and not counted as variable expenses. This also applies to future imports.</value>
+  </data>
+  <data name="LinkAssignmentDialog.Dialog.Title" xml:space="preserve">
+    <value>Link to static expense</value>
+  </data>
+  <data name="LinkAssignmentDialog.ExpenseBox.Header" xml:space="preserve">
+    <value>Static expense</value>
+  </data>
+  <data name="LinkAssignmentDialog.ExpenseBox.PlaceholderText" xml:space="preserve">
+    <value>Select a static expense</value>
+  </data>
+  <data name="LinkAssignmentDialog.NoExpensesText.Text" xml:space="preserve">
+    <value>There are no static expenses yet. Create one from this payment or in the Static section.</value>
+  </data>
   <data name="MainWindow.AppTitleBar.Title" xml:space="preserve">
     <value>Personal Finance Manager</value>
   </data>
@@ -762,6 +795,18 @@
   <data name="StaticExpenseEditor.NextDue" xml:space="preserve">
     <value>Next due: {0}</value>
   </data>
+  <data name="StaticExpenseView.DeleteLinkButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Remove link</value>
+  </data>
+  <data name="StaticExpenseView.DeleteLinkButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Remove link</value>
+  </data>
+  <data name="StaticExpenseView.LinkedBeneficiary" xml:space="preserve">
+    <value>Beneficiary: {0}</value>
+  </data>
+  <data name="StaticExpenseView.LinksText.Text" xml:space="preserve">
+    <value>Linked payments</value>
+  </data>
   <data name="StorageSettingsPage.AppDataCard.Description" xml:space="preserve">
     <value>Contains the settings file and the local database</value>
   </data>
@@ -855,6 +900,9 @@
   <data name="VariableExpenseMonthHeader.DescriptionText.Text" xml:space="preserve">
     <value>Description</value>
   </data>
+  <data name="VariableExpenseMonthHeader.LinkedPayments" xml:space="preserve">
+    <value>Linked to static expenses and not shown: {0} ({1})</value>
+  </data>
   <data name="VariableExpensesView.AverageBar.ShareFormat" xml:space="preserve">
     <value>{0} of the average variable expenses</value>
   </data>
@@ -881,6 +929,12 @@
   </data>
   <data name="VariableExpenseView.CategoryItem.Text" xml:space="preserve">
     <value>Select category</value>
+  </data>
+  <data name="VariableExpenseView.CreateStaticItem.Text" xml:space="preserve">
+    <value>Create static expense</value>
+  </data>
+  <data name="VariableExpenseView.LinkItem.Text" xml:space="preserve">
+    <value>Link to static expense</value>
   </data>
   <data name="Words.Day.Plural" xml:space="preserve">
     <value>Days</value>

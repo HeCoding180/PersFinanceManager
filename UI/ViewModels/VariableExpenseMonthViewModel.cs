@@ -1,5 +1,6 @@
 using CommunityToolkit.Mvvm.Input;
 using PersFinanceManager.Models;
+using PersFinanceManager.Resources;
 using PersFinanceManager.UI.Formatting;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
@@ -34,18 +35,37 @@ namespace PersFinanceManager.UI.ViewModels
         /// </summary>
         public IReadOnlyList<BreakdownItem> Breakdown { get; private set; } = [];
 
+        /// <summary>
+        /// Gets a text with the number and total of the payments that are not displayed, as they belong to static expenses.
+        /// Empty if there are none.
+        /// </summary>
+        public string LinkedPayments { get; private set; } = "";
+
+        public bool HasLinkedPayments => LinkedPayments.Length > 0;
+
         //   ---   Public Methods   ---
 
         /// <summary>
         /// Updates the values that are calculated from the expenses.
         /// </summary>
-        public void UpdateTotals(IReadOnlyList<BreakdownItem> breakdown)
+        /// <param name="breakdown">The expenses of the month by category.</param>
+        /// <param name="linkedExpenses">The payments of the month that belong to static expenses.</param>
+        public void UpdateTotals(IReadOnlyList<BreakdownItem> breakdown, IReadOnlyCollection<VariableExpense> linkedExpenses)
         {
+            LinkedPayments = linkedExpenses.Count == 0
+                ? ""
+                : string.Format(
+                    ResourceManager.GetString("VariableExpenseMonthHeader/LinkedPayments"),
+                    linkedExpenses.Count,
+                    AmountFormatter.Format(-linkedExpenses.Sum(expense => expense.Amount)));
+
             Balance = AmountFormatter.Format(-this.Sum(expense => expense.Expense.Amount));
             Breakdown = breakdown;
 
             OnPropertyChanged(new PropertyChangedEventArgs(nameof(Balance)));
             OnPropertyChanged(new PropertyChangedEventArgs(nameof(Breakdown)));
+            OnPropertyChanged(new PropertyChangedEventArgs(nameof(LinkedPayments)));
+            OnPropertyChanged(new PropertyChangedEventArgs(nameof(HasLinkedPayments)));
         }
 
         //   ---   Commands   ---

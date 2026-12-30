@@ -20,8 +20,17 @@ namespace PersFinanceManager.UI.ViewModels
         /// </summary>
         private readonly int _savedColorIndex;
 
+        /// <param name="expense">The displayed expense.</param>
+        /// <param name="categories">The categories to choose from.</param>
+        /// <param name="links">The links to payments with the names of their beneficiaries.</param>
+        /// <param name="owner">The list of static expenses.</param>
+        /// <param name="dialogs">Asks the user for input.</param>
         public StaticExpenseViewModel(
-            StaticExpense expense, ExpenseCategoryOptions categories, StaticExpensesViewModel owner, IDialogService dialogs)
+            StaticExpense expense,
+            ExpenseCategoryOptions categories,
+            IEnumerable<(StaticExpenseLink Link, string? Beneficiary)> links,
+            StaticExpensesViewModel owner,
+            IDialogService dialogs)
             : base(expense, owner, dialogs)
         {
             _owner = owner;
@@ -29,6 +38,9 @@ namespace PersFinanceManager.UI.ViewModels
             _savedColorIndex = expense.ColorIndex;
 
             CategoryIndex = categories.GetIndex(expense.CategoryId);
+
+            foreach ((StaticExpenseLink link, string? beneficiary) in links)
+                Links.Add(new StaticExpenseLinkViewModel(link, beneficiary, this));
 
             // Noon exists on every day, unlike midnight when the daylight saving time starts.
             if (expense.DueDate is DateOnly dueDate)
@@ -72,7 +84,21 @@ namespace PersFinanceManager.UI.ViewModels
                 ? string.Format(ResourceManager.GetString("StaticExpenseEditor/NextDue"), date.ToString("d"))
                 : "";
 
+        /// <summary>
+        /// Gets the links to payments that are not displayed as variable expenses.
+        /// </summary>
+        public ObservableCollection<StaticExpenseLinkViewModel> Links { get; } = [];
+
+        public bool HasLinks => Links.Count > 0;
+
         //   ---   Public Methods   ---
+
+        public async Task DeleteLinkAsync(StaticExpenseLinkViewModel link)
+        {
+            Links.Remove(link);
+            OnPropertyChanged(nameof(HasLinks));
+            await _owner.DeleteLinkAsync(link.Id);
+        }
 
         public override StaticExpense ToModel()
             => new()

@@ -56,6 +56,12 @@ namespace PersFinanceManager.UI.Dialogs
         Task<bool> AssignCategoryAsync(CategoryAssignmentViewModel assignment);
 
         /// <summary>
+        /// Lets the user link variable expenses to a static one.
+        /// </summary>
+        /// <returns><see langword="true"/> if the link should be saved.</returns>
+        Task<bool> AssignLinkAsync(LinkAssignmentViewModel assignment);
+
+        /// <summary>
         /// Lets the user assign a beneficiary to descriptions.
         /// </summary>
         /// <returns><see langword="true"/> if the beneficiary should be saved.</returns>
