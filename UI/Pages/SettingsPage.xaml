@@ -17,7 +17,79 @@
         <TextBlock x:Uid="SettingsPage/TitleText" Margin="24,0,24,0" Style="{StaticResource TitleTextBlockStyle}" />
         <ScrollViewer Grid.Row="1" Padding="24,0,24,16">
             <StackPanel Spacing="4">
-                <toolkit:SettingsCard x:Uid="SettingsPage/DescriptionCard" />
+                <TextBlock x:Uid="SettingsPage/DatabaseTitleText" Style="{StaticResource BodyStrongTextBlockStyle}" />
+
+                <toolkit:SettingsCard x:Uid="SettingsPage/ProviderCard">
+                    <toolkit:SettingsCard.HeaderIcon>
+                        <FontIcon Glyph="&#xEDA2;" />
+                    </toolkit:SettingsCard.HeaderIcon>
+                    <!-- Same order as the DatabaseProvider enum -->
+                    <ComboBox MinWidth="240" SelectedIndex="{x:Bind ViewModel.ProviderIndex, Mode=TwoWay}">
+                        <ComboBoxItem x:Uid="SettingsPage/ProviderLocalItem" />
+                        <ComboBoxItem x:Uid="SettingsPage/ProviderPostgreSqlItem" />
+                    </ComboBox>
+                </toolkit:SettingsCard>
+
+                <toolkit:SettingsExpander
+                    x:Uid="SettingsPage/ConnectionExpander"
+                    IsExpanded="True"
+                    Visibility="{x:Bind ViewModel.IsExternalSelected, Mode=OneWay}">
+                    <toolkit:SettingsExpander.HeaderIcon>
+                        <FontIcon Glyph="&#xE968;" />
+                    </toolkit:SettingsExpander.HeaderIcon>
+                    <toolkit:SettingsExpander.Items>
+                        <toolkit:SettingsCard x:Uid="SettingsPage/HostCard">
+                            <TextBox MinWidth="240" Text="{x:Bind ViewModel.Host, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                        </toolkit:SettingsCard>
+                        <toolkit:SettingsCard x:Uid="SettingsPage/PortCard">
+                            <NumberBox
+                                MinWidth="240"
+                                Maximum="65535"
+                                Minimum="1"
+                                Value="{x:Bind ViewModel.Port, Mode=TwoWay}" />
+                        </toolkit:SettingsCard>
+                        <toolkit:SettingsCard x:Uid="SettingsPage/DatabaseNameCard">
+                            <TextBox MinWidth="240" Text="{x:Bind ViewModel.DatabaseName, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                        </toolkit:SettingsCard>
+                        <toolkit:SettingsCard x:Uid="SettingsPage/UsernameCard">
+                            <TextBox MinWidth="240" Text="{x:Bind ViewModel.Username, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                        </toolkit:SettingsCard>
+                        <toolkit:SettingsCard x:Uid="SettingsPage/PasswordCard">
+                            <PasswordBox MinWidth="240" Password="{x:Bind ViewModel.Password, Mode=TwoWay}" />
+                        </toolkit:SettingsCard>
+                        <toolkit:SettingsCard x:Uid="SettingsPage/EncryptionCard">
+                            <!-- Same order as the ConnectionEncryption enum -->
+                            <ComboBox MinWidth="240" SelectedIndex="{x:Bind ViewModel.EncryptionIndex, Mode=TwoWay}">
+                                <ComboBoxItem x:Uid="SettingsPage/EncryptionVerifiedItem" />
+                                <ComboBoxItem x:Uid="SettingsPage/EncryptionUnverifiedItem" />
+                                <ComboBoxItem x:Uid="SettingsPage/EncryptionNoneItem" />
+                            </ComboBox>
+                        </toolkit:SettingsCard>
+                    </toolkit:SettingsExpander.Items>
+                </toolkit:SettingsExpander>
+
+                <StackPanel
+                    Margin="0,8,0,0"
+                    Orientation="Horizontal"
+                    Spacing="12">
+                    <Button
+                        x:Uid="SettingsPage/ApplyButton"
+                        Command="{x:Bind ViewModel.ApplyCommand}"
+                        Style="{StaticResource AccentButtonStyle}" />
+                    <ProgressRing
+                        Width="20"
+                        Height="20"
+                        IsActive="{x:Bind ViewModel.ApplyCommand.IsRunning, Mode=OneWay}" />
+                </StackPanel>
+                <InfoBar
+                    x:Uid="SettingsPage/SuccessBar"
+                    IsOpen="{x:Bind ViewModel.IsSuccessOpen, Mode=TwoWay}"
+                    Severity="Success" />
+                <InfoBar
+                    x:Uid="SettingsPage/ErrorBar"
+                    IsOpen="{x:Bind ViewModel.IsErrorOpen, Mode=TwoWay}"
+                    Message="{x:Bind ViewModel.ErrorMessage, Mode=OneWay}"
+                    Severity="Error" />
             </StackPanel>
         </ScrollViewer>
     </Grid>
