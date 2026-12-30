@@ -3,10 +3,15 @@
     x:Class="PersFinanceManager.UI.Controls.BreakdownBar"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:PersFinanceManager.UI.Controls"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     mc:Ignorable="d">
 
-    <!-- The sections are created in the code, as their widths depend on the items -->
-    <Grid x:Name="SectionsGrid" Height="24" ColumnSpacing="2" />
+    <!-- The sections are created in the code, as their widths depend on the items. The minimum width keeps very small ones visible. -->
+    <controls:ProportionalPanel
+        x:Name="SectionsPanel"
+        Height="24"
+        MinChildWidth="6"
+        Spacing="2" />
 </UserControl>
