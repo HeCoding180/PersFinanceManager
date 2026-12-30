@@ -10,7 +10,7 @@
     xmlns:viewmodels="using:PersFinanceManager.UI.ViewModels"
     mc:Ignorable="d">
 
-    <Grid Padding="0,16,0,0" RowSpacing="24">
+    <Grid Padding="0,16,0,0">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
             <RowDefinition Height="Auto" />
@@ -19,23 +19,62 @@
 
         <TextBlock x:Uid="ExpensesPage/TitleText" Margin="24,0,24,0" Style="{StaticResource TitleTextBlockStyle}" />
 
-        <InfoBar
-            x:Uid="ExpensesPage/ErrorBar"
+        <SelectorBar
             Grid.Row="1"
-            Margin="24,0,24,0"
-            IsOpen="{x:Bind ViewModel.IsErrorOpen, Mode=TwoWay}"
-            Message="{x:Bind ViewModel.ErrorMessage, Mode=OneWay}"
-            Severity="Error" />
+            Margin="12,8,24,12"
+            SelectionChanged="SectionBar_SelectionChanged">
+            <SelectorBarItem
+                x:Name="StaticItem"
+                x:Uid="ExpensesPage/StaticItem"
+                IsSelected="True" />
+            <SelectorBarItem x:Name="VariableItem" x:Uid="ExpensesPage/VariableItem" />
+        </SelectorBar>
 
-        <controls:RecurringItemsView
-            x:Uid="ExpensesPage/ItemsView"
+        <Grid
             Grid.Row="2"
-            ViewModel="{x:Bind ViewModel}">
-            <controls:RecurringItemsView.ItemTemplate>
-                <DataTemplate x:DataType="viewmodels:StaticExpenseViewModel">
-                    <controls:StaticExpenseView ViewModel="{x:Bind}" />
-                </DataTemplate>
-            </controls:RecurringItemsView.ItemTemplate>
-        </controls:RecurringItemsView>
+            RowSpacing="12"
+            Visibility="{x:Bind ViewModel.IsStaticSelected, Mode=OneWay}">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+
+            <InfoBar
+                x:Uid="ExpensesPage/ErrorBar"
+                Margin="24,0,24,0"
+                IsOpen="{x:Bind ViewModel.StaticExpenses.IsErrorOpen, Mode=TwoWay}"
+                Message="{x:Bind ViewModel.StaticExpenses.ErrorMessage, Mode=OneWay}"
+                Severity="Error" />
+
+            <controls:RecurringItemsView
+                x:Uid="ExpensesPage/ItemsView"
+                Grid.Row="1"
+                ViewModel="{x:Bind ViewModel.StaticExpenses}">
+                <controls:RecurringItemsView.ItemTemplate>
+                    <DataTemplate x:DataType="viewmodels:StaticExpenseViewModel">
+                        <controls:StaticExpenseView ViewModel="{x:Bind}" />
+                    </DataTemplate>
+                </controls:RecurringItemsView.ItemTemplate>
+            </controls:RecurringItemsView>
+        </Grid>
+
+        <Grid
+            Grid.Row="2"
+            RowSpacing="12"
+            Visibility="{x:Bind ViewModel.IsVariableSelected, Mode=OneWay}">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+
+            <InfoBar
+                x:Uid="ExpensesPage/ErrorBar"
+                Margin="24,0,24,0"
+                IsOpen="{x:Bind ViewModel.VariableExpenses.IsErrorOpen, Mode=TwoWay}"
+                Message="{x:Bind ViewModel.VariableExpenses.ErrorMessage, Mode=OneWay}"
+                Severity="Error" />
+
+            <controls:VariableExpensesView Grid.Row="1" ViewModel="{x:Bind ViewModel.VariableExpenses}" />
+        </Grid>
     </Grid>
 </Page>
