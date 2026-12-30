@@ -37,8 +37,15 @@
             SelectionChanged="NavView_SelectionChanged">
             <NavigationView.MenuItems>
                 <NavigationViewItem
-                    x:Uid="MainWindow/IncomeStreamsItem"
+                    x:Uid="MainWindow/DashboardItem"
                     IsSelected="True"
+                    Tag="Dashboard">
+                    <NavigationViewItem.Icon>
+                        <FontIcon Glyph="&#xE80F;" />
+                    </NavigationViewItem.Icon>
+                </NavigationViewItem>
+                <NavigationViewItem
+                    x:Uid="MainWindow/IncomeStreamsItem"
                     Tag="IncomeStreams">
                     <NavigationViewItem.Icon>
                         <FontIcon Glyph="&#xE821;" />

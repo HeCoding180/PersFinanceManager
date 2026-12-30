@@ -165,8 +165,8 @@ namespace PersFinanceManager.UI.Controls
 
             if (item.YearlyAmount is decimal yearlyAmount)
             {
-                details.Children.Add(new TextBlock { Text = Format("MonthlyText", AmountFormatter.Format(item.MonthlyAmount)) });
-                details.Children.Add(new TextBlock { Text = Format("YearlyText", AmountFormatter.Format(yearlyAmount)) });
+                details.Children.Add(new TextBlock { Text = Format("MonthlyAmount", AmountFormatter.Format(item.MonthlyAmount)) });
+                details.Children.Add(new TextBlock { Text = Format("YearlyAmount", AmountFormatter.Format(yearlyAmount)) });
             }
             else
             {
@@ -177,6 +177,6 @@ namespace PersFinanceManager.UI.Controls
         }
 
         private static string Format(string name, string value)
-            => string.Format(ResourceManager.GetString($"BreakdownBar/{name}"), value);
+            => string.Format(ResourceManager.GetGenericString(name), value);
     }
 }
