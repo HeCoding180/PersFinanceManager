@@ -18,7 +18,7 @@
                 <ColumnDefinition Width="*" />
             </Grid.ColumnDefinitions>
 
-            <controls:IncomeColorDot VerticalAlignment="Center" ColorIndex="{x:Bind ViewModel.ColorIndex}" />
+            <controls:ColorDot VerticalAlignment="Center" ColorIndex="{x:Bind ViewModel.ColorIndex}" />
 
             <TextBox
                 x:Uid="IncomeStreamDialog/NameBox"

@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<UserControl
+    x:Class="PersFinanceManager.UI.Controls.RecurringAmountEditor"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:viewmodels="using:PersFinanceManager.UI.ViewModels"
+    mc:Ignorable="d">
+
+    <StackPanel Spacing="12">
+        <Grid ColumnSpacing="12">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <NumberBox
+                x:Name="AmountBox"
+                Header="{x:Bind ViewModel.AmountHeader, Mode=OneWay}"
+                Minimum="0"
+                Value="{x:Bind ViewModel.Amount, Mode=TwoWay}" />
+
+            <!-- Same order as the TimeUnit enum, followed by the custom period -->
+            <ComboBox
+                x:Uid="RecurringAmountEditor/PeriodBox"
+                Grid.Column="1"
+                HorizontalAlignment="Stretch"
+                SelectedIndex="{x:Bind ViewModel.PeriodIndex, Mode=TwoWay}">
+                <ComboBoxItem x:Uid="RecurringAmountEditor/DailyItem" />
+                <ComboBoxItem x:Uid="RecurringAmountEditor/WeeklyItem" />
+                <ComboBoxItem x:Uid="RecurringAmountEditor/MonthlyItem" />
+                <ComboBoxItem x:Uid="RecurringAmountEditor/YearlyItem" />
+                <ComboBoxItem x:Uid="RecurringAmountEditor/CustomItem" />
+            </ComboBox>
+        </Grid>
+
+        <Grid ColumnSpacing="12" Visibility="{x:Bind ViewModel.IsCustomPeriod, Mode=OneWay, FallbackValue=Collapsed}">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <TextBlock x:Uid="RecurringAmountEditor/EveryText" VerticalAlignment="Center" />
+
+            <NumberBox
+                x:Name="PeriodCountBox"
+                x:Uid="RecurringAmountEditor/PeriodCountBox"
+                Grid.Column="1"
+                Minimum="1"
+                SpinButtonPlacementMode="Compact"
+                Value="{x:Bind ViewModel.PeriodCount, Mode=TwoWay}" />
+
+            <ComboBox
+                x:Uid="RecurringAmountEditor/TimeUnitBox"
+                Grid.Column="2"
+                HorizontalAlignment="Stretch"
+                ItemsSource="{x:Bind ViewModel.TimeUnits, Mode=OneWay}"
+                SelectedIndex="{x:Bind ViewModel.TimeUnitIndex, Mode=TwoWay}">
+                <ComboBox.ItemTemplate>
+                    <DataTemplate x:DataType="viewmodels:TimeUnitOption">
+                        <TextBlock Text="{x:Bind Text, Mode=OneWay}" />
+                    </DataTemplate>
+                </ComboBox.ItemTemplate>
+            </ComboBox>
+        </Grid>
+    </StackPanel>
+</UserControl>

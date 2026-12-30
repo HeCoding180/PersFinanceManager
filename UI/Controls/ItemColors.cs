@@ -1,13 +1,14 @@
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Media;
+using PersFinanceManager.Models;
 using global::Windows.UI;
 
 namespace PersFinanceManager.UI.Controls
 {
     /// <summary>
-    /// Colors that identify the income streams. The order keeps neighboring colors distinguishable for color blind users.
+    /// Defines how each <see cref="ItemColor"/> looks. The order keeps neighboring colors distinguishable for color blind users.
     /// </summary>
-    internal static class IncomeColors
+    internal static class ItemColors
     {
         private static readonly Color[] _light =
         [
@@ -34,9 +35,9 @@ namespace PersFinanceManager.UI.Controls
         ];
 
         /// <summary>
-        /// Creates a brush with the color of an income stream.
+        /// Creates a brush with the color of an item.
         /// </summary>
-        /// <param name="colorIndex">Index of the color.</param>
+        /// <param name="colorIndex">Index of the <see cref="ItemColor"/>.</param>
         /// <param name="theme">Theme of the control the brush is used in.</param>
         public static SolidColorBrush CreateBrush(int colorIndex, ElementTheme theme)
         {

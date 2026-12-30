@@ -8,14 +8,23 @@ using global::Windows.UI.ViewManagement;
 namespace PersFinanceManager.UI.Controls
 {
     /// <summary>
-    /// Card with the total income and its sources.
-    /// The compact version displays the current income stream instead of the total.
+    /// Card with the total of recurring incomes or expenses and its parts.
+    /// The compact version displays the current item instead of the total.
     /// </summary>
-    public sealed partial class IncomeOverview : UserControl
+    public sealed partial class RecurringOverview : UserControl
     {
         public static readonly DependencyProperty ViewModelProperty = DependencyProperty.Register(
-            nameof(ViewModel), typeof(IncomeStreamsViewModel), typeof(IncomeOverview),
-            new PropertyMetadata(null, (sender, e) => ((IncomeOverview)sender).OnViewModelChanged(e)));
+            nameof(ViewModel), typeof(RecurringItemsViewModel), typeof(RecurringOverview),
+            new PropertyMetadata(null, (sender, e) => ((RecurringOverview)sender).OnViewModelChanged(e)));
+
+        public static readonly DependencyProperty MonthlyHeaderProperty = DependencyProperty.Register(
+            nameof(MonthlyHeader), typeof(string), typeof(RecurringOverview), new PropertyMetadata(""));
+
+        public static readonly DependencyProperty YearlyHeaderProperty = DependencyProperty.Register(
+            nameof(YearlyHeader), typeof(string), typeof(RecurringOverview), new PropertyMetadata(""));
+
+        public static readonly DependencyProperty ShareFormatProperty = DependencyProperty.Register(
+            nameof(ShareFormat), typeof(string), typeof(RecurringOverview), new PropertyMetadata(""));
 
         private static readonly TimeSpan _transitionDuration = TimeSpan.FromMilliseconds(200);
 
@@ -26,29 +35,56 @@ namespace PersFinanceManager.UI.Controls
 
         private Storyboard? _resizeStoryboard;
 
-        public IncomeOverview()
+        public RecurringOverview()
         {
             InitializeComponent();
 
             if (_areAnimationsEnabled)
             {
                 TotalPanel.OpacityTransition = new ScalarTransition { Duration = _transitionDuration };
-                CurrentStreamPanel.OpacityTransition = new ScalarTransition { Duration = _transitionDuration };
+                CurrentItemPanel.OpacityTransition = new ScalarTransition { Duration = _transitionDuration };
             }
 
             TotalPanel.SizeChanged += (_, _) => UpdateHeaderHeight();
-            CurrentStreamPanel.SizeChanged += (_, _) => UpdateHeaderHeight();
+            CurrentItemPanel.SizeChanged += (_, _) => UpdateHeaderHeight();
         }
 
         /// <summary>
-        /// Raised with the id of an income stream when the user clicks its section of the bar.
+        /// Raised with the id of an item when the user clicks its section of the bar.
         /// </summary>
-        public event EventHandler<Guid>? StreamClicked;
+        public event EventHandler<Guid>? ItemClicked;
 
-        public IncomeStreamsViewModel? ViewModel
+        public RecurringItemsViewModel? ViewModel
         {
-            get => (IncomeStreamsViewModel?)GetValue(ViewModelProperty);
+            get => (RecurringItemsViewModel?)GetValue(ViewModelProperty);
             set => SetValue(ViewModelProperty, value);
+        }
+
+        /// <summary>
+        /// Gets or sets the header of the monthly total.
+        /// </summary>
+        public string MonthlyHeader
+        {
+            get => (string)GetValue(MonthlyHeaderProperty);
+            set => SetValue(MonthlyHeaderProperty, value);
+        }
+
+        /// <summary>
+        /// Gets or sets the header of the yearly total.
+        /// </summary>
+        public string YearlyHeader
+        {
+            get => (string)GetValue(YearlyHeaderProperty);
+            set => SetValue(YearlyHeaderProperty, value);
+        }
+
+        /// <summary>
+        /// Gets or sets the text that describes the share of an item. <c>{0}</c> is replaced with the percentage.
+        /// </summary>
+        public string ShareFormat
+        {
+            get => (string)GetValue(ShareFormatProperty);
+            set => SetValue(ShareFormatProperty, value);
         }
 
         /// <summary>
@@ -59,14 +95,14 @@ namespace PersFinanceManager.UI.Controls
         /// <summary>
         /// Gets the height of the compact version, regardless of which one is displayed.
         /// </summary>
-        public double CompactHeight => ActualHeight - HeaderGrid.ActualHeight + CurrentStreamPanel.ActualHeight;
+        public double CompactHeight => ActualHeight - HeaderGrid.ActualHeight + CurrentItemPanel.ActualHeight;
 
         private void OnViewModelChanged(DependencyPropertyChangedEventArgs e)
         {
-            if (e.OldValue is IncomeStreamsViewModel oldViewModel)
+            if (e.OldValue is RecurringItemsViewModel oldViewModel)
                 oldViewModel.PropertyChanged -= ViewModel_PropertyChanged;
 
-            if (e.NewValue is IncomeStreamsViewModel newViewModel)
+            if (e.NewValue is RecurringItemsViewModel newViewModel)
                 newViewModel.PropertyChanged += ViewModel_PropertyChanged;
 
             UpdateVersion();
@@ -74,7 +110,7 @@ namespace PersFinanceManager.UI.Controls
 
         private void ViewModel_PropertyChanged(object? sender, PropertyChangedEventArgs e)
         {
-            if (e.PropertyName == nameof(IncomeStreamsViewModel.IsOverviewCompact))
+            if (e.PropertyName == nameof(RecurringItemsViewModel.IsOverviewCompact))
                 UpdateVersion();
         }
 
@@ -86,11 +122,11 @@ namespace PersFinanceManager.UI.Controls
             bool isCompact = ViewModel?.IsOverviewCompact ?? false;
             double targetOpacity = isCompact ? 1 : 0;
 
-            // Also called when another income stream becomes the current one, which doesn't change the version.
-            if (CurrentStreamPanel.Opacity == targetOpacity)
+            // Also called when another item becomes the current one, which doesn't change the version.
+            if (CurrentItemPanel.Opacity == targetOpacity)
                 return;
 
-            CurrentStreamPanel.Opacity = targetOpacity;
+            CurrentItemPanel.Opacity = targetOpacity;
             TotalPanel.Opacity = 1 - targetOpacity;
 
             double previousHeight = HeaderGrid.ActualHeight;
@@ -102,7 +138,7 @@ namespace PersFinanceManager.UI.Controls
 
         private void UpdateHeaderHeight()
             => HeaderGrid.Height = ViewModel?.IsOverviewCompact ?? false
-                ? CurrentStreamPanel.ActualHeight
+                ? CurrentItemPanel.ActualHeight
                 : TotalPanel.ActualHeight;
 
         private void AnimateHeaderHeight(double from, double to)
@@ -126,6 +162,6 @@ namespace PersFinanceManager.UI.Controls
             _resizeStoryboard.Begin();
         }
 
-        private void IncomeBreakdownBar_SectionClicked(object? sender, Guid id) => StreamClicked?.Invoke(this, id);
+        private void BreakdownBar_SectionClicked(object? sender, Guid id) => ItemClicked?.Invoke(this, id);
     }
 }

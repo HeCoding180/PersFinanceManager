@@ -10,62 +10,7 @@
     mc:Ignorable="d">
 
     <StackPanel Spacing="12">
-        <Grid ColumnSpacing="12">
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="*" />
-                <ColumnDefinition Width="*" />
-            </Grid.ColumnDefinitions>
-
-            <NumberBox
-                x:Name="AmountBox"
-                Header="{x:Bind ViewModel.AmountHeader, Mode=OneWay}"
-                Minimum="0"
-                Value="{x:Bind ViewModel.Amount, Mode=TwoWay}" />
-
-            <!-- Same order as the TimeUnit enum, followed by the custom period -->
-            <ComboBox
-                x:Uid="IncomeStreamEditor/PeriodBox"
-                Grid.Column="1"
-                HorizontalAlignment="Stretch"
-                SelectedIndex="{x:Bind ViewModel.PeriodIndex, Mode=TwoWay}">
-                <ComboBoxItem x:Uid="IncomeStreamEditor/DailyItem" />
-                <ComboBoxItem x:Uid="IncomeStreamEditor/WeeklyItem" />
-                <ComboBoxItem x:Uid="IncomeStreamEditor/MonthlyItem" />
-                <ComboBoxItem x:Uid="IncomeStreamEditor/YearlyItem" />
-                <ComboBoxItem x:Uid="IncomeStreamEditor/CustomItem" />
-            </ComboBox>
-        </Grid>
-
-        <Grid ColumnSpacing="12" Visibility="{x:Bind ViewModel.IsCustomPeriod, Mode=OneWay, FallbackValue=Collapsed}">
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="Auto" />
-                <ColumnDefinition Width="*" />
-                <ColumnDefinition Width="*" />
-            </Grid.ColumnDefinitions>
-
-            <TextBlock x:Uid="IncomeStreamEditor/EveryText" VerticalAlignment="Center" />
-
-            <NumberBox
-                x:Name="PeriodCountBox"
-                x:Uid="IncomeStreamEditor/PeriodCountBox"
-                Grid.Column="1"
-                Minimum="1"
-                SpinButtonPlacementMode="Compact"
-                Value="{x:Bind ViewModel.PeriodCount, Mode=TwoWay}" />
-
-            <ComboBox
-                x:Uid="IncomeStreamEditor/TimeUnitBox"
-                Grid.Column="2"
-                HorizontalAlignment="Stretch"
-                ItemsSource="{x:Bind ViewModel.TimeUnits, Mode=OneWay}"
-                SelectedIndex="{x:Bind ViewModel.TimeUnitIndex, Mode=TwoWay}">
-                <ComboBox.ItemTemplate>
-                    <DataTemplate x:DataType="viewmodels:TimeUnitOption">
-                        <TextBlock Text="{x:Bind Text, Mode=OneWay}" />
-                    </DataTemplate>
-                </ComboBox.ItemTemplate>
-            </ComboBox>
-        </Grid>
+        <controls:RecurringAmountEditor ViewModel="{x:Bind ViewModel, Mode=OneWay}" />
 
         <Grid>
             <TextBlock
