@@ -23,17 +23,30 @@
                 <!-- Keeps the space below the expanded overview free -->
                 <Border x:Name="OverviewSpacer" />
 
-                <ItemsControl
-                    x:Name="ItemsList"
-                    GotFocus="ItemsList_GotFocus"
-                    ItemTemplate="{x:Bind ItemTemplate, Mode=OneWay}"
-                    ItemsSource="{x:Bind ViewModel.Items, Mode=OneWay}">
-                    <ItemsControl.ItemsPanel>
-                        <ItemsPanelTemplate>
-                            <StackPanel />
-                        </ItemsPanelTemplate>
-                    </ItemsControl.ItemsPanel>
-                </ItemsControl>
+                <Grid>
+                    <ItemsControl
+                        x:Name="ItemsList"
+                        GotFocus="ItemsList_GotFocus"
+                        ItemTemplate="{x:Bind ItemTemplate, Mode=OneWay}"
+                        ItemsSource="{x:Bind ViewModel.Items, Mode=OneWay}">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <StackPanel />
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                    </ItemsControl>
+
+                    <!-- Placed on top of an item for a moment after the view jumped to it -->
+                    <Border
+                        x:Name="HighlightBorder"
+                        VerticalAlignment="Top"
+                        BorderBrush="{ThemeResource AccentFillColorDefaultBrush}"
+                        BorderThickness="2"
+                        CornerRadius="8"
+                        IsHitTestVisible="False"
+                        Opacity="0"
+                        Visibility="Collapsed" />
+                </Grid>
 
                 <Button
                     Height="54"
