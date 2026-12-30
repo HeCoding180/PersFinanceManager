@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Page
+    x:Class="PersFinanceManager.UI.Pages.Settings.GeneralSettingsPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="using:PersFinanceManager.UI.Pages.Settings"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:toolkit="using:CommunityToolkit.WinUI.Controls"
+    mc:Ignorable="d">
+
+    <Grid Padding="0,16,0,0" RowSpacing="24">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        <BreadcrumbBar
+            Margin="24,0,24,0"
+            ItemClicked="BreadcrumbBar_ItemClicked"
+            ItemsSource="{x:Bind Breadcrumbs}">
+            <BreadcrumbBar.ItemTemplate>
+                <DataTemplate x:DataType="x:String">
+                    <TextBlock Style="{StaticResource TitleTextBlockStyle}" Text="{x:Bind}" />
+                </DataTemplate>
+            </BreadcrumbBar.ItemTemplate>
+        </BreadcrumbBar>
+        <ScrollViewer Grid.Row="1" Padding="24,0,24,16">
+            <StackPanel Spacing="4">
+                <toolkit:SettingsCard x:Uid="GeneralSettingsPage/CurrencyCard">
+                    <toolkit:SettingsCard.HeaderIcon>
+                        <FontIcon Glyph="&#xE8C7;" />
+                    </toolkit:SettingsCard.HeaderIcon>
+                    <!-- Same order as the Currency enum -->
+                    <ComboBox MinWidth="240" SelectedIndex="{x:Bind ViewModel.CurrencyIndex, Mode=TwoWay}">
+                        <ComboBoxItem x:Uid="GeneralSettingsPage/CurrencyChfItem" />
+                        <ComboBoxItem x:Uid="GeneralSettingsPage/CurrencyEurItem" />
+                        <ComboBoxItem x:Uid="GeneralSettingsPage/CurrencyUsdItem" />
+                        <ComboBoxItem x:Uid="GeneralSettingsPage/CurrencyGbpItem" />
+                        <ComboBoxItem x:Uid="GeneralSettingsPage/CurrencyAudItem" />
+                        <ComboBoxItem x:Uid="GeneralSettingsPage/CurrencyCadItem" />
+                        <ComboBoxItem x:Uid="GeneralSettingsPage/CurrencyCzkItem" />
+                        <ComboBoxItem x:Uid="GeneralSettingsPage/CurrencyDkkItem" />
+                        <ComboBoxItem x:Uid="GeneralSettingsPage/CurrencyHufItem" />
+                        <ComboBoxItem x:Uid="GeneralSettingsPage/CurrencyJpyItem" />
+                        <ComboBoxItem x:Uid="GeneralSettingsPage/CurrencyNokItem" />
+                        <ComboBoxItem x:Uid="GeneralSettingsPage/CurrencyPlnItem" />
+                        <ComboBoxItem x:Uid="GeneralSettingsPage/CurrencySekItem" />
+                    </ComboBox>
+                </toolkit:SettingsCard>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</Page>
