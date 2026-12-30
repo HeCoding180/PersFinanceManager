@@ -41,15 +41,39 @@ namespace PersFinanceManager.UI.Dialogs
         }
 
         /// <summary>
-        /// Shows the dialog again after it was hidden by <see cref="SuspendAsync"/>.
+        /// Shows the dialog again after it was hidden by <see cref="SuspendAsync"/>, and waits until it is open.
         /// </summary>
-        public void Resume()
+        /// <remarks>
+        /// Changing a list that is displayed in the dialog can crash the app while the dialog is still opening.
+        /// </remarks>
+        public async Task ResumeAsync()
         {
-            TaskCompletionSource? resumed = _resumed;
+            if (_resumed is not TaskCompletionSource resumed)
+                return;
+
+            // Don't continue within the event, as the dialog is still being opened there.
+            TaskCompletionSource opened = new(TaskCreationOptions.RunContinuationsAsynchronously);
 
             _hidden = null;
             _resumed = null;
-            resumed?.SetResult();
+
+            dialog.Opened += Dialog_Opened;
+            dialog.Closed += Dialog_Closed;
+
+            try
+            {
+                resumed.SetResult();
+                await opened.Task;
+            }
+            finally
+            {
+                dialog.Opened -= Dialog_Opened;
+                dialog.Closed -= Dialog_Closed;
+            }
+
+            void Dialog_Opened(ContentDialog sender, ContentDialogOpenedEventArgs args) => opened.TrySetResult();
+
+            void Dialog_Closed(ContentDialog sender, ContentDialogClosedEventArgs args) => opened.TrySetResult();
         }
     }
 }

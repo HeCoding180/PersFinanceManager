@@ -98,7 +98,7 @@ namespace PersFinanceManager.UI.Dialogs
 
         /// <remarks>
         /// Only one <see cref="ContentDialog"/> can be displayed at a time.
-        /// If there already is one, it is hidden until the new one is closed.
+        /// If there already is one, it is hidden until the new one is closed and open again when this method returns.
         /// </remarks>
         private async Task<ContentDialogResult> ShowAsync(ContentDialog dialog)
         {
@@ -118,7 +118,9 @@ namespace PersFinanceManager.UI.Dialogs
             finally
             {
                 _openDialogs.Pop();
-                parent?.Resume();
+
+                if (parent is not null)
+                    await parent.ResumeAsync();
             }
         }
     }
