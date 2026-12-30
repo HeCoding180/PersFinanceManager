@@ -118,6 +118,49 @@ namespace PersFinanceManager.Database.Migrations.Sqlite
                     b.ToTable("IncomeStreams");
                 });
 
+            modelBuilder.Entity("PersFinanceManager.Models.Saving", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("TEXT");
+
+                    b.Property<decimal>("Amount")
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("ColorIndex")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("PeriodCount")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("PeriodUnit")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("ProjectionYears")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<decimal>("SavedAmount")
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("SortOrder")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<decimal>("TargetAmount")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Type")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Savings");
+                });
+
             modelBuilder.Entity("PersFinanceManager.Models.StaticExpense", b =>
                 {
                     b.Property<Guid>("Id")
