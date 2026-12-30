@@ -40,7 +40,7 @@ Everything else, such as groceries. Export a CSV file from your bank, select **I
 - **Payments for static expenses:** Select **...** > **Link to static expense**, so they are hidden and not counted twice. To create the static expense at the same time, select **Create static expense**. Links are listed and removed in the card of the static expense.
 - **Average:** The current month is only included if there is no other one.
 
-To rename, recolor, reorder or delete categories, open **Settings** > **Expenses**.
+To rename, recolor, reorder or delete categories, open **Settings** > **Expenses**. Expand a category to see its beneficiaries, change their rules or remove them from the category.
 
 ## Savings
 
