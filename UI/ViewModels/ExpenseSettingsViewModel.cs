@@ -107,7 +107,7 @@ namespace PersFinanceManager.UI.ViewModels
                 filter.Beneficiary,
                 filter.Rules,
                 new ExpenseCategoryOptions(Categories.Select(category => category.ToModel())),
-                [.. _beneficiaries.Values.Where(beneficiary => beneficiary.Id != id).Select(beneficiary => beneficiary.Name)],
+                _beneficiaries.Values.Where(beneficiary => beneficiary.Id != id).Select(beneficiary => beneficiary.Name).ToList(),
                 canRename: !_expenses.Exists(expense => expense.BeneficiaryId == id),
                 (matchType, pattern) => texts.Count(new BeneficiaryRule { MatchType = matchType, Pattern = pattern }.IsMatch));
 
