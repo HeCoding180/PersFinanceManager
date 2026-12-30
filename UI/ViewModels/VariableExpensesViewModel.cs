@@ -116,15 +116,17 @@ namespace PersFinanceManager.UI.ViewModels
             List<BeneficiaryRule> remainingRules = [.. _rules.Where(rule => rule != replacedRule)];
             List<string> texts = [.. GetExpenses().Select(_classifier.GetText)];
 
+            DescriptionFilterViewModel filter = new(DescriptionMatchType.Exact, text, (matchType, pattern) =>
+            {
+                BeneficiaryRule rule = new() { MatchType = matchType, Pattern = pattern };
+                ExpenseClassifier classifier = new([], remainingRules.Append(rule));
+                return texts.Count(other => classifier.GetRule(other) == rule);
+            });
+
             BeneficiaryAssignmentViewModel assignment = new(
                 item.Beneficiary == text ? "" : item.Beneficiary,
-                text,
-                [.. _beneficiaries.Values.Select(beneficiary => beneficiary.Name).Order(StringComparer.CurrentCultureIgnoreCase)],
-                rule =>
-                {
-                    ExpenseClassifier classifier = new([], remainingRules.Append(rule));
-                    return texts.Count(other => classifier.GetRule(other) == rule);
-                });
+                _beneficiaries.Values.Select(existing => existing.Name).Order(StringComparer.CurrentCultureIgnoreCase).ToList(),
+                filter);
 
             // The database could have been changed while the dialog was open.
             if (!await dialogs.AssignBeneficiaryAsync(assignment) || loadAttempt != LoadAttempt)
@@ -137,12 +139,18 @@ namespace PersFinanceManager.UI.ViewModels
             if (newBeneficiary is not null)
                 _beneficiaries.Add(newBeneficiary.Id, newBeneficiary);
 
-            BeneficiaryRule rule = assignment.CreateRule((beneficiary ?? newBeneficiary!).Id);
+            BeneficiaryRule newRule = new()
+            {
+                BeneficiaryId = (beneficiary ?? newBeneficiary!).Id,
+                MatchType = filter.MatchType,
+                Pattern = filter.TrimmedPattern
+            };
+
             _rules.Clear();
-            _rules.AddRange(remainingRules.Append(rule));
+            _rules.AddRange(remainingRules.Append(newRule));
 
             Refresh();
-            await RunDatabaseOperationAsync(() => BeneficiaryRuleStore.AddAsync(rule, newBeneficiary, replacedRule));
+            await RunDatabaseOperationAsync(() => BeneficiaryRuleStore.AddAsync(newRule, newBeneficiary, replacedRule));
         }
 
         public async Task DeleteAsync(VariableExpenseViewModel item)
