@@ -123,6 +123,51 @@
   <data name="ExpensesPage.TitleText.Text" xml:space="preserve">
     <value>Expenses</value>
   </data>
+  <data name="GeneralSettingsPage.CurrencyAudItem.Content" xml:space="preserve">
+    <value>AUD (Australian dollar)</value>
+  </data>
+  <data name="GeneralSettingsPage.CurrencyCadItem.Content" xml:space="preserve">
+    <value>CAD (Canadian dollar)</value>
+  </data>
+  <data name="GeneralSettingsPage.CurrencyCard.Description" xml:space="preserve">
+    <value>Amounts are not converted when you change this</value>
+  </data>
+  <data name="GeneralSettingsPage.CurrencyCard.Header" xml:space="preserve">
+    <value>Currency</value>
+  </data>
+  <data name="GeneralSettingsPage.CurrencyChfItem.Content" xml:space="preserve">
+    <value>CHF (Swiss franc)</value>
+  </data>
+  <data name="GeneralSettingsPage.CurrencyCzkItem.Content" xml:space="preserve">
+    <value>CZK (Czech koruna)</value>
+  </data>
+  <data name="GeneralSettingsPage.CurrencyDkkItem.Content" xml:space="preserve">
+    <value>DKK (Danish krone)</value>
+  </data>
+  <data name="GeneralSettingsPage.CurrencyEurItem.Content" xml:space="preserve">
+    <value>EUR (Euro)</value>
+  </data>
+  <data name="GeneralSettingsPage.CurrencyGbpItem.Content" xml:space="preserve">
+    <value>GBP (British pound)</value>
+  </data>
+  <data name="GeneralSettingsPage.CurrencyHufItem.Content" xml:space="preserve">
+    <value>HUF (Hungarian forint)</value>
+  </data>
+  <data name="GeneralSettingsPage.CurrencyJpyItem.Content" xml:space="preserve">
+    <value>JPY (Japanese yen)</value>
+  </data>
+  <data name="GeneralSettingsPage.CurrencyNokItem.Content" xml:space="preserve">
+    <value>NOK (Norwegian krone)</value>
+  </data>
+  <data name="GeneralSettingsPage.CurrencyPlnItem.Content" xml:space="preserve">
+    <value>PLN (Polish zloty)</value>
+  </data>
+  <data name="GeneralSettingsPage.CurrencySekItem.Content" xml:space="preserve">
+    <value>SEK (Swedish krona)</value>
+  </data>
+  <data name="GeneralSettingsPage.CurrencyUsdItem.Content" xml:space="preserve">
+    <value>USD (US dollar)</value>
+  </data>
   <data name="Generic.Cancel" xml:space="preserve">
     <value>Cancel</value>
   </data>
@@ -173,6 +218,12 @@
   </data>
   <data name="SavingsPage.TitleText.Text" xml:space="preserve">
     <value>Savings</value>
+  </data>
+  <data name="SettingsPage.GeneralCard.Description" xml:space="preserve">
+    <value>Currency</value>
+  </data>
+  <data name="SettingsPage.GeneralCard.Header" xml:space="preserve">
+    <value>General</value>
   </data>
   <data name="SettingsPage.StorageCard.Description" xml:space="preserve">
     <value>Database, app data folder</value>
