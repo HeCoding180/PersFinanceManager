@@ -117,12 +117,6 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
-  <data name="BreakdownBar.MonthlyText" xml:space="preserve">
-    <value>Monthly: {0}</value>
-  </data>
-  <data name="BreakdownBar.YearlyText" xml:space="preserve">
-    <value>Yearly: {0}</value>
-  </data>
   <data name="CategoryAssignmentDialog.BeneficiaryScope" xml:space="preserve">
     <value>For all expenses of "{0}"</value>
   </data>
@@ -429,6 +423,9 @@
   <data name="Generic.Import" xml:space="preserve">
     <value>Import</value>
   </data>
+  <data name="Generic.MonthlyAmount" xml:space="preserve">
+    <value>Monthly: {0}</value>
+  </data>
   <data name="Generic.MoveDownItem.Text" xml:space="preserve">
     <value>Move down</value>
   </data>
@@ -461,6 +458,9 @@
   </data>
   <data name="Generic.Save" xml:space="preserve">
     <value>Save</value>
+  </data>
+  <data name="Generic.YearlyAmount" xml:space="preserve">
+    <value>Yearly: {0}</value>
   </data>
   <data name="Generic.Yes" xml:space="preserve">
     <value>Yes</value>
