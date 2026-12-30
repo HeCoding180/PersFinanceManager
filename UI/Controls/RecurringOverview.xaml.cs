@@ -168,6 +168,9 @@ namespace PersFinanceManager.UI.Controls
             _resizeStoryboard?.Stop();
             _resizeStoryboard = new Storyboard { Children = { animation } };
             _resizeStoryboard.Begin();
+
+            // Apply the first value now, as the final height would be displayed for one frame otherwise.
+            _resizeStoryboard.SeekAlignedToLastTick(TimeSpan.Zero);
         }
 
         private void BreakdownBar_SectionClicked(object? sender, Guid id) => ItemClicked?.Invoke(this, id);
