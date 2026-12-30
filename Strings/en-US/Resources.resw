@@ -174,6 +174,12 @@
   <data name="DeleteIncomeStreamDialog.Title" xml:space="preserve">
     <value>Delete income?</value>
   </data>
+  <data name="DeleteStaticExpenseDialog.Message" xml:space="preserve">
+    <value>"{0}" will be deleted. This can't be undone.</value>
+  </data>
+  <data name="DeleteStaticExpenseDialog.Title" xml:space="preserve">
+    <value>Delete expense?</value>
+  </data>
   <data name="ExpenseCategoryDialog.ColorBox.Header" xml:space="preserve">
     <value>Color</value>
   </data>
@@ -198,8 +204,20 @@
   <data name="ExpenseSettingsPage.ErrorBar.Title" xml:space="preserve">
     <value>The categories could not be loaded or saved</value>
   </data>
-  <data name="ExpensesPage.DescriptionText.Text" xml:space="preserve">
-    <value>This is the Expenses page</value>
+  <data name="ExpensesPage.ErrorBar.Title" xml:space="preserve">
+    <value>The expenses could not be loaded or saved</value>
+  </data>
+  <data name="ExpensesPage.ItemsView.AddText" xml:space="preserve">
+    <value>Add expense</value>
+  </data>
+  <data name="ExpensesPage.ItemsView.MonthlyHeader" xml:space="preserve">
+    <value>Monthly expenses</value>
+  </data>
+  <data name="ExpensesPage.ItemsView.ShareFormat" xml:space="preserve">
+    <value>{0} of the total static expenses</value>
+  </data>
+  <data name="ExpensesPage.ItemsView.YearlyHeader" xml:space="preserve">
+    <value>Yearly expenses</value>
   </data>
   <data name="ExpensesPage.TitleText.Text" xml:space="preserve">
     <value>Expenses</value>
@@ -425,6 +443,36 @@
   </data>
   <data name="SettingsPage.TitleText.Text" xml:space="preserve">
     <value>Settings</value>
+  </data>
+  <data name="StaticExpenseDialog.Dialog.Title" xml:space="preserve">
+    <value>New expense</value>
+  </data>
+  <data name="StaticExpenseDialog.NameBox.PlaceholderText" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="StaticExpenseEditor.AddCategoryButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Add category</value>
+  </data>
+  <data name="StaticExpenseEditor.AddCategoryButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Add category</value>
+  </data>
+  <data name="StaticExpenseEditor.CategoryBox.Header" xml:space="preserve">
+    <value>Category</value>
+  </data>
+  <data name="StaticExpenseEditor.ClearDueDateButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Clear due date</value>
+  </data>
+  <data name="StaticExpenseEditor.ClearDueDateButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Clear due date</value>
+  </data>
+  <data name="StaticExpenseEditor.DueDatePicker.Header" xml:space="preserve">
+    <value>Due date</value>
+  </data>
+  <data name="StaticExpenseEditor.DueDatePicker.PlaceholderText" xml:space="preserve">
+    <value>Not set</value>
+  </data>
+  <data name="StaticExpenseEditor.NextDue" xml:space="preserve">
+    <value>Next due: {0}</value>
   </data>
   <data name="StorageSettingsPage.AppDataCard.Description" xml:space="preserve">
     <value>Contains the settings file and the local database</value>

@@ -21,6 +21,9 @@ namespace PersFinanceManager.UI.Dialogs
         public async Task<bool> EditNewDeductionAsync(DeductionViewModel deduction)
             => await ShowAsync(new DeductionDialog(deduction)) == ContentDialogResult.Primary;
 
+        public async Task<bool> EditNewStaticExpenseAsync(StaticExpenseViewModel expense)
+            => await ShowAsync(new StaticExpenseDialog(expense)) == ContentDialogResult.Primary;
+
         public async Task<bool> EditExpenseCategoryAsync(ExpenseCategoryEditorViewModel category)
             => await ShowAsync(new ExpenseCategoryDialog(category)) == ContentDialogResult.Primary;
 
@@ -32,6 +35,9 @@ namespace PersFinanceManager.UI.Dialogs
 
         public Task<bool> ConfirmDeleteIncomeStreamAsync(string name)
             => ConfirmDeleteAsync("DeleteIncomeStreamDialog", name);
+
+        public Task<bool> ConfirmDeleteStaticExpenseAsync(string name)
+            => ConfirmDeleteAsync("DeleteStaticExpenseDialog", name);
 
         public Task<bool> ConfirmDeleteExpenseCategoryAsync(string name)
             => ConfirmDeleteAsync("DeleteExpenseCategoryDialog", name);
