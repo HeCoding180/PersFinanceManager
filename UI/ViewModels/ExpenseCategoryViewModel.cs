@@ -27,6 +27,12 @@ namespace PersFinanceManager.UI.ViewModels
         [NotifyPropertyChangedFor(nameof(HasNoFilters))]
         public partial IReadOnlyList<CategoryFilterViewModel> Filters { get; set; } = [];
 
+        /// <summary>
+        /// Gets or sets whether the filters are shown. Kept here because moving a category recreates its control.
+        /// </summary>
+        [ObservableProperty]
+        public partial bool IsExpanded { get; set; }
+
         public bool HasNoFilters => Filters.Count == 0;
 
         /// <summary>
