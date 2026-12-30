@@ -3,6 +3,8 @@ using CommunityToolkit.Mvvm.Input;
 using PersFinanceManager.Configuration;
 using PersFinanceManager.Database;
 using PersFinanceManager.Resources;
+using PersFinanceManager.Storage;
+using System.Diagnostics;
 
 namespace PersFinanceManager.UI.ViewModels
 {
@@ -120,6 +122,13 @@ namespace PersFinanceManager.UI.ViewModels
                 ShowError(ex.Message);
             }
         }
+
+        /// <summary>
+        /// Opens the app data folder in the default application for folders.
+        /// </summary>
+        [RelayCommand]
+        private void OpenDataFolder()
+            => Process.Start(new ProcessStartInfo(AppPaths.DataFolder) { UseShellExecute = true })?.Dispose();
 
         private bool CanApply()
             => !IsExternalSelected

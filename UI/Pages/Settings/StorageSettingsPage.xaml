@@ -99,6 +99,18 @@
                     IsOpen="{x:Bind ViewModel.IsErrorOpen, Mode=TwoWay}"
                     Message="{x:Bind ViewModel.ErrorMessage, Mode=OneWay}"
                     Severity="Error" />
+
+                <TextBlock
+                    x:Uid="StorageSettingsPage/AppDataTitleText"
+                    Margin="0,24,0,0"
+                    Style="{StaticResource BodyStrongTextBlockStyle}" />
+
+                <toolkit:SettingsCard x:Uid="StorageSettingsPage/AppDataCard">
+                    <toolkit:SettingsCard.HeaderIcon>
+                        <FontIcon Glyph="&#xE8B7;" />
+                    </toolkit:SettingsCard.HeaderIcon>
+                    <Button x:Uid="StorageSettingsPage/OpenFolderButton" Command="{x:Bind ViewModel.OpenDataFolderCommand}" />
+                </toolkit:SettingsCard>
             </StackPanel>
         </ScrollViewer>
     </Grid>
