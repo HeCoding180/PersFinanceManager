@@ -15,6 +15,8 @@ namespace PersFinanceManager.Models
 
         public decimal VariableExpenses { get; init; }
 
+        public decimal Expenses => StaticExpenses + VariableExpenses;
+
         public decimal Savings { get; init; }
 
         public decimal Investments { get; init; }
@@ -22,6 +24,6 @@ namespace PersFinanceManager.Models
         /// <summary>
         /// Gets the unused part of the income. This is negative if more money is used than received.
         /// </summary>
-        public decimal Leftover => Income - StaticExpenses - VariableExpenses - Savings - Investments;
+        public decimal Leftover => Income - Expenses - Savings - Investments;
     }
 }
