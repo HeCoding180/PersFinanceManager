@@ -20,9 +20,11 @@ namespace PersFinanceManager.Database
                     .Include(stream => stream.Deductions)
                     .ToListAsync();
                 List<StaticExpense> staticExpenses = await context.StaticExpenses.AsNoTracking().ToListAsync();
-                var variableExpenses = await context.VariableExpenses
-                    .Select(expense => new { expense.Date, expense.Amount })
-                    .ToListAsync();
+                List<VariableExpense> variableExpenses = await context.VariableExpenses.AsNoTracking().ToListAsync();
+                ExpenseClassifier classifier = new(
+                    await context.Beneficiaries.AsNoTracking().ToListAsync(),
+                    await context.BeneficiaryRules.AsNoTracking().ToListAsync(),
+                    await context.StaticExpenseLinks.AsNoTracking().ToListAsync());
                 List<Saving> savings = await context.Savings.AsNoTracking().ToListAsync();
 
                 // There are no investments yet. Set Budget.Investments here once they can be added.
@@ -31,7 +33,10 @@ namespace PersFinanceManager.Database
                     Income = incomes.Sum(income => income.GetYearlyBalance()),
                     StaticExpenses = -staticExpenses.Sum(expense => expense.GetYearlyBalance()),
                     VariableExpenses = TimeUnitExtensions.MONTHS_PER_YEAR * VariableExpenseAverage.GetMonthlyAmount(
-                        variableExpenses.ConvertAll(expense => (expense.Date, expense.Amount)), today),
+                        [.. variableExpenses
+                            .Where(expense => !classifier.IsStatic(expense))
+                            .Select(expense => (expense.Date, expense.Amount))],
+                        today),
                     Savings = savings.Sum(saving => saving.GetYearlyBalance())
                 };
             });
