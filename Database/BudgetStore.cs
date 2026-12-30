@@ -33,9 +33,10 @@ namespace PersFinanceManager.Database
                     Income = incomes.Sum(income => income.GetYearlyBalance()),
                     StaticExpenses = -staticExpenses.Sum(expense => expense.GetYearlyBalance()),
                     VariableExpenses = TimeUnitExtensions.MONTHS_PER_YEAR * VariableExpenseAverage.GetMonthlyAmount(
-                        [.. variableExpenses
+                        variableExpenses
                             .Where(expense => !classifier.IsStatic(expense))
-                            .Select(expense => (expense.Date, expense.Amount))],
+                            .Select(expense => (expense.Date, expense.Amount))
+                            .ToList(),
                         today),
                     Savings = savings.Sum(saving => saving.GetYearlyBalance())
                 };
