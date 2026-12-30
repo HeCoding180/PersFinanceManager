@@ -22,5 +22,11 @@ namespace PersFinanceManager.Configuration
         /// </summary>
         [ObservableProperty]
         public partial DatabaseConfig Database { get; set; } = new();
+
+        /// <summary>
+        /// Gets or sets the format of the last imported CSV file, or <see langword="null"/> if there is none.
+        /// </summary>
+        [ObservableProperty]
+        public partial CsvImportConfig? CsvImport { get; set; }
     }
 }

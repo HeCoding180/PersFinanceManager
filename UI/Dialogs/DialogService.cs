@@ -1,5 +1,6 @@
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
+using Microsoft.Windows.Storage.Pickers;
 using PersFinanceManager.Resources;
 using PersFinanceManager.UI.ViewModels;
 
@@ -27,6 +28,21 @@ namespace PersFinanceManager.UI.Dialogs
         public async Task<bool> EditExpenseCategoryAsync(ExpenseCategoryEditorViewModel category)
             => await ShowAsync(new ExpenseCategoryDialog(category)) == ContentDialogResult.Primary;
 
+        public async Task<string?> PickCsvFileAsync()
+        {
+            FileOpenPicker picker = new(page.XamlRoot.ContentIslandEnvironment.AppWindowId);
+            picker.FileTypeFilter.Add(".csv");
+            picker.FileTypeFilter.Add(".txt");
+
+            return (await picker.PickSingleFileAsync())?.Path;
+        }
+
+        public async Task<bool> ImportCsvAsync(CsvImportViewModel import)
+            => await ShowAsync(new CsvImportDialog(import)) == ContentDialogResult.Primary;
+
+        public async Task<bool> AssignCategoryAsync(CategoryAssignmentViewModel assignment)
+            => await ShowAsync(new CategoryAssignmentDialog(assignment)) == ContentDialogResult.Primary;
+
         public async Task<string?> RenameAsync(string currentName)
         {
             RenameDialog dialog = new(currentName);
@@ -38,6 +54,12 @@ namespace PersFinanceManager.UI.Dialogs
 
         public Task<bool> ConfirmDeleteStaticExpenseAsync(string name)
             => ConfirmDeleteAsync("DeleteStaticExpenseDialog", name);
+
+        public Task<bool> ConfirmDeleteVariableExpenseAsync(string name)
+            => ConfirmDeleteAsync("DeleteVariableExpenseDialog", name);
+
+        public Task<bool> ConfirmDeleteExpenseMonthAsync(string month)
+            => ConfirmDeleteAsync("DeleteExpenseMonthDialog", month);
 
         public Task<bool> ConfirmDeleteExpenseCategoryAsync(string name)
             => ConfirmDeleteAsync("DeleteExpenseCategoryDialog", name);

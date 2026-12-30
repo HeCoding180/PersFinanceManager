@@ -123,6 +123,15 @@
   <data name="BreakdownBar.YearlyText" xml:space="preserve">
     <value>Yearly: {0}</value>
   </data>
+  <data name="CategoryAssignmentDialog.BeneficiaryScope" xml:space="preserve">
+    <value>For all expenses of "{0}"</value>
+  </data>
+  <data name="CategoryAssignmentDialog.Dialog.Title" xml:space="preserve">
+    <value>Select category</value>
+  </data>
+  <data name="CategoryAssignmentDialog.ExpenseScopeButton.Content" xml:space="preserve">
+    <value>Only for this expense</value>
+  </data>
   <data name="Colors.Aqua" xml:space="preserve">
     <value>Aqua</value>
   </data>
@@ -147,6 +156,117 @@
   <data name="Colors.Yellow" xml:space="preserve">
     <value>Yellow</value>
   </data>
+  <data name="CsvImportDialog.AmountColumnBox.Header" xml:space="preserve">
+    <value>Amount</value>
+  </data>
+  <data name="CsvImportDialog.BeneficiaryColumnBox.Header" xml:space="preserve">
+    <value>Beneficiary</value>
+  </data>
+  <data name="CsvImportDialog.CommaItem.Content" xml:space="preserve">
+    <value>Comma ( , )</value>
+  </data>
+  <data name="CsvImportDialog.CustomItem.Content" xml:space="preserve">
+    <value>Custom</value>
+  </data>
+  <data name="CsvImportDialog.DateColumnBox.Header" xml:space="preserve">
+    <value>Date</value>
+  </data>
+  <data name="CsvImportDialog.DateOrderBox.Header" xml:space="preserve">
+    <value>Date format</value>
+  </data>
+  <data name="CsvImportDialog.DayMonthYearItem.Content" xml:space="preserve">
+    <value>Day, month, year</value>
+  </data>
+  <data name="CsvImportDialog.DecimalCommaItem.Content" xml:space="preserve">
+    <value>Comma (1.234,50)</value>
+  </data>
+  <data name="CsvImportDialog.DecimalPointItem.Content" xml:space="preserve">
+    <value>Point (1,234.50)</value>
+  </data>
+  <data name="CsvImportDialog.DecimalSeparatorBox.Header" xml:space="preserve">
+    <value>Decimal separator</value>
+  </data>
+  <data name="CsvImportDialog.DelimiterBox.Header" xml:space="preserve">
+    <value>Column separator</value>
+  </data>
+  <data name="CsvImportDialog.DescriptionColumnBox.Header" xml:space="preserve">
+    <value>Description</value>
+  </data>
+  <data name="CsvImportDialog.Dialog.Title" xml:space="preserve">
+    <value>Import expenses</value>
+  </data>
+  <data name="CsvImportDialog.EndDatePicker.Header" xml:space="preserve">
+    <value>To</value>
+  </data>
+  <data name="CsvImportDialog.EntireFileItem.Content" xml:space="preserve">
+    <value>Entire file</value>
+  </data>
+  <data name="CsvImportDialog.ExistingRows" xml:space="preserve">
+    <value>Already imported: {0}</value>
+  </data>
+  <data name="CsvImportDialog.ExpenseSignBox.Header" xml:space="preserve">
+    <value>Expenses are</value>
+  </data>
+  <data name="CsvImportDialog.FormatExpander.Header" xml:space="preserve">
+    <value>File format</value>
+  </data>
+  <data name="CsvImportDialog.HeaderRowBox.Header" xml:space="preserve">
+    <value>Column names in row</value>
+  </data>
+  <data name="CsvImportDialog.InvalidRows" xml:space="preserve">
+    <value>Without a valid date or amount: {0}</value>
+  </data>
+  <data name="CsvImportDialog.MonthBox.Header" xml:space="preserve">
+    <value>Month</value>
+  </data>
+  <data name="CsvImportDialog.MonthDayYearItem.Content" xml:space="preserve">
+    <value>Month, day, year</value>
+  </data>
+  <data name="CsvImportDialog.MonthItem.Content" xml:space="preserve">
+    <value>Month</value>
+  </data>
+  <data name="CsvImportDialog.NegativeItem.Content" xml:space="preserve">
+    <value>Negative amounts</value>
+  </data>
+  <data name="CsvImportDialog.NoColumn" xml:space="preserve">
+    <value>Not available</value>
+  </data>
+  <data name="CsvImportDialog.OtherTimeRows" xml:space="preserve">
+    <value>Outside of the time frame: {0}</value>
+  </data>
+  <data name="CsvImportDialog.PeriodBox.Header" xml:space="preserve">
+    <value>Time frame</value>
+  </data>
+  <data name="CsvImportDialog.PipeItem.Content" xml:space="preserve">
+    <value>Vertical bar ( | )</value>
+  </data>
+  <data name="CsvImportDialog.PositiveItem.Content" xml:space="preserve">
+    <value>Positive amounts</value>
+  </data>
+  <data name="CsvImportDialog.ReceivedRows" xml:space="preserve">
+    <value>Received money: {0}</value>
+  </data>
+  <data name="CsvImportDialog.SemicolonItem.Content" xml:space="preserve">
+    <value>Semicolon ( ; )</value>
+  </data>
+  <data name="CsvImportDialog.StartDatePicker.Header" xml:space="preserve">
+    <value>From</value>
+  </data>
+  <data name="CsvImportDialog.Summary" xml:space="preserve">
+    <value>New expenses: {0} ({1})</value>
+  </data>
+  <data name="CsvImportDialog.TabItem.Content" xml:space="preserve">
+    <value>Tab</value>
+  </data>
+  <data name="CsvImportDialog.TimeColumnBox.Header" xml:space="preserve">
+    <value>Time</value>
+  </data>
+  <data name="CsvImportDialog.UnnamedColumn" xml:space="preserve">
+    <value>Column {0}</value>
+  </data>
+  <data name="CsvImportDialog.YearMonthDayItem.Content" xml:space="preserve">
+    <value>Year, month, day</value>
+  </data>
   <data name="DeductionDialog.Dialog.Title" xml:space="preserve">
     <value>New deduction</value>
   </data>
@@ -168,6 +288,12 @@
   <data name="DeleteExpenseCategoryDialog.Title" xml:space="preserve">
     <value>Delete category?</value>
   </data>
+  <data name="DeleteExpenseMonthDialog.Message" xml:space="preserve">
+    <value>All variable expenses of {0} will be deleted. This can't be undone.</value>
+  </data>
+  <data name="DeleteExpenseMonthDialog.Title" xml:space="preserve">
+    <value>Delete month?</value>
+  </data>
   <data name="DeleteIncomeStreamDialog.Message" xml:space="preserve">
     <value>"{0}" and its deductions will be deleted. This can't be undone.</value>
   </data>
@@ -178,6 +304,12 @@
     <value>"{0}" will be deleted. This can't be undone.</value>
   </data>
   <data name="DeleteStaticExpenseDialog.Title" xml:space="preserve">
+    <value>Delete expense?</value>
+  </data>
+  <data name="DeleteVariableExpenseDialog.Message" xml:space="preserve">
+    <value>"{0}" will be deleted. This can't be undone.</value>
+  </data>
+  <data name="DeleteVariableExpenseDialog.Title" xml:space="preserve">
     <value>Delete expense?</value>
   </data>
   <data name="ExpenseCategoryDialog.ColorBox.Header" xml:space="preserve">
@@ -219,8 +351,14 @@
   <data name="ExpensesPage.ItemsView.YearlyHeader" xml:space="preserve">
     <value>Yearly expenses</value>
   </data>
+  <data name="ExpensesPage.StaticItem.Text" xml:space="preserve">
+    <value>Static</value>
+  </data>
   <data name="ExpensesPage.TitleText.Text" xml:space="preserve">
     <value>Expenses</value>
+  </data>
+  <data name="ExpensesPage.VariableItem.Text" xml:space="preserve">
+    <value>Variable</value>
   </data>
   <data name="GeneralSettingsPage.CurrencyAudItem.Content" xml:space="preserve">
     <value>AUD (Australian dollar)</value>
@@ -281,6 +419,9 @@
   </data>
   <data name="Generic.EditItem.Text" xml:space="preserve">
     <value>Edit</value>
+  </data>
+  <data name="Generic.Import" xml:space="preserve">
+    <value>Import</value>
   </data>
   <data name="Generic.MoveDownItem.Text" xml:space="preserve">
     <value>Move down</value>
@@ -548,6 +689,48 @@
   </data>
   <data name="StorageSettingsPage.UsernameCard.Header" xml:space="preserve">
     <value>User name</value>
+  </data>
+  <data name="VariableExpenseMonthHeader.AmountText.Text" xml:space="preserve">
+    <value>Amount</value>
+  </data>
+  <data name="VariableExpenseMonthHeader.BeneficiaryText.Text" xml:space="preserve">
+    <value>Beneficiary</value>
+  </data>
+  <data name="VariableExpenseMonthHeader.BreakdownBar.ShareFormat" xml:space="preserve">
+    <value>{0} of the variable expenses of this month</value>
+  </data>
+  <data name="VariableExpenseMonthHeader.DateText.Text" xml:space="preserve">
+    <value>Date</value>
+  </data>
+  <data name="VariableExpenseMonthHeader.DeleteItem.Text" xml:space="preserve">
+    <value>Delete month</value>
+  </data>
+  <data name="VariableExpenseMonthHeader.DescriptionText.Text" xml:space="preserve">
+    <value>Description</value>
+  </data>
+  <data name="VariableExpensesView.AverageBar.ShareFormat" xml:space="preserve">
+    <value>{0} of the average variable expenses</value>
+  </data>
+  <data name="VariableExpensesView.AverageDescription" xml:space="preserve">
+    <value>{1} included: {0}</value>
+  </data>
+  <data name="VariableExpensesView.AverageDescriptionWithoutCurrent" xml:space="preserve">
+    <value>{1} included: {0} (without the current one)</value>
+  </data>
+  <data name="VariableExpensesView.AverageText.Text" xml:space="preserve">
+    <value>Average monthly expenses</value>
+  </data>
+  <data name="VariableExpensesView.EmptyText.Text" xml:space="preserve">
+    <value>There are no variable expenses yet. Import a CSV file from your bank to add some.</value>
+  </data>
+  <data name="VariableExpensesView.ImportButton.Content" xml:space="preserve">
+    <value>Import CSV file</value>
+  </data>
+  <data name="VariableExpensesView.Uncategorized" xml:space="preserve">
+    <value>Uncategorized</value>
+  </data>
+  <data name="VariableExpenseView.CategoryItem.Text" xml:space="preserve">
+    <value>Select category</value>
   </data>
   <data name="Words.Day.Plural" xml:space="preserve">
     <value>Days</value>
