@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<UserControl
+    x:Class="PersFinanceManager.UI.Controls.IncomeOverview"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:PersFinanceManager.UI.Controls"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d">
+
+    <!-- The background has to be opaque, as the income streams are scrolled behind the card -->
+    <Border
+        Padding="16"
+        Background="{ThemeResource SolidBackgroundFillColorQuarternaryBrush}"
+        BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+        BorderThickness="1"
+        CornerRadius="8">
+        <StackPanel Spacing="12">
+            <!-- Both versions overlap. The automatic row height lets them keep their own height while the grid is resized. -->
+            <Grid x:Name="HeaderGrid">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <StackPanel
+                    x:Name="TotalPanel"
+                    VerticalAlignment="Top"
+                    Orientation="Horizontal"
+                    Spacing="48">
+                    <StackPanel>
+                        <TextBlock x:Uid="IncomeOverview/MonthlyIncomeText" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                        <TextBlock Style="{StaticResource SubtitleTextBlockStyle}" Text="{x:Bind ViewModel.MonthlyIncome, Mode=OneWay}" />
+                    </StackPanel>
+                    <StackPanel>
+                        <TextBlock x:Uid="IncomeOverview/YearlyIncomeText" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                        <TextBlock Style="{StaticResource SubtitleTextBlockStyle}" Text="{x:Bind ViewModel.YearlyIncome, Mode=OneWay}" />
+                    </StackPanel>
+                </StackPanel>
+
+                <Grid
+                    x:Name="CurrentStreamPanel"
+                    VerticalAlignment="Top"
+                    ColumnSpacing="10"
+                    Opacity="0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+
+                    <controls:IncomeColorDot VerticalAlignment="Center" ColorIndex="{x:Bind ViewModel.CurrentStream.ColorIndex, Mode=OneWay}" />
+                    <TextBlock
+                        Grid.Column="1"
+                        Style="{StaticResource BodyStrongTextBlockStyle}"
+                        Text="{x:Bind ViewModel.CurrentStream.Name, Mode=OneWay}"
+                        TextTrimming="CharacterEllipsis" />
+
+                    <TextBlock
+                        x:Uid="IncomeOverview/CurrentMonthlyText"
+                        Grid.Column="2"
+                        Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                    <TextBlock Grid.Column="3" Text="{x:Bind ViewModel.CurrentStream.MonthlyIncome, Mode=OneWay}" />
+
+                    <TextBlock
+                        x:Uid="IncomeOverview/CurrentYearlyText"
+                        Grid.Column="4"
+                        Margin="14,0,0,0"
+                        Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                    <TextBlock Grid.Column="5" Text="{x:Bind ViewModel.CurrentStream.YearlyIncome, Mode=OneWay}" />
+                </Grid>
+            </Grid>
+
+            <controls:IncomeBreakdownBar
+                Items="{x:Bind ViewModel.Breakdown, Mode=OneWay}"
+                SectionClicked="IncomeBreakdownBar_SectionClicked"
+                SelectedId="{x:Bind ViewModel.CurrentStreamId, Mode=OneWay}"
+                Visibility="{x:Bind ViewModel.IsBreakdownVisible, Mode=OneWay}" />
+        </StackPanel>
+    </Border>
+</UserControl>

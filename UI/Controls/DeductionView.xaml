@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<UserControl
+    x:Class="PersFinanceManager.UI.Controls.DeductionView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d">
+
+    <!-- The background is needed to detect the pointer between the controls -->
+    <Grid
+        Background="Transparent"
+        ColumnSpacing="8"
+        PointerCanceled="Row_PointerExited"
+        PointerEntered="Row_PointerEntered"
+        PointerExited="Row_PointerExited">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="140" />
+            <ColumnDefinition Width="90" />
+            <ColumnDefinition Width="Auto" />
+        </Grid.ColumnDefinitions>
+
+        <TextBlock
+            VerticalAlignment="Center"
+            Text="{x:Bind ViewModel.Name, Mode=OneWay}"
+            TextTrimming="CharacterEllipsis" />
+
+        <NumberBox
+            x:Uid="DeductionView/ValueBox"
+            Grid.Column="1"
+            Maximum="{x:Bind ViewModel.MaximumValue, Mode=OneWay}"
+            Minimum="0"
+            Value="{x:Bind ViewModel.Value, Mode=TwoWay}" />
+
+        <!-- Same order as the DeductionType enum -->
+        <ComboBox
+            x:Uid="DeductionView/TypeBox"
+            Grid.Column="2"
+            HorizontalAlignment="Stretch"
+            SelectedIndex="{x:Bind ViewModel.TypeIndex, Mode=TwoWay}">
+            <ComboBoxItem x:Uid="Generic/PercentItem" />
+            <ComboBoxItem Content="{x:Bind ViewModel.CurrencyCode, Mode=OneWay}" />
+        </ComboBox>
+
+        <Button
+            x:Name="OptionsButton"
+            x:Uid="Generic/OptionsButton"
+            Grid.Column="3"
+            GotFocus="OptionsButton_FocusChanged"
+            LostFocus="OptionsButton_FocusChanged"
+            Opacity="0"
+            Style="{StaticResource SubtleButtonStyle}">
+            <FontIcon FontSize="16" Glyph="&#xE712;" />
+            <Button.Flyout>
+                <MenuFlyout
+                    Closed="OptionsFlyout_Closed"
+                    Opened="OptionsFlyout_Opened"
+                    Placement="BottomEdgeAlignedRight">
+                    <MenuFlyoutItem x:Uid="Generic/RenameItem" Command="{x:Bind ViewModel.RenameCommand, Mode=OneWay}">
+                        <MenuFlyoutItem.Icon>
+                            <FontIcon Glyph="&#xE8AC;" />
+                        </MenuFlyoutItem.Icon>
+                    </MenuFlyoutItem>
+                    <MenuFlyoutItem x:Uid="Generic/DeleteItem" Command="{x:Bind ViewModel.DeleteCommand, Mode=OneWay}">
+                        <MenuFlyoutItem.Icon>
+                            <FontIcon Glyph="&#xE74D;" />
+                        </MenuFlyoutItem.Icon>
+                    </MenuFlyoutItem>
+                </MenuFlyout>
+            </Button.Flyout>
+        </Button>
+    </Grid>
+</UserControl>

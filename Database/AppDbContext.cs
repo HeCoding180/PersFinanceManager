@@ -1,4 +1,5 @@
 using Microsoft.EntityFrameworkCore;
+using PersFinanceManager.Models;
 
 namespace PersFinanceManager.Database
 {
@@ -14,5 +15,26 @@ namespace PersFinanceManager.Database
     /// </remarks>
     public abstract class AppDbContext(DbContextOptions options) : DbContext(options)
     {
+        public DbSet<IncomeStream> IncomeStreams => Set<IncomeStream>();
+
+        protected override void OnModelCreating(ModelBuilder modelBuilder)
+        {
+            modelBuilder.Entity<IncomeStream>(entity =>
+            {
+                entity.Property(stream => stream.Id).ValueGeneratedNever();
+                entity.Property(stream => stream.PeriodUnit).HasConversion<string>();
+                entity.HasMany(stream => stream.Deductions)
+                    .WithOne()
+                    .HasForeignKey(deduction => deduction.IncomeStreamId)
+                    .OnDelete(DeleteBehavior.Cascade);
+            });
+
+            modelBuilder.Entity<IncomeDeduction>(entity =>
+            {
+                entity.ToTable("IncomeDeductions");
+                entity.Property(deduction => deduction.Id).ValueGeneratedNever();
+                entity.Property(deduction => deduction.Type).HasConversion<string>();
+            });
+        }
     }
 }
