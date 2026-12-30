@@ -17,7 +17,14 @@
         <TextBlock x:Uid="SettingsPage/TitleText" Margin="24,0,24,0" Style="{StaticResource TitleTextBlockStyle}" />
         <ScrollViewer Grid.Row="1" Padding="24,0,24,16">
             <StackPanel Spacing="4">
-                <toolkit:SettingsCard x:Uid="SettingsPage/DescriptionCard" />
+                <toolkit:SettingsCard
+                    x:Uid="SettingsPage/StorageCard"
+                    Click="StorageCard_Click"
+                    IsClickEnabled="True">
+                    <toolkit:SettingsCard.HeaderIcon>
+                        <FontIcon Glyph="&#xEDA2;" />
+                    </toolkit:SettingsCard.HeaderIcon>
+                </toolkit:SettingsCard>
             </StackPanel>
         </ScrollViewer>
     </Grid>
