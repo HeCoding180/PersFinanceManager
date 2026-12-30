@@ -18,6 +18,12 @@ namespace PersFinanceManager.Configuration
         public partial Currency Currency { get; set; } = Currency.CHF;
 
         /// <summary>
+        /// Gets or sets how many of the largest static expenses have their own color. The others are combined.
+        /// </summary>
+        [ObservableProperty]
+        public partial int ColoredExpenseCount { get; set; } = 5;
+
+        /// <summary>
         /// Gets or sets where the user data is stored.
         /// </summary>
         [ObservableProperty]

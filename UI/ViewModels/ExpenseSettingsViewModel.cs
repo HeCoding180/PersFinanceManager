@@ -1,4 +1,6 @@
+using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using PersFinanceManager.Configuration;
 using PersFinanceManager.Database;
 using PersFinanceManager.Models;
 using PersFinanceManager.UI.Dialogs;
@@ -11,6 +13,19 @@ namespace PersFinanceManager.UI.ViewModels
     /// </summary>
     public sealed partial class ExpenseSettingsViewModel(IDialogService dialogs) : DatabaseViewModel
     {
+        /// <summary>
+        /// Gets the selectable numbers of static expenses with their own color, from 0 to the number of colors.
+        /// </summary>
+        public IReadOnlyList<string> ColoredExpenseCounts { get; }
+            = Enumerable.Range(0, Enum.GetValues<ItemColor>().Length + 1).Select(count => count.ToString()).ToList();
+
+        /// <summary>
+        /// Gets or sets the selected entry of <see cref="ColoredExpenseCounts"/>, which is the same as the number.
+        /// </summary>
+        [ObservableProperty]
+        public partial int ColoredExpenseCountIndex { get; set; }
+            = Math.Clamp(ConfigManager.Config.ColoredExpenseCount, 0, Enum.GetValues<ItemColor>().Length);
+
         public ObservableCollection<ExpenseCategoryViewModel> Categories { get; } = [];
 
         //   ---   Public Methods   ---
@@ -110,6 +125,13 @@ namespace PersFinanceManager.UI.ViewModels
         }
 
         //   ---   Private Methods   ---
+
+        partial void OnColoredExpenseCountIndexChanged(int value)
+        {
+            // This is -1 if nothing is selected.
+            if (value >= 0)
+                ConfigManager.Config.ColoredExpenseCount = value;
+        }
 
         private Task SaveAsync(params ExpenseCategoryViewModel[] categories)
             => RunDatabaseOperationAsync(
