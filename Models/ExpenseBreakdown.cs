@@ -6,10 +6,11 @@ namespace PersFinanceManager.Models
     public static class ExpenseBreakdown
     {
         /// <summary>
-        /// Calculates how much was spent per category. Categories without expenses are not included.
+        /// Calculates how much was spent per category. The largest category comes first, and categories
+        /// without expenses are not included.
         /// </summary>
         /// <param name="expenses">Category and amount of each expense. The amounts are positive.</param>
-        /// <param name="categories">All categories in display order.</param>
+        /// <param name="categories">All categories. Their order is used for equal amounts.</param>
         /// <param name="uncategorizedName">Name of the last part, which contains the expenses without a category.</param>
         /// <param name="monthCount">Number of months the amounts are divided by.</param>
         public static IReadOnlyList<BreakdownItem> Create(
@@ -28,6 +29,7 @@ namespace PersFinanceManager.Models
             decimal total = amounts.Values.Sum();
 
             return categories
+                .OrderByDescending(category => amounts.GetValueOrDefault(category.Id))
                 .Select(category => (category.Id, category.Name, category.ColorIndex))
                 .Append((Id: Guid.Empty, Name: uncategorizedName, ColorIndex: BreakdownItem.NO_COLOR_INDEX))
                 .Where(part => amounts.GetValueOrDefault(part.Id) > 0)
