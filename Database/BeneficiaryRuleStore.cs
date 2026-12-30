@@ -32,5 +32,28 @@ namespace PersFinanceManager.Database
                 context.Add(rule);
                 return context.SaveChangesAsync();
             });
+
+        /// <summary>
+        /// Updates a beneficiary and replaces all of its rules.
+        /// </summary>
+        public static Task UpdateBeneficiaryAsync(Beneficiary beneficiary, IReadOnlyCollection<BeneficiaryRule> rules)
+            => DatabaseQueue.RunAsync(async context =>
+            {
+                List<BeneficiaryRule> existingRules = await context.BeneficiaryRules
+                    .Where(rule => rule.BeneficiaryId == beneficiary.Id)
+                    .ToListAsync();
+
+                foreach (BeneficiaryRule existing in existingRules)
+                {
+                    if (rules.FirstOrDefault(rule => rule.Id == existing.Id) is BeneficiaryRule changed)
+                        context.Entry(existing).CurrentValues.SetValues(changed);
+                    else
+                        context.Remove(existing);
+                }
+
+                context.AddRange(rules.Where(rule => !existingRules.Exists(existing => existing.Id == rule.Id)));
+                context.Update(beneficiary);
+                return await context.SaveChangesAsync();
+            });
     }
 }

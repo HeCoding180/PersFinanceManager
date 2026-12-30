@@ -21,6 +21,15 @@ namespace PersFinanceManager.UI.ViewModels
         public partial int ColorIndex { get; private set; } = category.ColorIndex;
 
         /// <summary>
+        /// Gets the beneficiaries whose expenses belong to this category.
+        /// </summary>
+        [ObservableProperty]
+        [NotifyPropertyChangedFor(nameof(HasNoFilters))]
+        public partial IReadOnlyList<CategoryFilterViewModel> Filters { get; set; } = [];
+
+        public bool HasNoFilters => Filters.Count == 0;
+
+        /// <summary>
         /// Gets or sets the position in the list. Set by the list, which also saves it.
         /// </summary>
         public int SortOrder { get; set; } = category.SortOrder;
