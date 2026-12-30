@@ -1,0 +1,222 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentDialog
+    x:Class="PersFinanceManager.UI.Dialogs.CsvImportDialog"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:viewmodels="using:PersFinanceManager.UI.ViewModels"
+    x:Uid="CsvImportDialog/Dialog"
+    IsPrimaryButtonEnabled="{x:Bind ViewModel.CanImport, Mode=OneWay}"
+    Style="{StaticResource DefaultContentDialogStyle}"
+    mc:Ignorable="d">
+
+    <ContentDialog.Resources>
+        <!-- The default is too narrow for the preview -->
+        <x:Double x:Key="ContentDialogMaxWidth">760</x:Double>
+    </ContentDialog.Resources>
+
+    <StackPanel Width="680" Spacing="16">
+        <TextBlock
+            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+            Text="{x:Bind ViewModel.FileName}"
+            TextTrimming="CharacterEllipsis" />
+
+        <Grid ColumnSpacing="12">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <!-- Same order as the ImportPeriod enum -->
+            <ComboBox
+                x:Uid="CsvImportDialog/PeriodBox"
+                HorizontalAlignment="Stretch"
+                SelectedIndex="{x:Bind ViewModel.PeriodIndex, Mode=TwoWay}">
+                <ComboBoxItem x:Uid="CsvImportDialog/EntireFileItem" />
+                <ComboBoxItem x:Uid="CsvImportDialog/MonthItem" />
+                <ComboBoxItem x:Uid="CsvImportDialog/CustomItem" />
+            </ComboBox>
+
+            <ComboBox
+                x:Uid="CsvImportDialog/MonthBox"
+                Grid.Column="1"
+                HorizontalAlignment="Stretch"
+                ItemsSource="{x:Bind ViewModel.Months, Mode=OneWay}"
+                SelectedIndex="{x:Bind ViewModel.MonthIndex, Mode=TwoWay}"
+                Visibility="{x:Bind ViewModel.IsMonthSelected, Mode=OneWay}" />
+
+            <CalendarDatePicker
+                x:Uid="CsvImportDialog/StartDatePicker"
+                Grid.Column="1"
+                HorizontalAlignment="Stretch"
+                Date="{x:Bind ViewModel.StartDate, Mode=TwoWay}"
+                Visibility="{x:Bind ViewModel.IsCustomSelected, Mode=OneWay}" />
+
+            <CalendarDatePicker
+                x:Uid="CsvImportDialog/EndDatePicker"
+                Grid.Column="2"
+                HorizontalAlignment="Stretch"
+                Date="{x:Bind ViewModel.EndDate, Mode=TwoWay}"
+                Visibility="{x:Bind ViewModel.IsCustomSelected, Mode=OneWay}" />
+        </Grid>
+
+        <Grid ColumnSpacing="12" RowSpacing="12">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+
+            <ComboBox
+                x:Uid="CsvImportDialog/DateColumnBox"
+                HorizontalAlignment="Stretch"
+                ItemsSource="{x:Bind ViewModel.Columns, Mode=OneWay}"
+                SelectedIndex="{x:Bind ViewModel.DateColumnIndex, Mode=TwoWay}" />
+
+            <ComboBox
+                x:Uid="CsvImportDialog/BeneficiaryColumnBox"
+                Grid.Column="1"
+                HorizontalAlignment="Stretch"
+                ItemsSource="{x:Bind ViewModel.Columns, Mode=OneWay}"
+                SelectedIndex="{x:Bind ViewModel.BeneficiaryColumnIndex, Mode=TwoWay}" />
+
+            <ComboBox
+                x:Uid="CsvImportDialog/AmountColumnBox"
+                Grid.Column="2"
+                HorizontalAlignment="Stretch"
+                ItemsSource="{x:Bind ViewModel.Columns, Mode=OneWay}"
+                SelectedIndex="{x:Bind ViewModel.AmountColumnIndex, Mode=TwoWay}" />
+
+            <ComboBox
+                x:Uid="CsvImportDialog/TimeColumnBox"
+                Grid.Row="1"
+                HorizontalAlignment="Stretch"
+                ItemsSource="{x:Bind ViewModel.Columns, Mode=OneWay}"
+                SelectedIndex="{x:Bind ViewModel.TimeColumnIndex, Mode=TwoWay}" />
+
+            <ComboBox
+                x:Uid="CsvImportDialog/DescriptionColumnBox"
+                Grid.Row="1"
+                Grid.Column="1"
+                HorizontalAlignment="Stretch"
+                ItemsSource="{x:Bind ViewModel.Columns, Mode=OneWay}"
+                SelectedIndex="{x:Bind ViewModel.DescriptionColumnIndex, Mode=TwoWay}" />
+        </Grid>
+
+        <Expander
+            x:Uid="CsvImportDialog/FormatExpander"
+            HorizontalAlignment="Stretch"
+            HorizontalContentAlignment="Stretch"
+            IsExpanded="{x:Bind ViewModel.IsFormatExpanded, Mode=TwoWay}">
+            <Grid ColumnSpacing="12" RowSpacing="12">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <!-- Same order as the delimiters in the view model -->
+                <ComboBox
+                    x:Uid="CsvImportDialog/DelimiterBox"
+                    HorizontalAlignment="Stretch"
+                    SelectedIndex="{x:Bind ViewModel.DelimiterIndex, Mode=TwoWay}">
+                    <ComboBoxItem x:Uid="CsvImportDialog/SemicolonItem" />
+                    <ComboBoxItem x:Uid="CsvImportDialog/CommaItem" />
+                    <ComboBoxItem x:Uid="CsvImportDialog/TabItem" />
+                    <ComboBoxItem x:Uid="CsvImportDialog/PipeItem" />
+                </ComboBox>
+
+                <NumberBox
+                    x:Name="HeaderRowBox"
+                    x:Uid="CsvImportDialog/HeaderRowBox"
+                    Grid.Column="1"
+                    Minimum="0"
+                    SpinButtonPlacementMode="Compact"
+                    Value="{x:Bind ViewModel.HeaderRow, Mode=TwoWay}" />
+
+                <!-- Same order as the DateOrder enum -->
+                <ComboBox
+                    x:Uid="CsvImportDialog/DateOrderBox"
+                    Grid.Column="2"
+                    HorizontalAlignment="Stretch"
+                    SelectedIndex="{x:Bind ViewModel.DateOrderIndex, Mode=TwoWay}">
+                    <ComboBoxItem x:Uid="CsvImportDialog/DayMonthYearItem" />
+                    <ComboBoxItem x:Uid="CsvImportDialog/MonthDayYearItem" />
+                    <ComboBoxItem x:Uid="CsvImportDialog/YearMonthDayItem" />
+                </ComboBox>
+
+                <!-- Same order as the DecimalSeparator enum -->
+                <ComboBox
+                    x:Uid="CsvImportDialog/DecimalSeparatorBox"
+                    Grid.Row="1"
+                    HorizontalAlignment="Stretch"
+                    SelectedIndex="{x:Bind ViewModel.DecimalSeparatorIndex, Mode=TwoWay}">
+                    <ComboBoxItem x:Uid="CsvImportDialog/DecimalPointItem" />
+                    <ComboBoxItem x:Uid="CsvImportDialog/DecimalCommaItem" />
+                </ComboBox>
+
+                <!-- Same order as the ExpenseSign enum -->
+                <ComboBox
+                    x:Uid="CsvImportDialog/ExpenseSignBox"
+                    Grid.Row="1"
+                    Grid.Column="1"
+                    HorizontalAlignment="Stretch"
+                    SelectedIndex="{x:Bind ViewModel.ExpenseSignIndex, Mode=TwoWay}">
+                    <ComboBoxItem x:Uid="CsvImportDialog/NegativeItem" />
+                    <ComboBoxItem x:Uid="CsvImportDialog/PositiveItem" />
+                </ComboBox>
+            </Grid>
+        </Expander>
+
+        <StackPanel Spacing="4">
+            <TextBlock Style="{StaticResource BodyStrongTextBlockStyle}" Text="{x:Bind ViewModel.Summary, Mode=OneWay}" />
+
+            <TextBlock
+                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                Text="{x:Bind ViewModel.IgnoredRows, Mode=OneWay}"
+                Visibility="{x:Bind ViewModel.HasIgnoredRows, Mode=OneWay}" />
+        </StackPanel>
+
+        <ItemsControl ItemsSource="{x:Bind ViewModel.Preview, Mode=OneWay}">
+            <ItemsControl.ItemsPanel>
+                <ItemsPanelTemplate>
+                    <StackPanel Spacing="4" />
+                </ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
+            <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="viewmodels:CsvPreviewRow">
+                    <Grid ColumnSpacing="12">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="2*" />
+                            <ColumnDefinition Width="3*" />
+                            <ColumnDefinition Width="130" />
+                            <ColumnDefinition Width="120" />
+                        </Grid.ColumnDefinitions>
+
+                        <TextBlock Text="{x:Bind Beneficiary}" TextTrimming="CharacterEllipsis" />
+                        <TextBlock
+                            Grid.Column="1"
+                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            Text="{x:Bind Description}"
+                            TextTrimming="CharacterEllipsis" />
+                        <TextBlock Grid.Column="2" Text="{x:Bind Date}" />
+                        <TextBlock
+                            Grid.Column="3"
+                            HorizontalAlignment="Right"
+                            Text="{x:Bind Balance}" />
+                    </Grid>
+                </DataTemplate>
+            </ItemsControl.ItemTemplate>
+        </ItemsControl>
+    </StackPanel>
+</ContentDialog>

@@ -1,0 +1,338 @@
+using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
+using PersFinanceManager.Database;
+using PersFinanceManager.Import;
+using PersFinanceManager.Models;
+using PersFinanceManager.Resources;
+using PersFinanceManager.UI.Dialogs;
+using PersFinanceManager.UI.Formatting;
+using System.Collections.ObjectModel;
+
+namespace PersFinanceManager.UI.ViewModels
+{
+    /// <summary>
+    /// View model of the variable expenses. Every change is saved immediately.
+    /// </summary>
+    public sealed partial class VariableExpensesViewModel(IDialogService dialogs) : DatabaseViewModel
+    {
+        private readonly Dictionary<Guid, Beneficiary> _beneficiaries = [];
+        private List<ExpenseCategory> _categories = [];
+        private ExpenseCategoryOptions _categoryOptions = new([]);
+
+        //   ---   Properties   ---
+
+        /// <summary>
+        /// Gets the months that contain expenses, starting with the newest one.
+        /// </summary>
+        public ObservableCollection<VariableExpenseMonthViewModel> Months { get; } = [];
+
+        /// <summary>
+        /// Gets whether there are no expenses. This is <see langword="false"/> while they are loaded.
+        /// </summary>
+        [ObservableProperty]
+        public partial bool IsEmpty { get; private set; }
+
+        [ObservableProperty]
+        public partial bool HasExpenses { get; private set; }
+
+        /// <summary>
+        /// Gets by how much the expenses change the balance in an average month.
+        /// </summary>
+        [ObservableProperty]
+        public partial string AverageBalance { get; private set; } = "";
+
+        /// <summary>
+        /// Gets a text that describes which months the average is calculated from.
+        /// </summary>
+        [ObservableProperty]
+        public partial string AverageDescription { get; private set; } = "";
+
+        /// <summary>
+        /// Gets the average expenses per month by category.
+        /// </summary>
+        [ObservableProperty]
+        [NotifyPropertyChangedFor(nameof(AverageAmounts))]
+        public partial IReadOnlyList<BreakdownItem> AverageBreakdown { get; private set; } = [];
+
+        public IReadOnlyList<CategoryAmountViewModel> AverageAmounts
+            => AverageBreakdown.Select(item => new CategoryAmountViewModel(item)).ToList();
+
+        //   ---   Public Methods   ---
+
+        /// <summary>
+        /// Lets the user change or clear the category of an expense or its beneficiary.
+        /// </summary>
+        public async Task EditCategoryAsync(VariableExpenseViewModel item)
+        {
+            int loadAttempt = LoadAttempt;
+            Beneficiary? beneficiary = GetBeneficiary(item.Expense);
+
+            CategoryAssignmentViewModel assignment = new(
+                item.Expense,
+                item.Expense.GetEffectiveCategoryId(beneficiary),
+                beneficiary?.Name,
+                _categoryOptions,
+                CreateCategoryAsync);
+
+            // The database could have been changed while the dialog was open.
+            if (!await dialogs.AssignCategoryAsync(assignment) || loadAttempt != LoadAttempt)
+                return;
+
+            if (assignment.IsForBeneficiary && beneficiary is not null)
+            {
+                beneficiary = new Beneficiary
+                {
+                    Id = beneficiary.Id,
+                    Name = beneficiary.Name,
+                    CategoryId = assignment.CategoryId
+                };
+
+                _beneficiaries[beneficiary.Id] = beneficiary;
+                item.Expense = CopyWithCategory(item.Expense, hasOwnCategory: false, categoryId: null);
+            }
+            else
+            {
+                beneficiary = null;
+                item.Expense = CopyWithCategory(item.Expense, hasOwnCategory: true, assignment.CategoryId);
+            }
+
+            Refresh();
+            await RunDatabaseOperationAsync(() => VariableExpenseStore.UpdateAsync(item.Expense, beneficiary));
+        }
+
+        public async Task DeleteAsync(VariableExpenseViewModel item)
+        {
+            string name = item.Beneficiary.Length > 0 ? item.Beneficiary : item.Description;
+
+            if (!await dialogs.ConfirmDeleteVariableExpenseAsync(name)
+                || Months.FirstOrDefault(month => month.Contains(item)) is not VariableExpenseMonthViewModel month)
+            {
+                return;
+            }
+
+            month.Remove(item);
+
+            if (month.Count == 0)
+                Months.Remove(month);
+
+            Refresh();
+            await RunDatabaseOperationAsync(() => VariableExpenseStore.DeleteAsync(item.Expense.Id));
+        }
+
+        public async Task DeleteMonthAsync(VariableExpenseMonthViewModel month)
+        {
+            if (!await dialogs.ConfirmDeleteExpenseMonthAsync(month.Title) || !Months.Remove(month))
+                return;
+
+            Refresh();
+            await RunDatabaseOperationAsync(() => VariableExpenseStore.DeleteMonthAsync(month.Month));
+        }
+
+        //   ---   Commands   ---
+
+        /// <summary>
+        /// Lets the user import expenses from a CSV file.
+        /// </summary>
+        [RelayCommand(CanExecute = nameof(IsLoaded))]
+        private async Task ImportAsync()
+        {
+            int loadAttempt = LoadAttempt;
+
+            await RunDatabaseOperationAsync(async () =>
+            {
+                if (await dialogs.PickCsvFileAsync() is not string path)
+                    return;
+
+                string text = await CsvReader.ReadTextAsync(path);
+                CsvImportViewModel import = new(Path.GetFileName(path), text, GetExpenses().Select(ToImportedExpense).ToList());
+
+                // The database could have been changed while the dialog was open.
+                if (!await dialogs.ImportCsvAsync(import) || loadAttempt != LoadAttempt)
+                    return;
+
+                import.SaveFormat();
+                await AddAsync(import.NewExpenses);
+
+                // The page could have been closed while the expenses were saved.
+                if (loadAttempt == LoadAttempt)
+                    await ReloadAsync();
+            });
+        }
+
+        //   ---   Protected Methods   ---
+
+        protected override void Clear()
+        {
+            Months.Clear();
+            _beneficiaries.Clear();
+            Refresh();
+        }
+
+        protected override async Task<Action> LoadAsync()
+        {
+            List<ExpenseCategory> categories = await ExpenseCategoryStore.LoadAsync();
+            List<Beneficiary> beneficiaries = await VariableExpenseStore.LoadBeneficiariesAsync();
+            List<VariableExpense> expenses = await VariableExpenseStore.LoadAsync();
+
+            return () =>
+            {
+                _categories = categories;
+                _categoryOptions = new ExpenseCategoryOptions(categories);
+
+                foreach (Beneficiary beneficiary in beneficiaries)
+                    _beneficiaries.Add(beneficiary.Id, beneficiary);
+
+                foreach (IGrouping<DateOnly, VariableExpense> group in expenses.GroupBy(expense => GetMonth(expense.Date)))
+                {
+                    VariableExpenseMonthViewModel month = new(group.Key, this);
+
+                    foreach (VariableExpense expense in group)
+                        month.Add(new VariableExpenseViewModel(expense, GetBeneficiary(expense)?.Name ?? "", this));
+
+                    // Update the month before it is displayed.
+                    UpdateMonth(month);
+                    Months.Add(month);
+                }
+
+                Refresh();
+            };
+        }
+
+        //   ---   Private Methods   ---
+
+        private static DateOnly GetMonth(DateOnly date) => new(date.Year, date.Month, 1);
+
+        private static VariableExpense CopyWithCategory(VariableExpense expense, bool hasOwnCategory, Guid? categoryId)
+            => new()
+            {
+                Id = expense.Id,
+                BeneficiaryId = expense.BeneficiaryId,
+                Description = expense.Description,
+                Amount = expense.Amount,
+                Date = expense.Date,
+                Time = expense.Time,
+                HasOwnCategory = hasOwnCategory,
+                CategoryId = categoryId
+            };
+
+        private IEnumerable<VariableExpense> GetExpenses() => Months.SelectMany(month => month).Select(item => item.Expense);
+
+        private Beneficiary? GetBeneficiary(VariableExpense expense)
+            => expense.BeneficiaryId is Guid id ? _beneficiaries.GetValueOrDefault(id) : null;
+
+        private ImportedExpense ToImportedExpense(VariableExpense expense)
+            => new(expense.Date, expense.Time, GetBeneficiary(expense)?.Name ?? "", expense.Description, expense.Amount);
+
+        /// <summary>
+        /// Saves imported expenses. New beneficiaries are created for unknown names.
+        /// </summary>
+        private Task AddAsync(IEnumerable<ImportedExpense> imported)
+        {
+            Dictionary<string, Beneficiary> beneficiaries = new(StringComparer.OrdinalIgnoreCase);
+
+            foreach (Beneficiary beneficiary in _beneficiaries.Values)
+                beneficiaries.TryAdd(beneficiary.Name, beneficiary);
+
+            List<Beneficiary> newBeneficiaries = [];
+            List<VariableExpense> expenses = [];
+
+            foreach (ImportedExpense expense in imported)
+            {
+                Beneficiary? beneficiary = null;
+
+                if (expense.Beneficiary.Length > 0 && !beneficiaries.TryGetValue(expense.Beneficiary, out beneficiary))
+                {
+                    beneficiary = new Beneficiary { Name = expense.Beneficiary };
+                    beneficiaries.Add(beneficiary.Name, beneficiary);
+                    newBeneficiaries.Add(beneficiary);
+                }
+
+                expenses.Add(new VariableExpense
+                {
+                    BeneficiaryId = beneficiary?.Id,
+                    Description = expense.Description,
+                    Amount = expense.Amount,
+                    Date = expense.Date,
+                    Time = expense.Time
+                });
+            }
+
+            return VariableExpenseStore.AddAsync(newBeneficiaries, expenses);
+        }
+
+        /// <summary>
+        /// Lets the user add a category.
+        /// </summary>
+        private async Task<ExpenseCategory?> CreateCategoryAsync(ExpenseCategoryOptions options)
+        {
+            ExpenseCategoryEditorViewModel editor = new(options.CreateNew(), isNew: true);
+
+            // The database could have been changed while the dialog was open.
+            if (!await dialogs.EditExpenseCategoryAsync(editor) || options != _categoryOptions)
+                return null;
+
+            ExpenseCategory category = editor.ToModel();
+            _categories.Add(category);
+            options.Add(category);
+
+            await RunDatabaseOperationAsync(() => ExpenseCategoryStore.SaveAsync(category));
+            return category;
+        }
+
+        /// <summary>
+        /// Updates everything that is calculated from the expenses and their categories.
+        /// </summary>
+        private void Refresh()
+        {
+            foreach (VariableExpenseMonthViewModel month in Months)
+                UpdateMonth(month);
+
+            UpdateAverage();
+
+            HasExpenses = Months.Count > 0;
+            IsEmpty = IsLoaded && !HasExpenses;
+            ImportCommand.NotifyCanExecuteChanged();
+        }
+
+        private void UpdateMonth(VariableExpenseMonthViewModel month)
+        {
+            foreach (VariableExpenseViewModel item in month)
+            {
+                Guid? categoryId = item.Expense.GetEffectiveCategoryId(GetBeneficiary(item.Expense));
+                item.UpdateCategory(_categoryOptions.Items[_categoryOptions.GetIndex(categoryId)]);
+            }
+
+            month.UpdateTotals(CreateBreakdown(month.Select(item => item.Expense), monthCount: 1));
+        }
+
+        private void UpdateAverage()
+        {
+            // The current month is not over yet, so it would make the average too low.
+            DateOnly currentMonth = GetMonth(DateOnly.FromDateTime(DateTime.Today));
+            List<VariableExpenseMonthViewModel> months = [.. Months.Where(month => month.Month != currentMonth)];
+            bool isCurrentMonthExcluded = months.Count > 0 && months.Count < Months.Count;
+
+            if (months.Count == 0)
+                months = [.. Months];
+
+            IReadOnlyList<BreakdownItem> breakdown = CreateBreakdown(
+                months.SelectMany(month => month).Select(item => item.Expense), Math.Max(1, months.Count));
+
+            AverageBreakdown = breakdown;
+            AverageBalance = AmountFormatter.Format(breakdown.Sum(item => item.MonthlyAmount));
+            AverageDescription = string.Format(
+                ResourceManager.GetString(isCurrentMonthExcluded
+                    ? "VariableExpensesView/AverageDescriptionWithoutCurrent"
+                    : "VariableExpensesView/AverageDescription"),
+                months.Count,
+                ResourceManager.GetWordString("Month", months.Count));
+        }
+
+        private IReadOnlyList<BreakdownItem> CreateBreakdown(IEnumerable<VariableExpense> expenses, int monthCount)
+            => ExpenseBreakdown.Create(
+                expenses.Select(expense => (expense.GetEffectiveCategoryId(GetBeneficiary(expense)), expense.Amount)),
+                _categories,
+                ResourceManager.GetString("VariableExpensesView/Uncategorized"),
+                monthCount);
+    }
+}

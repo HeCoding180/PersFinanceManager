@@ -32,6 +32,24 @@ namespace PersFinanceManager.UI.Dialogs
         Task<bool> EditExpenseCategoryAsync(ExpenseCategoryEditorViewModel category);
 
         /// <summary>
+        /// Lets the user select a CSV file.
+        /// </summary>
+        /// <returns>The path of the file, or <see langword="null"/> if the user canceled.</returns>
+        Task<string?> PickCsvFileAsync();
+
+        /// <summary>
+        /// Lets the user configure what is imported from a CSV file.
+        /// </summary>
+        /// <returns><see langword="true"/> if the expenses should be imported.</returns>
+        Task<bool> ImportCsvAsync(CsvImportViewModel import);
+
+        /// <summary>
+        /// Lets the user select the category of a variable expense or its beneficiary.
+        /// </summary>
+        /// <returns><see langword="true"/> if the category should be saved.</returns>
+        Task<bool> AssignCategoryAsync(CategoryAssignmentViewModel assignment);
+
+        /// <summary>
         /// Asks for a new name.
         /// </summary>
         /// <returns>The new name, or <see langword="null"/> if the user canceled.</returns>
@@ -48,6 +66,18 @@ namespace PersFinanceManager.UI.Dialogs
         /// </summary>
         /// <returns><see langword="true"/> if the user confirmed.</returns>
         Task<bool> ConfirmDeleteStaticExpenseAsync(string name);
+
+        /// <summary>
+        /// Asks whether a variable expense should be deleted.
+        /// </summary>
+        /// <returns><see langword="true"/> if the user confirmed.</returns>
+        Task<bool> ConfirmDeleteVariableExpenseAsync(string name);
+
+        /// <summary>
+        /// Asks whether all variable expenses of a month should be deleted.
+        /// </summary>
+        /// <returns><see langword="true"/> if the user confirmed.</returns>
+        Task<bool> ConfirmDeleteExpenseMonthAsync(string month);
 
         /// <summary>
         /// Asks whether an expense category should be deleted.

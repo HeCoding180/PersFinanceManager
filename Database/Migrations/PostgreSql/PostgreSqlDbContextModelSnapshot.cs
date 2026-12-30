@@ -22,6 +22,28 @@ namespace PersFinanceManager.Database.Migrations.PostgreSql
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
+            modelBuilder.Entity("PersFinanceManager.Models.Beneficiary", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid?>("CategoryId")
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CategoryId");
+
+                    b.HasIndex("Name")
+                        .IsUnique();
+
+                    b.ToTable("Beneficiaries");
+                });
+
             modelBuilder.Entity("PersFinanceManager.Models.ExpenseCategory", b =>
                 {
                     b.Property<Guid>("Id")
@@ -139,6 +161,52 @@ namespace PersFinanceManager.Database.Migrations.PostgreSql
                     b.ToTable("StaticExpenses");
                 });
 
+            modelBuilder.Entity("PersFinanceManager.Models.VariableExpense", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uuid");
+
+                    b.Property<decimal>("Amount")
+                        .HasColumnType("numeric");
+
+                    b.Property<Guid?>("BeneficiaryId")
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid?>("CategoryId")
+                        .HasColumnType("uuid");
+
+                    b.Property<DateOnly>("Date")
+                        .HasColumnType("date");
+
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<bool>("HasOwnCategory")
+                        .HasColumnType("boolean");
+
+                    b.Property<TimeOnly?>("Time")
+                        .HasColumnType("time without time zone");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("BeneficiaryId");
+
+                    b.HasIndex("CategoryId");
+
+                    b.HasIndex("Date");
+
+                    b.ToTable("VariableExpenses");
+                });
+
+            modelBuilder.Entity("PersFinanceManager.Models.Beneficiary", b =>
+                {
+                    b.HasOne("PersFinanceManager.Models.ExpenseCategory", null)
+                        .WithMany()
+                        .HasForeignKey("CategoryId")
+                        .OnDelete(DeleteBehavior.SetNull);
+                });
+
             modelBuilder.Entity("PersFinanceManager.Models.IncomeDeduction", b =>
                 {
                     b.HasOne("PersFinanceManager.Models.IncomeStream", null)
@@ -150,6 +218,19 @@ namespace PersFinanceManager.Database.Migrations.PostgreSql
 
             modelBuilder.Entity("PersFinanceManager.Models.StaticExpense", b =>
                 {
+                    b.HasOne("PersFinanceManager.Models.ExpenseCategory", null)
+                        .WithMany()
+                        .HasForeignKey("CategoryId")
+                        .OnDelete(DeleteBehavior.SetNull);
+                });
+
+            modelBuilder.Entity("PersFinanceManager.Models.VariableExpense", b =>
+                {
+                    b.HasOne("PersFinanceManager.Models.Beneficiary", null)
+                        .WithMany()
+                        .HasForeignKey("BeneficiaryId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
                     b.HasOne("PersFinanceManager.Models.ExpenseCategory", null)
                         .WithMany()
                         .HasForeignKey("CategoryId")

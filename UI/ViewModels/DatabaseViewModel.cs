@@ -62,26 +62,9 @@ namespace PersFinanceManager.UI.ViewModels
         protected abstract Task<Action> LoadAsync();
 
         /// <summary>
-        /// Runs a database operation and displays a message if it fails.
+        /// Loads the data again and displays it.
         /// </summary>
-        protected async Task RunDatabaseOperationAsync(Func<Task> operation)
-        {
-            try
-            {
-                await operation();
-            }
-            catch (Exception ex)
-            {
-                ErrorMessage = ex.Message;
-                IsErrorOpen = true;
-            }
-        }
-
-        //   ---   Private Methods   ---
-
-        private async void DatabaseManager_StateChanged(object? sender, EventArgs e) => await ReloadAsync();
-
-        private async Task ReloadAsync()
+        protected async Task ReloadAsync()
         {
             int attempt = ++LoadAttempt;
 
@@ -103,5 +86,25 @@ namespace PersFinanceManager.UI.ViewModels
                 display();
             });
         }
+
+        /// <summary>
+        /// Runs a database operation and displays a message if it fails.
+        /// </summary>
+        protected async Task RunDatabaseOperationAsync(Func<Task> operation)
+        {
+            try
+            {
+                await operation();
+            }
+            catch (Exception ex)
+            {
+                ErrorMessage = ex.Message;
+                IsErrorOpen = true;
+            }
+        }
+
+        //   ---   Private Methods   ---
+
+        private async void DatabaseManager_StateChanged(object? sender, EventArgs e) => await ReloadAsync();
     }
 }

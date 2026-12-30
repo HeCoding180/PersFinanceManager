@@ -174,8 +174,16 @@ namespace PersFinanceManager.UI.Controls
             });
 
             details.Children.Add(new TextBlock { Text = string.Format(ShareFormat, item.Share.ToString("P1")) });
-            details.Children.Add(new TextBlock { Text = Format("MonthlyText", AmountFormatter.Format(item.MonthlyAmount)) });
-            details.Children.Add(new TextBlock { Text = Format("YearlyText", AmountFormatter.Format(item.YearlyAmount)) });
+
+            if (item.YearlyAmount is decimal yearlyAmount)
+            {
+                details.Children.Add(new TextBlock { Text = Format("MonthlyText", AmountFormatter.Format(item.MonthlyAmount)) });
+                details.Children.Add(new TextBlock { Text = Format("YearlyText", AmountFormatter.Format(yearlyAmount)) });
+            }
+            else
+            {
+                details.Children.Add(new TextBlock { Text = AmountFormatter.Format(item.MonthlyAmount) });
+            }
 
             return details;
         }

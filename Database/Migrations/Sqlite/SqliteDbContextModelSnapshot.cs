@@ -17,6 +17,28 @@ namespace PersFinanceManager.Database.Migrations.Sqlite
 #pragma warning disable 612, 618
             modelBuilder.HasAnnotation("ProductVersion", "10.0.16");
 
+            modelBuilder.Entity("PersFinanceManager.Models.Beneficiary", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("TEXT");
+
+                    b.Property<Guid?>("CategoryId")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CategoryId");
+
+                    b.HasIndex("Name")
+                        .IsUnique();
+
+                    b.ToTable("Beneficiaries");
+                });
+
             modelBuilder.Entity("PersFinanceManager.Models.ExpenseCategory", b =>
                 {
                     b.Property<Guid>("Id")
@@ -134,6 +156,52 @@ namespace PersFinanceManager.Database.Migrations.Sqlite
                     b.ToTable("StaticExpenses");
                 });
 
+            modelBuilder.Entity("PersFinanceManager.Models.VariableExpense", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("TEXT");
+
+                    b.Property<decimal>("Amount")
+                        .HasColumnType("TEXT");
+
+                    b.Property<Guid?>("BeneficiaryId")
+                        .HasColumnType("TEXT");
+
+                    b.Property<Guid?>("CategoryId")
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateOnly>("Date")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<bool>("HasOwnCategory")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<TimeOnly?>("Time")
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("BeneficiaryId");
+
+                    b.HasIndex("CategoryId");
+
+                    b.HasIndex("Date");
+
+                    b.ToTable("VariableExpenses");
+                });
+
+            modelBuilder.Entity("PersFinanceManager.Models.Beneficiary", b =>
+                {
+                    b.HasOne("PersFinanceManager.Models.ExpenseCategory", null)
+                        .WithMany()
+                        .HasForeignKey("CategoryId")
+                        .OnDelete(DeleteBehavior.SetNull);
+                });
+
             modelBuilder.Entity("PersFinanceManager.Models.IncomeDeduction", b =>
                 {
                     b.HasOne("PersFinanceManager.Models.IncomeStream", null)
@@ -145,6 +213,19 @@ namespace PersFinanceManager.Database.Migrations.Sqlite
 
             modelBuilder.Entity("PersFinanceManager.Models.StaticExpense", b =>
                 {
+                    b.HasOne("PersFinanceManager.Models.ExpenseCategory", null)
+                        .WithMany()
+                        .HasForeignKey("CategoryId")
+                        .OnDelete(DeleteBehavior.SetNull);
+                });
+
+            modelBuilder.Entity("PersFinanceManager.Models.VariableExpense", b =>
+                {
+                    b.HasOne("PersFinanceManager.Models.Beneficiary", null)
+                        .WithMany()
+                        .HasForeignKey("BeneficiaryId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
                     b.HasOne("PersFinanceManager.Models.ExpenseCategory", null)
                         .WithMany()
                         .HasForeignKey("CategoryId")

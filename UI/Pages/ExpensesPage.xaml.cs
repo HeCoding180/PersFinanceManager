@@ -10,11 +10,11 @@ namespace PersFinanceManager.UI.Pages
     /// </summary>
     public sealed partial class ExpensesPage : Page
     {
-        public StaticExpensesViewModel ViewModel { get; }
+        public ExpensesViewModel ViewModel { get; }
 
         public ExpensesPage()
         {
-            ViewModel = new StaticExpensesViewModel(new DialogService(this));
+            ViewModel = new ExpensesViewModel(new DialogService(this));
             InitializeComponent();
         }
 
@@ -29,5 +29,9 @@ namespace PersFinanceManager.UI.Pages
             base.OnNavigatedFrom(e);
             ViewModel.Deactivate();
         }
+
+        private async void SectionBar_SelectionChanged(SelectorBar sender, SelectorBarSelectionChangedEventArgs args)
+            => await ViewModel.SelectAsync(
+                sender.SelectedItem == VariableItem ? ExpenseSection.Variable : ExpenseSection.Static);
     }
 }
