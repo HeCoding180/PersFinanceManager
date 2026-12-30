@@ -35,12 +35,20 @@ namespace PersFinanceManager.UI.Controls
         ];
 
         /// <summary>
+        /// Used for items without a color. Readable in both themes.
+        /// </summary>
+        private static readonly Color _neutral = Rgb(0x8A, 0x8A, 0x8A);
+
+        /// <summary>
         /// Creates a brush with the color of an item.
         /// </summary>
-        /// <param name="colorIndex">Index of the <see cref="ItemColor"/>.</param>
+        /// <param name="colorIndex">Index of the <see cref="ItemColor"/>, or <see cref="BreakdownItem.NO_COLOR_INDEX"/>.</param>
         /// <param name="theme">Theme of the control the brush is used in.</param>
         public static SolidColorBrush CreateBrush(int colorIndex, ElementTheme theme)
         {
+            if (colorIndex == BreakdownItem.NO_COLOR_INDEX)
+                return new SolidColorBrush(_neutral);
+
             Color[] colors = theme == ElementTheme.Dark ? _dark : _light;
             return new SolidColorBrush(colors[colorIndex % colors.Length]);
         }
