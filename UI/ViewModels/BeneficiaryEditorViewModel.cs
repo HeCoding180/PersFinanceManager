@@ -39,7 +39,7 @@ namespace PersFinanceManager.UI.ViewModels
             CategoryIndex = categories.GetIndex(beneficiary.CategoryId);
 
             foreach (BeneficiaryRule rule in rules)
-                AddRule(rule);
+                InsertRule(Rules.Count, rule);
         }
 
         //   ---   Properties   ---
@@ -92,16 +92,16 @@ namespace PersFinanceManager.UI.ViewModels
         //   ---   Commands   ---
 
         [RelayCommand]
-        private void AddRule() => AddRule(new BeneficiaryRule { MatchType = DescriptionMatchType.ContainsAll });
+        private void AddRule() => InsertRule(0, new BeneficiaryRule { MatchType = DescriptionMatchType.ContainsAll });
 
         //   ---   Private Methods   ---
 
-        private void AddRule(BeneficiaryRule rule)
+        private void InsertRule(int index, BeneficiaryRule rule)
         {
             DescriptionFilterViewModel filter = new(rule.MatchType, rule.Pattern, _countMatches);
             filter.PropertyChanged += (_, _) => OnPropertyChanged(nameof(CanSave));
 
-            Rules.Add(new BeneficiaryRuleEditorViewModel(rule.Id, filter, this));
+            Rules.Insert(index, new BeneficiaryRuleEditorViewModel(rule.Id, filter, this));
             OnPropertyChanged(nameof(CanSave));
         }
     }
