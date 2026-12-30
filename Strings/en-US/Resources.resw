@@ -117,6 +117,24 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
+  <data name="BudgetChart.Expenses" xml:space="preserve">
+    <value>Expenses</value>
+  </data>
+  <data name="BudgetChart.Income" xml:space="preserve">
+    <value>Income</value>
+  </data>
+  <data name="BudgetChart.Investments" xml:space="preserve">
+    <value>Investments</value>
+  </data>
+  <data name="BudgetChart.Leftover" xml:space="preserve">
+    <value>Left over</value>
+  </data>
+  <data name="BudgetChart.Savings" xml:space="preserve">
+    <value>Savings</value>
+  </data>
+  <data name="BudgetChart.ShareText" xml:space="preserve">
+    <value>{0} of the income</value>
+  </data>
   <data name="CategoryAssignmentDialog.BeneficiaryScope" xml:space="preserve">
     <value>For all expenses of "{0}"</value>
   </data>
@@ -260,6 +278,21 @@
   </data>
   <data name="CsvImportDialog.YearMonthDayItem.Content" xml:space="preserve">
     <value>Year, month, day</value>
+  </data>
+  <data name="DashboardPage.EmptyText.Text" xml:space="preserve">
+    <value>There is nothing to display yet. Add your income, expenses and savings on the other pages.</value>
+  </data>
+  <data name="DashboardPage.ErrorBar.Title" xml:space="preserve">
+    <value>The dashboard could not be loaded</value>
+  </data>
+  <data name="DashboardPage.MonthlyLeftoverText.Text" xml:space="preserve">
+    <value>Left over per month</value>
+  </data>
+  <data name="DashboardPage.TitleText.Text" xml:space="preserve">
+    <value>Dashboard</value>
+  </data>
+  <data name="DashboardPage.YearlyLeftoverText.Text" xml:space="preserve">
+    <value>Left over per year</value>
   </data>
   <data name="DeductionDialog.Dialog.Title" xml:space="preserve">
     <value>New deduction</value>
@@ -506,6 +539,9 @@
   </data>
   <data name="MainWindow.AppTitleBar.Title" xml:space="preserve">
     <value>Personal Finance Manager</value>
+  </data>
+  <data name="MainWindow.DashboardItem.Content" xml:space="preserve">
+    <value>Dashboard</value>
   </data>
   <data name="MainWindow.DatabaseErrorBar.Title" xml:space="preserve">
     <value>The database is not available</value>
