@@ -20,20 +20,20 @@ namespace PersFinanceManager.Models
             decimal minimum = Math.Min(0m, budget.Income);
             decimal range = Math.Max(budget.Income, investmentsEnd) - minimum;
 
-            return
-            [
+            return new BudgetStep[]
+            {
                 CreateStep(BudgetStepType.Income, budget.Income, 0m, budget.Income),
                 CreateStep(BudgetStepType.Expenses, -budget.Expenses, 0m, expensesEnd),
                 CreateStep(BudgetStepType.Savings, -budget.Savings, expensesEnd, savingsEnd),
                 CreateStep(BudgetStepType.Investments, -budget.Investments, savingsEnd, investmentsEnd),
                 CreateStep(BudgetStepType.Leftover, budget.Leftover, investmentsEnd, budget.Income)
-            ];
+            };
 
             BudgetStep CreateStep(BudgetStepType type, decimal amount, decimal from, decimal to)
                 => new(
                     type,
                     amount,
-                    budget.Income > 0 ? (double)(Math.Abs(amount) / budget.Income) : null,
+                    budget.Income > 0 ? (double)((type == BudgetStepType.Leftover ? amount : Math.Abs(amount)) / budget.Income) : null,
                     GetPosition(Math.Min(from, to)),
                     GetPosition(Math.Max(from, to)));
 

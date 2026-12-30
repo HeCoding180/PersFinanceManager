@@ -9,7 +9,7 @@
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     mc:Ignorable="d">
 
-    <Grid Padding="0,16,0,0" RowSpacing="24">
+    <Grid Padding="0,16,0,0">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
             <RowDefinition Height="Auto" />
@@ -35,22 +35,23 @@
         <InfoBar
             x:Uid="DashboardPage/ErrorBar"
             Grid.Row="1"
-            Margin="24,0,24,0"
+            Margin="24,24,24,0"
             IsOpen="{x:Bind ViewModel.IsErrorOpen, Mode=TwoWay}"
             Message="{x:Bind ViewModel.ErrorMessage, Mode=OneWay}"
-            Severity="Error" />
+            Severity="Error"
+            Visibility="{x:Bind ViewModel.IsErrorOpen, Mode=OneWay}" />
 
         <TextBlock
             x:Uid="DashboardPage/EmptyText"
             Grid.Row="2"
-            Margin="24,0,24,0"
+            Margin="24,24,24,0"
             Foreground="{ThemeResource TextFillColorSecondaryBrush}"
             TextWrapping="Wrap"
             Visibility="{x:Bind ViewModel.IsEmpty, Mode=OneWay}" />
 
         <ScrollViewer Grid.Row="2" Visibility="{x:Bind ViewModel.IsBreakdownVisible, Mode=OneWay}">
             <Border
-                Margin="24,0,24,24"
+                Margin="24"
                 Padding="16"
                 VerticalAlignment="Top"
                 Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"

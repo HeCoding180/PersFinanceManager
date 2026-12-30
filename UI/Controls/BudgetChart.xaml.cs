@@ -146,7 +146,7 @@ namespace PersFinanceManager.UI.Controls
                 BudgetStepType.Savings => CreateItemBrush(ItemColor.Aqua),
                 BudgetStepType.Investments => CreateItemBrush(ItemColor.Yellow),
                 BudgetStepType.Leftover => IsOverspent(step)
-                    ? GetBrush("SystemFillColorCriticalBrush")
+                    ? CreateItemBrush(ItemColor.Red)
                     : ItemColors.CreateBrush(BreakdownItem.NO_COLOR_INDEX, ActualTheme),
                 _ => throw new InvalidOperationException($"Unknown budget step: {step.Type}")
             };
