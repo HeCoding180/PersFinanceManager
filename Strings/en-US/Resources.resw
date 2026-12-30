@@ -300,6 +300,12 @@
   <data name="DeleteIncomeStreamDialog.Title" xml:space="preserve">
     <value>Delete income?</value>
   </data>
+  <data name="DeleteSavingDialog.Message" xml:space="preserve">
+    <value>"{0}" will be deleted. This can't be undone.</value>
+  </data>
+  <data name="DeleteSavingDialog.Title" xml:space="preserve">
+    <value>Delete saving?</value>
+  </data>
   <data name="DeleteStaticExpenseDialog.Message" xml:space="preserve">
     <value>"{0}" will be deleted. This can't be undone.</value>
   </data>
@@ -558,8 +564,65 @@
   <data name="RenameDialog.NameBox.Header" xml:space="preserve">
     <value>Name</value>
   </data>
-  <data name="SavingsPage.DescriptionText.Text" xml:space="preserve">
-    <value>This is the Savings page</value>
+  <data name="SavingDialog.Dialog.Title" xml:space="preserve">
+    <value>New saving</value>
+  </data>
+  <data name="SavingDialog.NameBox.PlaceholderText" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="SavingEditor.AmountMissing" xml:space="preserve">
+    <value>Enter an amount to see it</value>
+  </data>
+  <data name="SavingEditor.EndlessItem.Content" xml:space="preserve">
+    <value>Endless</value>
+  </data>
+  <data name="SavingEditor.LeftoverHeaderText.Text" xml:space="preserve">
+    <value>Left per time period</value>
+  </data>
+  <data name="SavingEditor.ProjectionYearsBox.Header" xml:space="preserve">
+    <value>Show progression for</value>
+  </data>
+  <data name="SavingEditor.SavedAmountHeader" xml:space="preserve">
+    <value>Already saved ({0})</value>
+  </data>
+  <data name="SavingEditor.TargetAmountHeader" xml:space="preserve">
+    <value>Target amount ({0})</value>
+  </data>
+  <data name="SavingEditor.TargetHeaderText.Text" xml:space="preserve">
+    <value>Time until the target is reached</value>
+  </data>
+  <data name="SavingEditor.TargetItem.Content" xml:space="preserve">
+    <value>Target amount</value>
+  </data>
+  <data name="SavingEditor.TargetMissing" xml:space="preserve">
+    <value>Enter a target amount to see it</value>
+  </data>
+  <data name="SavingEditor.TargetReached" xml:space="preserve">
+    <value>Already reached</value>
+  </data>
+  <data name="SavingEditor.TargetTooFar" xml:space="preserve">
+    <value>More than {0}</value>
+  </data>
+  <data name="SavingEditor.TypeBox.Header" xml:space="preserve">
+    <value>Type</value>
+  </data>
+  <data name="SavingProgressionChart.Today" xml:space="preserve">
+    <value>Today</value>
+  </data>
+  <data name="SavingsPage.ErrorBar.Title" xml:space="preserve">
+    <value>The savings could not be loaded or saved</value>
+  </data>
+  <data name="SavingsPage.ItemsView.AddText" xml:space="preserve">
+    <value>Add saving</value>
+  </data>
+  <data name="SavingsPage.ItemsView.MonthlyHeader" xml:space="preserve">
+    <value>Monthly savings</value>
+  </data>
+  <data name="SavingsPage.ItemsView.ShareFormat" xml:space="preserve">
+    <value>{0} of the total savings</value>
+  </data>
+  <data name="SavingsPage.ItemsView.YearlyHeader" xml:space="preserve">
+    <value>Yearly savings</value>
   </data>
   <data name="SavingsPage.TitleText.Text" xml:space="preserve">
     <value>Savings</value>
