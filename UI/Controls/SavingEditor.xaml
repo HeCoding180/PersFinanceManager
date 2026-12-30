@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<UserControl
+    x:Class="PersFinanceManager.UI.Controls.SavingEditor"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:PersFinanceManager.UI.Controls"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d">
+
+    <StackPanel Spacing="12">
+        <VisualStateManager.VisualStateGroups>
+            <VisualStateGroup>
+                <VisualState>
+                    <VisualState.StateTriggers>
+                        <StateTrigger IsActive="{x:Bind ViewModel.IsLeftoverNegative, Mode=OneWay, FallbackValue=False}" />
+                    </VisualState.StateTriggers>
+                    <VisualState.Setters>
+                        <Setter Target="LeftoverText.Foreground" Value="{ThemeResource SystemFillColorCriticalBrush}" />
+                    </VisualState.Setters>
+                </VisualState>
+            </VisualStateGroup>
+        </VisualStateManager.VisualStateGroups>
+
+        <controls:RecurringAmountEditor ViewModel="{x:Bind ViewModel, Mode=OneWay}" />
+
+        <Grid ColumnSpacing="12" RowSpacing="12">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+
+            <!-- Same order as the SavingType enum -->
+            <ComboBox
+                x:Uid="SavingEditor/TypeBox"
+                HorizontalAlignment="Stretch"
+                SelectedIndex="{x:Bind ViewModel.TypeIndex, Mode=TwoWay}">
+                <ComboBoxItem x:Uid="SavingEditor/TargetItem" />
+                <ComboBoxItem x:Uid="SavingEditor/EndlessItem" />
+            </ComboBox>
+
+            <NumberBox
+                x:Name="TargetAmountBox"
+                Grid.Column="1"
+                Header="{x:Bind ViewModel.TargetAmountHeader, Mode=OneWay}"
+                Minimum="0"
+                Visibility="{x:Bind ViewModel.IsTarget, Mode=OneWay, FallbackValue=Collapsed}"
+                Value="{x:Bind ViewModel.TargetAmount, Mode=TwoWay}" />
+
+            <ComboBox
+                x:Uid="SavingEditor/ProjectionYearsBox"
+                Grid.Column="1"
+                HorizontalAlignment="Stretch"
+                ItemsSource="{x:Bind ViewModel.ProjectionYearsOptions, Mode=OneWay}"
+                SelectedIndex="{x:Bind ViewModel.ProjectionYearsIndex, Mode=TwoWay}"
+                Visibility="{x:Bind ViewModel.IsEndless, Mode=OneWay, FallbackValue=Collapsed}" />
+
+            <NumberBox
+                x:Name="SavedAmountBox"
+                Grid.Row="1"
+                Header="{x:Bind ViewModel.SavedAmountHeader, Mode=OneWay}"
+                Minimum="0"
+                Value="{x:Bind ViewModel.SavedAmount, Mode=TwoWay}" />
+
+            <StackPanel
+                Grid.Row="1"
+                Grid.Column="1"
+                Spacing="8">
+                <TextBlock x:Uid="SavingEditor/LeftoverHeaderText" TextWrapping="Wrap" />
+                <TextBlock
+                    x:Name="LeftoverText"
+                    Style="{StaticResource BodyStrongTextBlockStyle}"
+                    Text="{x:Bind ViewModel.Leftover, Mode=OneWay}" />
+            </StackPanel>
+        </Grid>
+
+        <StackPanel Spacing="4" Visibility="{x:Bind ViewModel.IsTarget, Mode=OneWay, FallbackValue=Collapsed}">
+            <TextBlock x:Uid="SavingEditor/TargetHeaderText" />
+            <TextBlock
+                Style="{StaticResource BodyStrongTextBlockStyle}"
+                Text="{x:Bind ViewModel.TargetText, Mode=OneWay}"
+                TextWrapping="Wrap" />
+        </StackPanel>
+
+        <controls:SavingProgressionChart
+            ColorIndex="{x:Bind ViewModel.ColorIndex, Mode=OneWay}"
+            Points="{x:Bind ViewModel.Progression, Mode=OneWay}"
+            Visibility="{x:Bind ViewModel.IsEndless, Mode=OneWay, FallbackValue=Collapsed}" />
+    </StackPanel>
+</UserControl>
