@@ -5,6 +5,16 @@ A personal finance manager that helps getting an overview of expenses, increase 
 
 Shows where your income comes from and what it is used for in an average month. The higher a bar, the larger the amount. Point at a bar to see its yearly amount and its share of the income.
 
+Click a bar with an arrow to see what it consists of:
+
+- **Expenses:** Categories, with static and variable expenses combined.
+- **Static expenses:** Categories and each expense.
+- **Variable expenses:** Beneficiaries.
+- **Savings:** Each saving.
+- **A category:** All of its static expenses and beneficiaries.
+
+To go back, use the path above the diagram, or click the same bar again. **Other** combines the smallest amounts, click it to see all of them.
+
 If you use more than you receive, the missing part is shown in red as **Not covered**.
 
 ## Income streams
