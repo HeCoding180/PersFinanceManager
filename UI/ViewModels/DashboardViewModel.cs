@@ -19,6 +19,8 @@ namespace PersFinanceManager.UI.ViewModels
         /// </summary>
         private BudgetNodeKey? _focus;
 
+        private BudgetNodeKey? _selection;
+
         private bool _isShowingAll;
 
         //   ---   Properties   ---
@@ -34,6 +36,22 @@ namespace PersFinanceManager.UI.ViewModels
         /// </summary>
         [ObservableProperty]
         public partial IReadOnlyList<DashboardPathItem> Path { get; private set; } = [];
+
+        /// <summary>
+        /// Gets the details of the selected part, or <see langword="null"/> if nothing is selected.
+        /// </summary>
+        [ObservableProperty]
+        [NotifyPropertyChangedFor(nameof(HasSelection))]
+        public partial BudgetNodeDetailsViewModel? Selection { get; private set; }
+
+        public bool HasSelection => Selection is not null;
+
+        /// <summary>
+        /// Gets the key of the node to highlight, or <see langword="null"/> if there is none. This is not used for the
+        /// focused part, as it is highlighted by its details already.
+        /// </summary>
+        [ObservableProperty]
+        public partial BudgetNodeKey? HighlightedKey { get; private set; }
 
         [ObservableProperty]
         public partial string MonthlyLeftover { get; private set; } = "";
@@ -56,18 +74,20 @@ namespace PersFinanceManager.UI.ViewModels
         //   ---   Public Methods   ---
 
         /// <summary>
-        /// Displays more details of a node. Opening the displayed part again goes back to the one above.
+        /// Selects a node and splits it further if possible. Opening the same one again goes back.
         /// </summary>
         public void Open(BudgetNode node)
         {
             if (node.Key.Type is BudgetNodeType.Other or BudgetNodeType.OtherCategories)
                 ShowAll();
-            else if (node.Key.Type == BudgetNodeType.Income)
+            else if (node.Key.Type == BudgetNodeType.Income && _focus is not null)
                 Focus(null);
             else if (node.Key == _focus)
                 Focus(BudgetNavigation.GetParent(node.Key));
             else if (BudgetNavigation.CanFocus(node.Key.Type))
                 Focus(node.Key);
+            else
+                Select(node.Key == _selection ? _focus : node.Key);
         }
 
         /// <summary>
@@ -76,10 +96,11 @@ namespace PersFinanceManager.UI.ViewModels
         /// <param name="focus">The part, or <see langword="null"/> for the overview.</param>
         public void Focus(BudgetNodeKey? focus)
         {
-            if (focus == _focus && !_isShowingAll)
+            if (focus == _focus && _selection == focus && !_isShowingAll)
                 return;
 
             _focus = focus;
+            _selection = focus;
             _isShowingAll = false;
             UpdateGraph();
         }
@@ -130,6 +151,7 @@ namespace PersFinanceManager.UI.ViewModels
             if (_focus is not null && !graph.Nodes.Any(node => node.Key == _focus))
             {
                 _focus = null;
+                _selection = null;
                 graph = BudgetGraphBuilder.Create(_details);
             }
 
@@ -139,6 +161,17 @@ namespace PersFinanceManager.UI.ViewModels
                 .. BudgetNavigation.GetPath(_focus).Select(key => new DashboardPathItem(GetName(graph, key), key))
             ];
             Graph = graph;
+            Select(_selection);
+        }
+
+        private void Select(BudgetNodeKey? key)
+        {
+            BudgetNode? node = Graph.Nodes.FirstOrDefault(node => node.Key == key);
+
+            // The selected node could have been deleted on another page.
+            _selection = node?.Key;
+            Selection = node is null ? null : new BudgetNodeDetailsViewModel(node, Graph, _details, _focus);
+            HighlightedKey = _selection == _focus ? null : _selection;
         }
 
         /// <remarks>

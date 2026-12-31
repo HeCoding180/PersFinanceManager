@@ -51,47 +51,67 @@
             Visibility="{x:Bind ViewModel.IsEmpty, Mode=OneWay}" />
 
         <ScrollViewer Grid.Row="2" Visibility="{x:Bind ViewModel.IsBreakdownVisible, Mode=OneWay}">
-            <Border
-                Margin="24"
-                Padding="16"
-                VerticalAlignment="Top"
-                Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
-                BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
-                BorderThickness="1"
-                CornerRadius="8">
-                <StackPanel Spacing="24">
-                    <StackPanel Orientation="Horizontal" Spacing="48">
-                        <StackPanel>
-                            <TextBlock x:Uid="DashboardPage/MonthlyLeftoverText" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
-                            <TextBlock
-                                x:Name="MonthlyLeftoverAmount"
-                                Style="{StaticResource SubtitleTextBlockStyle}"
-                                Text="{x:Bind ViewModel.MonthlyLeftover, Mode=OneWay}" />
+            <StackPanel Margin="24" Spacing="8">
+                <Border
+                    Padding="16"
+                    Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                    BorderThickness="1"
+                    CornerRadius="8">
+                    <StackPanel Spacing="24">
+                        <StackPanel Orientation="Horizontal" Spacing="48">
+                            <StackPanel>
+                                <TextBlock x:Uid="DashboardPage/MonthlyLeftoverText" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                                <TextBlock
+                                    x:Name="MonthlyLeftoverAmount"
+                                    Style="{StaticResource SubtitleTextBlockStyle}"
+                                    Text="{x:Bind ViewModel.MonthlyLeftover, Mode=OneWay}" />
+                            </StackPanel>
+                            <StackPanel>
+                                <TextBlock x:Uid="DashboardPage/YearlyLeftoverText" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                                <TextBlock
+                                    x:Name="YearlyLeftoverAmount"
+                                    Style="{StaticResource SubtitleTextBlockStyle}"
+                                    Text="{x:Bind ViewModel.YearlyLeftover, Mode=OneWay}" />
+                            </StackPanel>
                         </StackPanel>
-                        <StackPanel>
-                            <TextBlock x:Uid="DashboardPage/YearlyLeftoverText" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
-                            <TextBlock
-                                x:Name="YearlyLeftoverAmount"
-                                Style="{StaticResource SubtitleTextBlockStyle}"
-                                Text="{x:Bind ViewModel.YearlyLeftover, Mode=OneWay}" />
-                        </StackPanel>
-                    </StackPanel>
 
-                    <StackPanel Spacing="16">
-                        <BreadcrumbBar
-                            x:Uid="DashboardPage/PathBar"
-                            ItemClicked="PathBar_ItemClicked"
-                            ItemsSource="{x:Bind ViewModel.Path, Mode=OneWay}">
-                            <BreadcrumbBar.ItemTemplate>
-                                <DataTemplate x:DataType="viewmodels:DashboardPathItem">
-                                    <TextBlock Style="{StaticResource BodyStrongTextBlockStyle}" Text="{x:Bind Name}" />
-                                </DataTemplate>
-                            </BreadcrumbBar.ItemTemplate>
-                        </BreadcrumbBar>
-                        <controls:SankeyChart Graph="{x:Bind ViewModel.Graph, Mode=OneWay}" NodeClicked="SankeyChart_NodeClicked" />
+                        <StackPanel Spacing="16">
+                            <BreadcrumbBar
+                                x:Uid="DashboardPage/PathBar"
+                                ItemClicked="PathBar_ItemClicked"
+                                ItemsSource="{x:Bind ViewModel.Path, Mode=OneWay}">
+                                <BreadcrumbBar.ItemTemplate>
+                                    <DataTemplate x:DataType="viewmodels:DashboardPathItem">
+                                        <TextBlock Style="{StaticResource BodyStrongTextBlockStyle}" Text="{x:Bind Name}" />
+                                    </DataTemplate>
+                                </BreadcrumbBar.ItemTemplate>
+                            </BreadcrumbBar>
+                            <controls:SankeyChart
+                                Graph="{x:Bind ViewModel.Graph, Mode=OneWay}"
+                                HighlightedKey="{x:Bind ViewModel.HighlightedKey, Mode=OneWay}"
+                                NodeClicked="SankeyChart_NodeClicked" />
+                        </StackPanel>
                     </StackPanel>
-                </StackPanel>
-            </Border>
+                </Border>
+
+                <!-- Details of the part the user has clicked -->
+                <Border
+                    x:Name="DetailsCard"
+                    x:Load="{x:Bind ViewModel.HasSelection, Mode=OneWay}"
+                    Padding="16"
+                    Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                    BorderThickness="1"
+                    CornerRadius="8">
+                    <Border.Transitions>
+                        <TransitionCollection>
+                            <EntranceThemeTransition />
+                        </TransitionCollection>
+                    </Border.Transitions>
+                    <controls:BudgetNodeDetailsView ViewModel="{x:Bind ViewModel.Selection, Mode=OneWay}" />
+                </Border>
+            </StackPanel>
         </ScrollViewer>
     </Grid>
 </Page>
