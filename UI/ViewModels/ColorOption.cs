@@ -11,5 +11,10 @@ namespace PersFinanceManager.UI.ViewModels
         public int ColorIndex { get; } = (int)color;
 
         public string Name { get; } = ResourceManager.GetString($"Colors/{color}");
+
+        /// <summary>
+        /// Read by screen readers.
+        /// </summary>
+        public override string ToString() => Name;
     }
 }

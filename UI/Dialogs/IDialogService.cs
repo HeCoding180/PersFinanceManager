@@ -62,6 +62,18 @@ namespace PersFinanceManager.UI.Dialogs
         Task<bool> AssignCategoryAsync(CategoryAssignmentViewModel assignment);
 
         /// <summary>
+        /// Lets the user edit a beneficiary and its rules.
+        /// </summary>
+        /// <returns><see langword="true"/> if the changes should be saved.</returns>
+        Task<bool> EditBeneficiaryAsync(BeneficiaryEditorViewModel beneficiary);
+
+        /// <summary>
+        /// Asks whether all rules of a beneficiary should be deleted.
+        /// </summary>
+        /// <returns><see langword="true"/> if the user confirmed.</returns>
+        Task<bool> ConfirmDeleteBeneficiaryRulesAsync(string name);
+
+        /// <summary>
         /// Lets the user link variable expenses to a static one.
         /// </summary>
         /// <returns><see langword="true"/> if the link should be saved.</returns>

@@ -15,5 +15,10 @@ namespace PersFinanceManager.UI.ViewModels
         public int ColorIndex { get; } = colorIndex;
 
         public bool HasColor => Id is not null;
+
+        /// <summary>
+        /// Read by screen readers.
+        /// </summary>
+        public override string ToString() => Name;
     }
 }

@@ -19,9 +19,9 @@ namespace PersFinanceManager.UI.ViewModels
         {
             _countMatches = countMatches;
 
-            MatchTypeIndex = (int)matchType;
+            // The matches are updated by both, which already need the pattern.
             Pattern = pattern;
-            UpdateMatches();
+            MatchTypeIndex = (int)matchType;
         }
 
         //   ---   Properties   ---

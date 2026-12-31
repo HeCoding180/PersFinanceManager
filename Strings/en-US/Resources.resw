@@ -123,6 +123,30 @@
   <data name="BeneficiaryAssignmentDialog.NameBox.Header" xml:space="preserve">
     <value>Beneficiary</value>
   </data>
+  <data name="BeneficiaryEditorDialog.AddRuleButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Add rule</value>
+  </data>
+  <data name="BeneficiaryEditorDialog.AddRuleButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Add rule</value>
+  </data>
+  <data name="BeneficiaryEditorDialog.DeleteRuleButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Delete rule</value>
+  </data>
+  <data name="BeneficiaryEditorDialog.DeleteRuleButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Delete rule</value>
+  </data>
+  <data name="BeneficiaryEditorDialog.Dialog.Title" xml:space="preserve">
+    <value>Edit beneficiary</value>
+  </data>
+  <data name="BeneficiaryEditorDialog.NameBox.Header" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="BeneficiaryEditorDialog.NameTakenText.Text" xml:space="preserve">
+    <value>There already is a beneficiary with this name.</value>
+  </data>
+  <data name="BeneficiaryEditorDialog.RulesText.Text" xml:space="preserve">
+    <value>Rules</value>
+  </data>
   <data name="BudgetChart.Expenses" xml:space="preserve">
     <value>Expenses</value>
   </data>
@@ -321,6 +345,12 @@
   <data name="DeductionView.ValueBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
     <value>Value</value>
   </data>
+  <data name="DeleteBeneficiaryRulesDialog.Message" xml:space="preserve">
+    <value>All rules of "{0}" will be deleted, so the beneficiary is no longer assigned to expenses. This can't be undone.</value>
+  </data>
+  <data name="DeleteBeneficiaryRulesDialog.Title" xml:space="preserve">
+    <value>Delete rules?</value>
+  </data>
   <data name="DeleteExpenseCategoryDialog.Message" xml:space="preserve">
     <value>"{0}" will be deleted. Expenses in this category are kept without a category.</value>
   </data>
@@ -423,11 +453,29 @@
   <data name="ExpenseSettingsPage.ColorCountCard.Header" xml:space="preserve">
     <value>Expenses with their own color</value>
   </data>
+  <data name="ExpenseSettingsPage.DeleteRules" xml:space="preserve">
+    <value>Delete rules</value>
+  </data>
   <data name="ExpenseSettingsPage.ErrorBar.Title" xml:space="preserve">
     <value>The categories could not be loaded or saved</value>
   </data>
+  <data name="ExpenseSettingsPage.NoFiltersText.Text" xml:space="preserve">
+    <value>No beneficiaries use this category. Select a category for a variable expense to add its beneficiary.</value>
+  </data>
+  <data name="ExpenseSettingsPage.NoRules" xml:space="preserve">
+    <value>Name in the imported file</value>
+  </data>
+  <data name="ExpenseSettingsPage.RemoveFromCategory" xml:space="preserve">
+    <value>Remove from category</value>
+  </data>
   <data name="ExpenseSettingsPage.StaticTitleText.Text" xml:space="preserve">
     <value>Static expenses</value>
+  </data>
+  <data name="ExpenseSettingsPage.UncategorizedExpander.Description" xml:space="preserve">
+    <value>Beneficiaries with rules</value>
+  </data>
+  <data name="ExpenseSettingsPage.UncategorizedExpander.Header" xml:space="preserve">
+    <value>No category</value>
   </data>
   <data name="ExpensesPage.ErrorBar.Title" xml:space="preserve">
     <value>The expenses could not be loaded or saved</value>

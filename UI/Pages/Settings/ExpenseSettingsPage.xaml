@@ -11,6 +11,30 @@
     xmlns:viewmodels="using:PersFinanceManager.UI.ViewModels"
     mc:Ignorable="d">
 
+    <Page.Resources>
+        <DataTemplate x:Key="FilterTemplate" x:DataType="viewmodels:CategoryFilterViewModel">
+            <toolkit:SettingsCard Description="{x:Bind Description}" Header="{x:Bind Name}">
+                <Button x:Uid="Generic/OptionsButton" Style="{StaticResource SubtleButtonStyle}">
+                    <FontIcon FontSize="16" Glyph="&#xE712;" />
+                    <Button.Flyout>
+                        <MenuFlyout Placement="BottomEdgeAlignedRight">
+                            <MenuFlyoutItem x:Uid="Generic/EditItem" Command="{x:Bind EditCommand}">
+                                <MenuFlyoutItem.Icon>
+                                    <FontIcon Glyph="&#xE70F;" />
+                                </MenuFlyoutItem.Icon>
+                            </MenuFlyoutItem>
+                            <MenuFlyoutItem Command="{x:Bind RemoveCommand}" Text="{x:Bind RemoveText}">
+                                <MenuFlyoutItem.Icon>
+                                    <FontIcon Glyph="&#xE74D;" />
+                                </MenuFlyoutItem.Icon>
+                            </MenuFlyoutItem>
+                        </MenuFlyout>
+                    </Button.Flyout>
+                </Button>
+            </toolkit:SettingsCard>
+        </DataTemplate>
+    </Page.Resources>
+
     <Grid Padding="0,16,0,0" RowSpacing="24">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
@@ -59,13 +83,25 @@
                     </ItemsControl.ItemsPanel>
                     <ItemsControl.ItemTemplate>
                         <DataTemplate x:DataType="viewmodels:ExpenseCategoryViewModel">
-                            <toolkit:SettingsCard>
-                                <toolkit:SettingsCard.Header>
+                            <toolkit:SettingsExpander
+                                AutomationProperties.Name="{x:Bind Name, Mode=OneWay}"
+                                IsExpanded="{x:Bind IsExpanded, Mode=TwoWay}"
+                                ItemTemplate="{StaticResource FilterTemplate}"
+                                ItemsSource="{x:Bind Filters, Mode=OneWay}">
+                                <toolkit:SettingsExpander.Header>
                                     <StackPanel Orientation="Horizontal" Spacing="10">
                                         <controls:ColorDot VerticalAlignment="Center" ColorIndex="{x:Bind ColorIndex, Mode=OneWay}" />
                                         <TextBlock Text="{x:Bind Name, Mode=OneWay}" />
                                     </StackPanel>
-                                </toolkit:SettingsCard.Header>
+                                </toolkit:SettingsExpander.Header>
+                                <toolkit:SettingsExpander.ItemsHeader>
+                                    <TextBlock
+                                        x:Uid="ExpenseSettingsPage/NoFiltersText"
+                                        Margin="16,12,16,12"
+                                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                        TextWrapping="Wrap"
+                                        Visibility="{x:Bind HasNoFilters, Mode=OneWay}" />
+                                </toolkit:SettingsExpander.ItemsHeader>
                                 <Button x:Uid="Generic/OptionsButton" Style="{StaticResource SubtleButtonStyle}">
                                     <FontIcon FontSize="16" Glyph="&#xE712;" />
                                     <Button.Flyout>
@@ -94,10 +130,16 @@
                                         </MenuFlyout>
                                     </Button.Flyout>
                                 </Button>
-                            </toolkit:SettingsCard>
+                            </toolkit:SettingsExpander>
                         </DataTemplate>
                     </ItemsControl.ItemTemplate>
                 </ItemsControl>
+
+                <toolkit:SettingsExpander
+                    x:Uid="ExpenseSettingsPage/UncategorizedExpander"
+                    ItemTemplate="{StaticResource FilterTemplate}"
+                    ItemsSource="{x:Bind ViewModel.UncategorizedFilters, Mode=OneWay}"
+                    Visibility="{x:Bind ViewModel.HasUncategorizedFilters, Mode=OneWay}" />
 
                 <Button
                     x:Uid="ExpenseSettingsPage/AddCategoryButton"
