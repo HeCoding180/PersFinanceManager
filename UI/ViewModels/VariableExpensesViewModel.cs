@@ -126,7 +126,11 @@ namespace PersFinanceManager.UI.ViewModels
             // Other rules are kept, as they can also apply to other expenses.
             BeneficiaryRule? replacedRule = currentRule?.MatchType == DescriptionMatchType.Exact ? currentRule : null;
             List<BeneficiaryRule> remainingRules = [.. _rules.Where(rule => rule != replacedRule)];
-            List<string> texts = [.. GetExpenses().Select(_classifier.GetText)];
+
+            // A rule doesn't change other expenses with their own beneficiary.
+            List<string> texts = [.. GetExpenses()
+                .Where(expense => expense == item.Expense || expense.OwnBeneficiaryId is null)
+                .Select(_classifier.GetText)];
 
             DescriptionFilterViewModel filter = new(DescriptionMatchType.Exact, text, (matchType, pattern) =>
             {
