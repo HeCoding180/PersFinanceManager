@@ -11,7 +11,6 @@ namespace PersFinanceManager.UI.ViewModels
     public sealed partial class BeneficiaryEditorViewModel : ObservableObject
     {
         private readonly Guid _id;
-        private readonly ExpenseCategoryOptions _categories;
         private readonly IReadOnlyCollection<string> _otherNames;
         private readonly Func<DescriptionMatchType, string, int> _countMatches;
 
@@ -30,7 +29,7 @@ namespace PersFinanceManager.UI.ViewModels
             Func<DescriptionMatchType, string, int> countMatches)
         {
             _id = beneficiary.Id;
-            _categories = categories;
+            Categories = categories;
             _otherNames = otherNames;
             _countMatches = countMatches;
 
@@ -59,7 +58,7 @@ namespace PersFinanceManager.UI.ViewModels
         /// <summary>
         /// Gets the categories to choose from. The first one stands for no category.
         /// </summary>
-        public ObservableCollection<ExpenseCategoryOption> Categories => _categories.Items;
+        public ExpenseCategoryOptions Categories { get; }
 
         /// <summary>
         /// Gets or sets the selected entry of <see cref="Categories"/>.
@@ -78,7 +77,7 @@ namespace PersFinanceManager.UI.ViewModels
             {
                 Id = _id,
                 Name = Name.Trim(),
-                CategoryId = _categories.GetId(CategoryIndex)
+                CategoryId = Categories.GetId(CategoryIndex)
             };
 
         public List<BeneficiaryRule> GetRules() => [.. Rules.Select(rule => rule.ToModel(_id))];
