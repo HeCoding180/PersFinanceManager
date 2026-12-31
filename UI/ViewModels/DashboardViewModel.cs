@@ -155,11 +155,10 @@ namespace PersFinanceManager.UI.ViewModels
                 graph = BudgetGraphBuilder.Create(_details);
             }
 
-            Path =
-            [
-                new DashboardPathItem(ResourceManager.GetString("DashboardPage/Overview"), null),
-                .. BudgetNavigation.GetPath(_focus).Select(key => new DashboardPathItem(GetName(graph, key), key))
-            ];
+            Path = BudgetNavigation.GetPath(_focus)
+                .Select(key => new DashboardPathItem(GetName(graph, key), key))
+                .Prepend(new DashboardPathItem(ResourceManager.GetString("DashboardPage/Overview"), null))
+                .ToList();
             Graph = graph;
             Select(_selection);
         }
