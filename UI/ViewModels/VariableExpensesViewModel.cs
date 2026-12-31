@@ -74,6 +74,8 @@ namespace PersFinanceManager.UI.ViewModels
         /// </summary>
         public async Task EditCategoryAsync(VariableExpenseViewModel item)
         {
+            await dialogs.WaitForClosingAsync();
+
             int loadAttempt = LoadAttempt;
             Beneficiary? beneficiary = _classifier.GetBeneficiary(item.Expense);
 
@@ -115,6 +117,8 @@ namespace PersFinanceManager.UI.ViewModels
         /// </summary>
         public async Task SetBeneficiaryAsync(VariableExpenseViewModel item)
         {
+            await dialogs.WaitForClosingAsync();
+
             int loadAttempt = LoadAttempt;
             string text = _classifier.GetText(item.Expense);
             BeneficiaryRule? currentRule = _classifier.GetRule(text);
@@ -166,6 +170,8 @@ namespace PersFinanceManager.UI.ViewModels
         /// </summary>
         public async Task LinkAsync(VariableExpenseViewModel item)
         {
+            await dialogs.WaitForClosingAsync();
+
             int loadAttempt = LoadAttempt;
             await RunDatabaseOperationAsync(() => LinkAsync(item, staticExpenseId: null, loadAttempt));
         }
@@ -175,6 +181,8 @@ namespace PersFinanceManager.UI.ViewModels
         /// </summary>
         public async Task CreateStaticExpenseAsync(VariableExpenseViewModel item)
         {
+            await dialogs.WaitForClosingAsync();
+
             int loadAttempt = LoadAttempt;
 
             await RunDatabaseOperationAsync(async () =>

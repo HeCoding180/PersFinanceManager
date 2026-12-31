@@ -8,6 +8,12 @@ namespace PersFinanceManager.UI.Dialogs
     public interface IDialogService
     {
         /// <summary>
+        /// Waits until a dialog that the user just closed has disappeared and its changes were applied.
+        /// Has to be called before using values the previous dialog could have changed.
+        /// </summary>
+        Task WaitForClosingAsync();
+
+        /// <summary>
         /// Lets the user configure a new income stream.
         /// </summary>
         /// <returns><see langword="true"/> if the income stream should be added.</returns>
