@@ -11,31 +11,33 @@
     Style="{StaticResource DefaultContentDialogStyle}"
     mc:Ignorable="d">
 
-    <StackPanel Width="480" Spacing="12">
-        <TextBlock
-            x:Uid="LinkAssignmentDialog/DescriptionText"
-            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-            TextWrapping="Wrap" />
+    <ScrollViewer Style="{StaticResource DialogScrollViewerStyle}">
+        <StackPanel Width="480" Spacing="12">
+            <TextBlock
+                x:Uid="LinkAssignmentDialog/DescriptionText"
+                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                TextWrapping="Wrap" />
 
-        <ComboBox
-            HorizontalAlignment="Stretch"
-            Header="{x:Bind ViewModel.TargetHeader}"
-            ItemsSource="{x:Bind ViewModel.Targets}"
-            PlaceholderText="{x:Bind ViewModel.TargetPlaceholder}"
-            SelectedIndex="{x:Bind ViewModel.TargetIndex, Mode=TwoWay}" />
+            <ComboBox
+                HorizontalAlignment="Stretch"
+                Header="{x:Bind ViewModel.TargetHeader}"
+                ItemsSource="{x:Bind ViewModel.Targets}"
+                PlaceholderText="{x:Bind ViewModel.TargetPlaceholder}"
+                SelectedIndex="{x:Bind ViewModel.TargetIndex, Mode=TwoWay}" />
 
-        <TextBlock
-            Text="{x:Bind ViewModel.NoTargetsText}"
-            TextWrapping="Wrap"
-            Visibility="{x:Bind ViewModel.HasNoTargets}" />
+            <TextBlock
+                Text="{x:Bind ViewModel.NoTargetsText}"
+                TextWrapping="Wrap"
+                Visibility="{x:Bind ViewModel.HasNoTargets}" />
 
-        <StackPanel Visibility="{x:Bind ViewModel.HasBeneficiary}">
-            <RadioButton IsChecked="{x:Bind ViewModel.IsForBeneficiary, Mode=TwoWay}">
-                <TextBlock Text="{x:Bind ViewModel.BeneficiaryText}" TextWrapping="Wrap" />
-            </RadioButton>
-            <RadioButton x:Uid="LinkAssignmentDialog/DescriptionScopeButton" IsChecked="{x:Bind ViewModel.IsForDescription}" />
+            <StackPanel Visibility="{x:Bind ViewModel.HasBeneficiary}">
+                <RadioButton IsChecked="{x:Bind ViewModel.IsForBeneficiary, Mode=TwoWay}">
+                    <TextBlock Text="{x:Bind ViewModel.BeneficiaryText}" TextWrapping="Wrap" />
+                </RadioButton>
+                <RadioButton x:Uid="LinkAssignmentDialog/DescriptionScopeButton" IsChecked="{x:Bind ViewModel.IsForDescription}" />
+            </StackPanel>
+
+            <controls:DescriptionFilterEditor ViewModel="{x:Bind ViewModel.Filter}" Visibility="{x:Bind ViewModel.IsForDescription, Mode=OneWay}" />
         </StackPanel>
-
-        <controls:DescriptionFilterEditor ViewModel="{x:Bind ViewModel.Filter}" Visibility="{x:Bind ViewModel.IsForDescription, Mode=OneWay}" />
-    </StackPanel>
+    </ScrollViewer>
 </ContentDialog>
