@@ -29,5 +29,26 @@
                 </DataTemplate>
             </ComboBox.ItemTemplate>
         </ComboBox>
+
+        <GridView
+            x:Uid="ExpenseCategoryDialog/IconGrid"
+            ItemsSource="{x:Bind ViewModel.Icons}"
+            SelectedIndex="{x:Bind ViewModel.IconIndex, Mode=TwoWay}">
+            <GridView.ItemTemplate>
+                <DataTemplate x:DataType="viewmodels:IconOption">
+                    <Grid
+                        Width="40"
+                        Height="40"
+                        Background="Transparent"
+                        ToolTipService.ToolTip="{x:Bind Name}">
+                        <controls:CategoryIcon
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center"
+                            ColorIndex="{x:Bind ColorIndex, Mode=OneWay}"
+                            Icon="{x:Bind Icon}" />
+                    </Grid>
+                </DataTemplate>
+            </GridView.ItemTemplate>
+        </GridView>
     </StackPanel>
 </ContentDialog>

@@ -441,6 +441,9 @@
   <data name="ExpenseCategoryDialog.EditTitle" xml:space="preserve">
     <value>Edit category</value>
   </data>
+  <data name="ExpenseCategoryDialog.IconGrid.Header" xml:space="preserve">
+    <value>Icon</value>
+  </data>
   <data name="ExpenseCategoryDialog.NameBox.Header" xml:space="preserve">
     <value>Name</value>
   </data>
@@ -617,6 +620,144 @@
   </data>
   <data name="Generic.Yes" xml:space="preserve">
     <value>Yes</value>
+  </data>
+  <data name="Icons.Airplane" xml:space="preserve">
+    <value>Airplane</value>
+  </data>
+  <data name="Icons.Bank" xml:space="preserve">
+    <value>Bank</value>
+  </data>
+  <data name="Icons.Bus" xml:space="preserve">
+    <value>Bus</value>
+  </data>
+  <data name="Icons.Cafe" xml:space="preserve">
+    <value>Café</value>
+  </data>
+  <data name="Icons.Calculator" xml:space="preserve">
+    <value>Calculator</value>
+  </data>
+  <data name="Icons.Calendar" xml:space="preserve">
+    <value>Calendar</value>
+  </data>
+  <data name="Icons.Camera" xml:space="preserve">
+    <value>Camera</value>
+  </data>
+  <data name="Icons.Car" xml:space="preserve">
+    <value>Car</value>
+  </data>
+  <data name="Icons.CellPhone" xml:space="preserve">
+    <value>Cell phone</value>
+  </data>
+  <data name="Icons.Cloud" xml:space="preserve">
+    <value>Cloud</value>
+  </data>
+  <data name="Icons.Color" xml:space="preserve">
+    <value>Palette</value>
+  </data>
+  <data name="Icons.Computer" xml:space="preserve">
+    <value>Computer</value>
+  </data>
+  <data name="Icons.Document" xml:space="preserve">
+    <value>Document</value>
+  </data>
+  <data name="Icons.Education" xml:space="preserve">
+    <value>Education</value>
+  </data>
+  <data name="Icons.Electricity" xml:space="preserve">
+    <value>Electricity</value>
+  </data>
+  <data name="Icons.Fire" xml:space="preserve">
+    <value>Fire</value>
+  </data>
+  <data name="Icons.Game" xml:space="preserve">
+    <value>Game</value>
+  </data>
+  <data name="Icons.Globe" xml:space="preserve">
+    <value>Globe</value>
+  </data>
+  <data name="Icons.Health" xml:space="preserve">
+    <value>Health</value>
+  </data>
+  <data name="Icons.Heart" xml:space="preserve">
+    <value>Heart</value>
+  </data>
+  <data name="Icons.Home" xml:space="preserve">
+    <value>Home</value>
+  </data>
+  <data name="Icons.Library" xml:space="preserve">
+    <value>Books</value>
+  </data>
+  <data name="Icons.Lightbulb" xml:space="preserve">
+    <value>Light bulb</value>
+  </data>
+  <data name="Icons.Lock" xml:space="preserve">
+    <value>Lock</value>
+  </data>
+  <data name="Icons.Movie" xml:space="preserve">
+    <value>Movie</value>
+  </data>
+  <data name="Icons.Music" xml:space="preserve">
+    <value>Music</value>
+  </data>
+  <data name="Icons.None" xml:space="preserve">
+    <value>Dot</value>
+  </data>
+  <data name="Icons.Package" xml:space="preserve">
+    <value>Package</value>
+  </data>
+  <data name="Icons.Parking" xml:space="preserve">
+    <value>Parking</value>
+  </data>
+  <data name="Icons.PaymentCard" xml:space="preserve">
+    <value>Payment card</value>
+  </data>
+  <data name="Icons.People" xml:space="preserve">
+    <value>People</value>
+  </data>
+  <data name="Icons.Person" xml:space="preserve">
+    <value>Person</value>
+  </data>
+  <data name="Icons.Phone" xml:space="preserve">
+    <value>Phone</value>
+  </data>
+  <data name="Icons.Repair" xml:space="preserve">
+    <value>Repair</value>
+  </data>
+  <data name="Icons.Shield" xml:space="preserve">
+    <value>Shield</value>
+  </data>
+  <data name="Icons.Shop" xml:space="preserve">
+    <value>Shop</value>
+  </data>
+  <data name="Icons.ShoppingCart" xml:space="preserve">
+    <value>Shopping cart</value>
+  </data>
+  <data name="Icons.Smiley" xml:space="preserve">
+    <value>Smiley</value>
+  </data>
+  <data name="Icons.Star" xml:space="preserve">
+    <value>Star</value>
+  </data>
+  <data name="Icons.Tag" xml:space="preserve">
+    <value>Tag</value>
+  </data>
+  <data name="Icons.Television" xml:space="preserve">
+    <value>Television</value>
+  </data>
+  <data name="Icons.Train" xml:space="preserve">
+    <value>Train</value>
+  </data>
+  <data name="Icons.Walk" xml:space="preserve">
+    <value>Walking</value>
+  </data>
+  <data name="Icons.Water" xml:space="preserve">
+    <value>Water</value>
+  </data>
+  <data name="Icons.Wifi" xml:space="preserve">
+    <value>Wi-Fi</value>
+  </data>
+  <data name="Icons.Work" xml:space="preserve">
+    <value>Work</value>
   </data>
   <data name="IncomeStreamDialog.Dialog.Title" xml:space="preserve">
     <value>New income</value>
