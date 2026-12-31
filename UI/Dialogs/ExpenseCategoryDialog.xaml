@@ -12,43 +12,46 @@
     Style="{StaticResource DefaultContentDialogStyle}"
     mc:Ignorable="d">
 
-    <StackPanel Spacing="12">
-        <TextBox x:Uid="ExpenseCategoryDialog/NameBox" Text="{x:Bind ViewModel.Name, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+    <!-- The padding keeps the scroll bar away from the content -->
+    <ScrollViewer Margin="0,0,-16,0" Padding="0,0,16,0">
+        <StackPanel Spacing="12">
+            <TextBox x:Uid="ExpenseCategoryDialog/NameBox" Text="{x:Bind ViewModel.Name, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
 
-        <ComboBox
-            x:Uid="ExpenseCategoryDialog/ColorBox"
-            HorizontalAlignment="Stretch"
-            ItemsSource="{x:Bind ViewModel.Colors}"
-            SelectedIndex="{x:Bind ViewModel.ColorIndex, Mode=TwoWay}">
-            <ComboBox.ItemTemplate>
-                <DataTemplate x:DataType="viewmodels:ColorOption">
-                    <StackPanel Orientation="Horizontal" Spacing="10">
-                        <controls:ColorDot VerticalAlignment="Center" ColorIndex="{x:Bind ColorIndex}" />
-                        <TextBlock Text="{x:Bind Name}" />
-                    </StackPanel>
-                </DataTemplate>
-            </ComboBox.ItemTemplate>
-        </ComboBox>
+            <ComboBox
+                x:Uid="ExpenseCategoryDialog/ColorBox"
+                HorizontalAlignment="Stretch"
+                ItemsSource="{x:Bind ViewModel.Colors}"
+                SelectedIndex="{x:Bind ViewModel.ColorIndex, Mode=TwoWay}">
+                <ComboBox.ItemTemplate>
+                    <DataTemplate x:DataType="viewmodels:ColorOption">
+                        <StackPanel Orientation="Horizontal" Spacing="10">
+                            <controls:ColorDot VerticalAlignment="Center" ColorIndex="{x:Bind ColorIndex}" />
+                            <TextBlock Text="{x:Bind Name}" />
+                        </StackPanel>
+                    </DataTemplate>
+                </ComboBox.ItemTemplate>
+            </ComboBox>
 
-        <GridView
-            x:Uid="ExpenseCategoryDialog/IconGrid"
-            ItemsSource="{x:Bind ViewModel.Icons}"
-            SelectedIndex="{x:Bind ViewModel.IconIndex, Mode=TwoWay}">
-            <GridView.ItemTemplate>
-                <DataTemplate x:DataType="viewmodels:IconOption">
-                    <Grid
-                        Width="40"
-                        Height="40"
-                        Background="Transparent"
-                        ToolTipService.ToolTip="{x:Bind Name}">
-                        <controls:CategoryIcon
-                            HorizontalAlignment="Center"
-                            VerticalAlignment="Center"
-                            ColorIndex="{x:Bind ColorIndex, Mode=OneWay}"
-                            Icon="{x:Bind Icon}" />
-                    </Grid>
-                </DataTemplate>
-            </GridView.ItemTemplate>
-        </GridView>
-    </StackPanel>
+            <GridView
+                x:Uid="ExpenseCategoryDialog/IconGrid"
+                ItemsSource="{x:Bind ViewModel.Icons}"
+                SelectedIndex="{x:Bind ViewModel.IconIndex, Mode=TwoWay}">
+                <GridView.ItemTemplate>
+                    <DataTemplate x:DataType="viewmodels:IconOption">
+                        <Grid
+                            Width="40"
+                            Height="40"
+                            Background="Transparent"
+                            ToolTipService.ToolTip="{x:Bind Name}">
+                            <controls:CategoryIcon
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                ColorIndex="{x:Bind ColorIndex, Mode=OneWay}"
+                                Icon="{x:Bind Icon}" />
+                        </Grid>
+                    </DataTemplate>
+                </GridView.ItemTemplate>
+            </GridView>
+        </StackPanel>
+    </ScrollViewer>
 </ContentDialog>
