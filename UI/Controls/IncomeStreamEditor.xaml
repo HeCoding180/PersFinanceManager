@@ -27,7 +27,7 @@
             </Button>
         </Grid>
 
-        <ItemsControl ItemsSource="{x:Bind ViewModel.Deductions, Mode=OneWay}">
+        <ItemsControl x:Name="DeductionsList" ItemsSource="{x:Bind ViewModel.Deductions, Mode=OneWay}">
             <ItemsControl.ItemsPanel>
                 <ItemsPanelTemplate>
                     <StackPanel Spacing="8" />

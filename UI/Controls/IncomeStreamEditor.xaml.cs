@@ -15,12 +15,23 @@ namespace PersFinanceManager.UI.Controls
         public IncomeStreamEditor()
         {
             InitializeComponent();
+
+            Loaded += (_, _) => DeductionsList.ItemsSource = ViewModel?.Deductions;
+            Unloaded += IncomeStreamEditor_Unloaded;
         }
 
         public IncomeStreamViewModel? ViewModel
         {
             get => (IncomeStreamViewModel?)GetValue(ViewModelProperty);
             set => SetValue(ViewModelProperty, value);
+        }
+
+        private void IncomeStreamEditor_Unloaded(object sender, RoutedEventArgs e)
+        {
+            // The list of a closed dialog would still react to new deductions otherwise, which can crash the app.
+            // The event is raised late, so the control could already be loaded again.
+            if (!IsLoaded)
+                DeductionsList.ItemsSource = null;
         }
     }
 }
