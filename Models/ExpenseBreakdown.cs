@@ -6,6 +6,11 @@ namespace PersFinanceManager.Models
     public static class ExpenseBreakdown
     {
         /// <summary>
+        /// Id of the part that contains the expenses without a category.
+        /// </summary>
+        public static readonly Guid UncategorizedId = new("6f0c2f3e-5d0b-4c55-9a53-0e1f5a7c9d21");
+
+        /// <summary>
         /// Calculates how much was spent per category. The largest category comes first, and categories
         /// without expenses are not included.
         /// </summary>
@@ -21,9 +26,8 @@ namespace PersFinanceManager.Models
         {
             HashSet<Guid> knownCategories = [.. categories.Select(category => category.Id)];
 
-            // The key of the expenses without a category is an empty id.
             Dictionary<Guid, decimal> amounts = expenses
-                .GroupBy(expense => expense.CategoryId is Guid id && knownCategories.Contains(id) ? id : Guid.Empty)
+                .GroupBy(expense => expense.CategoryId is Guid id && knownCategories.Contains(id) ? id : UncategorizedId)
                 .ToDictionary(group => group.Key, group => group.Sum(expense => expense.Amount));
 
             decimal total = amounts.Values.Sum();
@@ -31,7 +35,7 @@ namespace PersFinanceManager.Models
             return categories
                 .OrderByDescending(category => amounts.GetValueOrDefault(category.Id))
                 .Select(category => (category.Id, category.Name, category.ColorIndex))
-                .Append((Id: Guid.Empty, Name: uncategorizedName, ColorIndex: BreakdownItem.NO_COLOR_INDEX))
+                .Append((Id: UncategorizedId, Name: uncategorizedName, ColorIndex: BreakdownItem.NO_COLOR_INDEX))
                 .Where(part => amounts.GetValueOrDefault(part.Id) > 0)
                 .Select(part => new BreakdownItem(
                     part.Id, part.Name, part.ColorIndex, (double)(amounts[part.Id] / total), -amounts[part.Id] / monthCount, null))
