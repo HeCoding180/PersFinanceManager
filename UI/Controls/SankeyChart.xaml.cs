@@ -67,7 +67,7 @@ namespace PersFinanceManager.UI.Controls
                 ChartCanvas.Children.Add(CreateFlow(flow, nodes[flow.Flow.Source], nodes[flow.Flow.Target]));
 
             foreach (SankeyNodeLayout node in layout.Nodes)
-                AddNode(node, layout.ColumnWidth);
+                AddNode(node);
         }
 
         /// <summary>
@@ -105,7 +105,7 @@ namespace PersFinanceManager.UI.Controls
             return new Path { Data = geometry, Fill = brush, Opacity = FLOW_OPACITY };
         }
 
-        private void AddNode(SankeyNodeLayout layout, double columnWidth)
+        private void AddNode(SankeyNodeLayout layout)
         {
             double height = Math.Max(layout.Height, SankeyLayout.LABEL_HEIGHT);
 
@@ -114,7 +114,7 @@ namespace PersFinanceManager.UI.Controls
                 // Without a background, only the bar and the text would react to the pointer.
                 Background = new SolidColorBrush(Microsoft.UI.Colors.Transparent),
                 Height = height,
-                MaxWidth = columnWidth - LABEL_SPACING,
+                MaxWidth = layout.Width,
                 ColumnSpacing = LABEL_SPACING
             };
 
