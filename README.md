@@ -1,4 +1,15 @@
-# PersFinanceManager
+![Personal Finance Manager](docs/images/banner.png)
+
+<h1 align="center">PersFinanceManager</h1>
+
+<p align="center">
+  <a href="#dashboard">Dashboard</a> ·
+  <a href="#income-streams">Income streams</a> ·
+  <a href="#expenses">Expenses</a> ·
+  <a href="#savings">Savings</a> ·
+  <a href="#where-your-data-is-stored">Data storage</a>
+</p>
+
 A personal finance manager that helps getting an overview of expenses, increase savings, sets savings goals and plan on how leftover money is used.
 
 ## Dashboard
