@@ -7,14 +7,27 @@ namespace PersFinanceManager.UI.Dialogs
     /// </summary>
     internal sealed class OpenDialog(ContentDialog dialog)
     {
+        private readonly TaskCompletionSource _closed = new(TaskCreationOptions.RunContinuationsAsynchronously);
         private TaskCompletionSource? _hidden;
         private TaskCompletionSource? _resumed;
+
+        /// <summary>
+        /// Gets whether the user has closed the dialog, but it is still disappearing.
+        /// </summary>
+        public bool IsClosing { get; private set; }
+
+        /// <summary>
+        /// Gets a task that completes once the dialog has disappeared and its result was applied.
+        /// </summary>
+        public Task Closed => _closed.Task;
 
         /// <summary>
         /// Shows the dialog until the user closes it.
         /// </summary>
         public async Task<ContentDialogResult> ShowAsync()
         {
+            dialog.Closing += (_, _) => IsClosing = _hidden is null;
+
             while (true)
             {
                 ContentDialogResult result = await dialog.ShowAsync();
@@ -27,6 +40,11 @@ namespace PersFinanceManager.UI.Dialogs
                 await resumed;
             }
         }
+
+        /// <summary>
+        /// Has to be called once the dialog is not displayed anymore.
+        /// </summary>
+        public void SetClosed() => _closed.SetResult();
 
         /// <summary>
         /// Hides the dialog without closing it.

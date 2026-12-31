@@ -12,9 +12,18 @@ namespace PersFinanceManager.UI.Dialogs
     /// <param name="page">The page the dialogs belong to.</param>
     internal sealed class DialogService(Page page) : IDialogService
     {
-        private readonly Stack<OpenDialog> _openDialogs = [];
+        /// <summary>
+        /// Shared by all pages, as only one <see cref="ContentDialog"/> can be displayed in the window.
+        /// </summary>
+        private static readonly Stack<OpenDialog> _openDialogs = [];
 
         //   ---   Public Methods   ---
+
+        public async Task WaitForClosingAsync()
+        {
+            while (_openDialogs.TryPeek(out OpenDialog? dialog) && dialog.IsClosing)
+                await dialog.Closed;
+        }
 
         public async Task<bool> EditNewIncomeStreamAsync(IncomeStreamViewModel stream)
             => await ShowAsync(new IncomeStreamDialog(stream)) == ContentDialogResult.Primary;
@@ -102,7 +111,14 @@ namespace PersFinanceManager.UI.Dialogs
         /// </remarks>
         private async Task<ContentDialogResult> ShowAsync(ContentDialog dialog)
         {
-            dialog.XamlRoot = page.XamlRoot;
+            // The user can already click something else while a dialog is disappearing.
+            await WaitForClosingAsync();
+
+            // The page could have been left in the meantime.
+            if (page.XamlRoot is not XamlRoot xamlRoot)
+                return ContentDialogResult.None;
+
+            dialog.XamlRoot = xamlRoot;
 
             _openDialogs.TryPeek(out OpenDialog? parent);
             OpenDialog openDialog = new(dialog);
@@ -121,6 +137,8 @@ namespace PersFinanceManager.UI.Dialogs
 
                 if (parent is not null)
                     await parent.ResumeAsync();
+
+                openDialog.SetClosed();
             }
         }
     }
