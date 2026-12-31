@@ -71,7 +71,7 @@
                         </MenuFlyoutItem.Icon>
                     </MenuFlyoutItem>
                     <MenuFlyoutSeparator />
-                    <MenuFlyoutItem x:Uid="VariableExpenseView/LinkItem" Command="{x:Bind ViewModel.LinkCommand, Mode=OneWay}">
+                    <MenuFlyoutItem x:Uid="VariableExpenseView/LinkItem" Command="{x:Bind ViewModel.LinkToStaticExpenseCommand, Mode=OneWay}">
                         <MenuFlyoutItem.Icon>
                             <FontIcon Glyph="&#xE71B;" />
                         </MenuFlyoutItem.Icon>
@@ -79,6 +79,11 @@
                     <MenuFlyoutItem x:Uid="VariableExpenseView/CreateStaticItem" Command="{x:Bind ViewModel.CreateStaticExpenseCommand, Mode=OneWay}">
                         <MenuFlyoutItem.Icon>
                             <FontIcon Glyph="&#xE710;" />
+                        </MenuFlyoutItem.Icon>
+                    </MenuFlyoutItem>
+                    <MenuFlyoutItem x:Uid="VariableExpenseView/LinkSavingItem" Command="{x:Bind ViewModel.LinkToSavingCommand, Mode=OneWay}">
+                        <MenuFlyoutItem.Icon>
+                            <FontIcon Glyph="&#xE71B;" />
                         </MenuFlyoutItem.Icon>
                     </MenuFlyoutItem>
                     <MenuFlyoutSeparator />

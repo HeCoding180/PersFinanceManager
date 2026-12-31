@@ -36,18 +36,29 @@ namespace PersFinanceManager.UI.ViewModels
             Budget budget = await BudgetStore.LoadAsync(DateOnly.FromDateTime(DateTime.Today));
             List<Saving> savings = await SavingStore.LoadAsync();
 
+            ILookup<Guid, SavingLink> links = (await PaymentLinkStore.LoadAsync<SavingLink>()).ToLookup(link => link.SavingId);
+            Dictionary<Guid, string> beneficiaries = (await VariableExpenseStore.LoadBeneficiariesAsync())
+                .ToDictionary(beneficiary => beneficiary.Id, beneficiary => beneficiary.Name);
+
             _budget = budget;
-            return savings.ConvertAll(saving => new SavingViewModel(saving, this, dialogs));
+            return savings.ConvertAll(
+                saving => new SavingViewModel(saving, CreateLinks(links[saving.Id], beneficiaries), this, dialogs));
         }
 
         protected override Task SaveItemsAsync(params RecurringItemViewModel[] items)
             => SavingStore.SaveAsync([.. items.Cast<SavingViewModel>().Select(item => item.ToModel())]);
 
-        protected override Task DeleteItemAsync(Guid id) => SavingStore.DeleteAsync(id);
+        protected override async Task DeleteItemAsync(Guid id)
+        {
+            await SavingStore.DeleteAsync(id);
+            await UpdateBudgetAsync();
+        }
 
         protected override async Task<RecurringItemViewModel?> CreateItemAsync(int colorIndex, int sortOrder)
         {
-            SavingViewModel saving = new(new Saving { ColorIndex = colorIndex, SortOrder = sortOrder }, this, dialogs);
+            SavingViewModel saving = new(
+                new Saving { ColorIndex = colorIndex, SortOrder = sortOrder }, CreateLinks([], []), this, dialogs);
+
             return await dialogs.EditNewSavingAsync(saving) ? saving : null;
         }
 
@@ -55,6 +66,34 @@ namespace PersFinanceManager.UI.ViewModels
         {
             foreach (SavingViewModel saving in Items.Cast<SavingViewModel>())
                 saving.UpdateLeftover();
+        }
+
+        //   ---   Private Methods   ---
+
+        private PaymentLinksViewModel CreateLinks(IEnumerable<SavingLink> links, Dictionary<Guid, string> beneficiaries)
+            => new(
+                links,
+                beneficiaries,
+                id => RunDatabaseOperationAsync(async () =>
+                {
+                    await PaymentLinkStore.DeleteAsync<SavingLink>(id);
+                    await UpdateBudgetAsync();
+                }));
+
+        /// <summary>
+        /// Has to be called when payments are not linked anymore, as they count as variable expenses again.
+        /// </summary>
+        private async Task UpdateBudgetAsync()
+        {
+            int loadAttempt = LoadAttempt;
+            Budget budget = await BudgetStore.LoadAsync(DateOnly.FromDateTime(DateTime.Today));
+
+            // The page could have been closed in the meantime.
+            if (loadAttempt != LoadAttempt)
+                return;
+
+            _budget = budget;
+            OnTotalsUpdated();
         }
     }
 }

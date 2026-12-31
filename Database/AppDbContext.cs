@@ -27,6 +27,8 @@ namespace PersFinanceManager.Database
 
         public DbSet<StaticExpenseLink> StaticExpenseLinks => Set<StaticExpenseLink>();
 
+        public DbSet<SavingLink> SavingLinks => Set<SavingLink>();
+
         public DbSet<ExpenseCategory> ExpenseCategories => Set<ExpenseCategory>();
 
         public DbSet<Saving> Savings => Set<Saving>();
@@ -89,6 +91,20 @@ namespace PersFinanceManager.Database
                 entity.HasOne<StaticExpense>()
                     .WithMany()
                     .HasForeignKey(link => link.StaticExpenseId)
+                    .OnDelete(DeleteBehavior.Cascade);
+                entity.HasOne<Beneficiary>()
+                    .WithMany()
+                    .HasForeignKey(link => link.BeneficiaryId)
+                    .OnDelete(DeleteBehavior.Cascade);
+            });
+
+            modelBuilder.Entity<SavingLink>(entity =>
+            {
+                entity.Property(link => link.Id).ValueGeneratedNever();
+                entity.Property(link => link.MatchType).HasConversion<string>();
+                entity.HasOne<Saving>()
+                    .WithMany()
+                    .HasForeignKey(link => link.SavingId)
                     .OnDelete(DeleteBehavior.Cascade);
                 entity.HasOne<Beneficiary>()
                     .WithMany()

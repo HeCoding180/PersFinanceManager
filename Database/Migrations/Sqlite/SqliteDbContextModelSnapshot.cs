@@ -184,6 +184,34 @@ namespace PersFinanceManager.Database.Migrations.Sqlite
                     b.ToTable("Savings");
                 });
 
+            modelBuilder.Entity("PersFinanceManager.Models.SavingLink", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("TEXT");
+
+                    b.Property<Guid?>("BeneficiaryId")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("MatchType")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Pattern")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<Guid>("SavingId")
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("BeneficiaryId");
+
+                    b.HasIndex("SavingId");
+
+                    b.ToTable("SavingLinks");
+                });
+
             modelBuilder.Entity("PersFinanceManager.Models.StaticExpense", b =>
                 {
                     b.Property<Guid>("Id")
@@ -315,6 +343,20 @@ namespace PersFinanceManager.Database.Migrations.Sqlite
                     b.HasOne("PersFinanceManager.Models.IncomeStream", null)
                         .WithMany("Deductions")
                         .HasForeignKey("IncomeStreamId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("PersFinanceManager.Models.SavingLink", b =>
+                {
+                    b.HasOne("PersFinanceManager.Models.Beneficiary", null)
+                        .WithMany()
+                        .HasForeignKey("BeneficiaryId")
+                        .OnDelete(DeleteBehavior.Cascade);
+
+                    b.HasOne("PersFinanceManager.Models.Saving", null)
+                        .WithMany()
+                        .HasForeignKey("SavingId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
                 });

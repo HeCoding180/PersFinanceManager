@@ -23,10 +23,15 @@ namespace PersFinanceManager.UI.ViewModels
 
         private readonly SavingsViewModel _owner;
 
-        public SavingViewModel(Saving saving, SavingsViewModel owner, IDialogService dialogs)
+        /// <param name="saving">The displayed saving.</param>
+        /// <param name="links">The links to payments.</param>
+        /// <param name="owner">The list of savings.</param>
+        /// <param name="dialogs">Asks the user for input.</param>
+        public SavingViewModel(Saving saving, PaymentLinksViewModel links, SavingsViewModel owner, IDialogService dialogs)
             : base(saving, owner, dialogs)
         {
             _owner = owner;
+            Links = links;
 
             TypeIndex = (int)saving.Type;
             SavedAmount = (double)saving.SavedAmount;
@@ -120,6 +125,11 @@ namespace PersFinanceManager.UI.ViewModels
         /// Gets the saved amount over the selected time frame.
         /// </summary>
         public IReadOnlyList<SavingProgress> Progression => ToModel().GetProgression(PROGRESSION_STEP_COUNT);
+
+        /// <summary>
+        /// Gets the links to payments that are not displayed as variable expenses.
+        /// </summary>
+        public PaymentLinksViewModel Links { get; }
 
         //   ---   Public Methods   ---
 

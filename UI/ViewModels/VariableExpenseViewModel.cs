@@ -79,7 +79,10 @@ namespace PersFinanceManager.UI.ViewModels
         private Task SetBeneficiaryAsync() => owner.SetBeneficiaryAsync(this);
 
         [RelayCommand]
-        private Task LinkAsync() => owner.LinkAsync(this);
+        private Task LinkToStaticExpenseAsync() => owner.LinkAsync(this, LinkTargetType.StaticExpense);
+
+        [RelayCommand]
+        private Task LinkToSavingAsync() => owner.LinkAsync(this, LinkTargetType.Saving);
 
         [RelayCommand]
         private Task CreateStaticExpenseAsync() => owner.CreateStaticExpenseAsync(this);
