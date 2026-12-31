@@ -106,7 +106,7 @@
                 </GroupStyle.HeaderContainerStyle>
                 <GroupStyle.HeaderTemplate>
                     <DataTemplate x:DataType="viewmodels:VariableExpenseMonthViewModel">
-                        <controls:VariableExpenseMonthHeader ViewModel="{x:Bind}" />
+                        <controls:VariableExpenseMonthHeader FilterToggled="MonthHeader_FilterToggled" ViewModel="{x:Bind}" />
                     </DataTemplate>
                 </GroupStyle.HeaderTemplate>
             </GroupStyle>

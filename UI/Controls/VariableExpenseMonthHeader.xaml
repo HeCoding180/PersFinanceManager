@@ -58,13 +58,15 @@
 
             <TextBlock
                 VerticalAlignment="Center"
+                Style="{StaticResource BodyTextBlockStyle}"
                 Text="{x:Bind ViewModel.FilterDescription, Mode=OneWay}"
-                TextTrimming="CharacterEllipsis" />
+                TextTrimming="CharacterEllipsis"
+                TextWrapping="NoWrap" />
 
             <Button
                 x:Uid="VariableExpenseMonthHeader/ClearFilterButton"
                 Grid.Column="1"
-                Command="{x:Bind ViewModel.ClearFilterCommand, Mode=OneWay}" />
+                Click="ClearFilterButton_Click" />
         </Grid>
 
         <TextBlock

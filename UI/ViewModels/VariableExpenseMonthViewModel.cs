@@ -143,9 +143,6 @@ namespace PersFinanceManager.UI.ViewModels
         //   ---   Commands   ---
 
         [RelayCommand]
-        private void ClearFilter() => UpdateFilter(Guid.Empty);
-
-        [RelayCommand]
         private Task DeleteAsync() => owner.DeleteMonthAsync(this);
     }
 }
