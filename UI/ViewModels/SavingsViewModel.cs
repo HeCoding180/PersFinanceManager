@@ -48,7 +48,11 @@ namespace PersFinanceManager.UI.ViewModels
         protected override Task SaveItemsAsync(params RecurringItemViewModel[] items)
             => SavingStore.SaveAsync([.. items.Cast<SavingViewModel>().Select(item => item.ToModel())]);
 
-        protected override Task DeleteItemAsync(Guid id) => SavingStore.DeleteAsync(id);
+        protected override async Task DeleteItemAsync(Guid id)
+        {
+            await SavingStore.DeleteAsync(id);
+            await UpdateBudgetAsync();
+        }
 
         protected override async Task<RecurringItemViewModel?> CreateItemAsync(int colorIndex, int sortOrder)
         {
@@ -70,6 +74,26 @@ namespace PersFinanceManager.UI.ViewModels
             => new(
                 links,
                 beneficiaries,
-                id => RunDatabaseOperationAsync(() => PaymentLinkStore.DeleteAsync<SavingLink>(id)));
+                id => RunDatabaseOperationAsync(async () =>
+                {
+                    await PaymentLinkStore.DeleteAsync<SavingLink>(id);
+                    await UpdateBudgetAsync();
+                }));
+
+        /// <summary>
+        /// Has to be called when payments are not linked anymore, as they count as variable expenses again.
+        /// </summary>
+        private async Task UpdateBudgetAsync()
+        {
+            int loadAttempt = LoadAttempt;
+            Budget budget = await BudgetStore.LoadAsync(DateOnly.FromDateTime(DateTime.Today));
+
+            // The page could have been closed in the meantime.
+            if (loadAttempt != LoadAttempt)
+                return;
+
+            _budget = budget;
+            OnTotalsUpdated();
+        }
     }
 }
