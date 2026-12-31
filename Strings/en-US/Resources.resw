@@ -973,7 +973,7 @@
     <value>Description</value>
   </data>
   <data name="VariableExpenseMonthHeader.FilterDescription" xml:space="preserve">
-    <value>Only showing {0}: {1} of {2}</value>
+    <value>Only showing {1} of {2}: {0}</value>
   </data>
   <data name="VariableExpenseMonthHeader.LinkedPayments" xml:space="preserve">
     <value>Linked to static expenses or savings and not shown: {0} ({1})</value>
