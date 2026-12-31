@@ -75,6 +75,9 @@ namespace PersFinanceManager.Database.Migrations.PostgreSql
                     b.Property<int>("ColorIndex")
                         .HasColumnType("integer");
 
+                    b.Property<int>("Icon")
+                        .HasColumnType("integer");
+
                     b.Property<string>("Name")
                         .IsRequired()
                         .HasColumnType("text");
