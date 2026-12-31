@@ -39,17 +39,24 @@ namespace PersFinanceManager.Database
                     links);
                 List<Saving> savings = await context.Savings.AsNoTracking().ToListAsync();
 
+                List<CountedExpense> countedExpenses = [.. variableExpenses
+                    .Where(expense => !classifier.IsLinked(expense))
+                    .Select(expense => (Expense: expense, Beneficiary: classifier.GetBeneficiary(expense)))
+                    .Select(item => new CountedExpense(
+                        item.Beneficiary,
+                        item.Expense.GetEffectiveCategoryId(item.Beneficiary),
+                        item.Expense.Date,
+                        item.Expense.Amount))];
+
                 return new BudgetDetails
                 {
                     IncomeStreams = incomes,
                     StaticExpenses = staticExpenses,
                     Savings = savings,
-                    YearlyVariableExpenses = TimeUnitExtensions.MONTHS_PER_YEAR * VariableExpenseAverage.GetMonthlyAmount(
-                        variableExpenses
-                            .Where(expense => !classifier.IsLinked(expense))
-                            .Select(expense => (expense.Date, expense.Amount))
-                            .ToList(),
-                        today)
+                    VariableExpenses = countedExpenses,
+                    VariableMonths = VariableExpenseAverage.SelectMonths(
+                        countedExpenses.Select(expense => VariableExpenseAverage.GetMonth(expense.Date)), today),
+                    Categories = await context.ExpenseCategories.AsNoTracking().ToListAsync()
                 };
             });
     }
