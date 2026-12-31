@@ -222,6 +222,34 @@ namespace PersFinanceManager.Database.Migrations.Sqlite
                     b.ToTable("StaticExpenses");
                 });
 
+            modelBuilder.Entity("PersFinanceManager.Models.StaticExpenseLink", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("TEXT");
+
+                    b.Property<Guid?>("BeneficiaryId")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("MatchType")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Pattern")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<Guid>("StaticExpenseId")
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("BeneficiaryId");
+
+                    b.HasIndex("StaticExpenseId");
+
+                    b.ToTable("StaticExpenseLinks");
+                });
+
             modelBuilder.Entity("PersFinanceManager.Models.VariableExpense", b =>
                 {
                     b.Property<Guid>("Id")
@@ -292,6 +320,20 @@ namespace PersFinanceManager.Database.Migrations.Sqlite
                         .WithMany()
                         .HasForeignKey("CategoryId")
                         .OnDelete(DeleteBehavior.SetNull);
+                });
+
+            modelBuilder.Entity("PersFinanceManager.Models.StaticExpenseLink", b =>
+                {
+                    b.HasOne("PersFinanceManager.Models.Beneficiary", null)
+                        .WithMany()
+                        .HasForeignKey("BeneficiaryId")
+                        .OnDelete(DeleteBehavior.Cascade);
+
+                    b.HasOne("PersFinanceManager.Models.StaticExpense", null)
+                        .WithMany()
+                        .HasForeignKey("StaticExpenseId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
                 });
 
             modelBuilder.Entity("PersFinanceManager.Models.VariableExpense", b =>

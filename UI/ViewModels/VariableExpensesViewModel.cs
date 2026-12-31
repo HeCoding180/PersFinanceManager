@@ -13,11 +13,19 @@ namespace PersFinanceManager.UI.ViewModels
     /// <summary>
     /// View model of the variable expenses. Every change is saved immediately.
     /// </summary>
-    public sealed partial class VariableExpensesViewModel(IDialogService dialogs) : DatabaseViewModel
+    public sealed partial class VariableExpensesViewModel(
+        StaticExpensesViewModel staticExpenses, IDialogService dialogs) : DatabaseViewModel
     {
         private readonly Dictionary<Guid, Beneficiary> _beneficiaries = [];
         private readonly List<BeneficiaryRule> _rules = [];
-        private ExpenseClassifier _classifier = new([], []);
+        private readonly List<StaticExpenseLink> _links = [];
+
+        /// <summary>
+        /// The payments that are not displayed, as they belong to static expenses.
+        /// </summary>
+        private readonly List<VariableExpense> _linkedExpenses = [];
+
+        private ExpenseClassifier _classifier = new([], [], []);
         private List<ExpenseCategory> _categories = [];
         private ExpenseCategoryOptions _categoryOptions = new([]);
 
@@ -66,6 +74,8 @@ namespace PersFinanceManager.UI.ViewModels
         /// </summary>
         public async Task EditCategoryAsync(VariableExpenseViewModel item)
         {
+            await dialogs.WaitForClosingAsync();
+
             int loadAttempt = LoadAttempt;
             Beneficiary? beneficiary = _classifier.GetBeneficiary(item.Expense);
 
@@ -107,6 +117,8 @@ namespace PersFinanceManager.UI.ViewModels
         /// </summary>
         public async Task SetBeneficiaryAsync(VariableExpenseViewModel item)
         {
+            await dialogs.WaitForClosingAsync();
+
             int loadAttempt = LoadAttempt;
             string text = _classifier.GetText(item.Expense);
             BeneficiaryRule? currentRule = _classifier.GetRule(text);
@@ -119,7 +131,7 @@ namespace PersFinanceManager.UI.ViewModels
             DescriptionFilterViewModel filter = new(DescriptionMatchType.Exact, text, (matchType, pattern) =>
             {
                 BeneficiaryRule rule = new() { MatchType = matchType, Pattern = pattern };
-                ExpenseClassifier classifier = new([], remainingRules.Append(rule));
+                ExpenseClassifier classifier = new([], remainingRules.Append(rule), []);
                 return texts.Count(other => classifier.GetRule(other) == rule);
             });
 
@@ -153,6 +165,48 @@ namespace PersFinanceManager.UI.ViewModels
             await RunDatabaseOperationAsync(() => BeneficiaryRuleStore.AddAsync(newRule, newBeneficiary, replacedRule));
         }
 
+        /// <summary>
+        /// Lets the user link an expense and similar ones to a static expense.
+        /// </summary>
+        public async Task LinkAsync(VariableExpenseViewModel item)
+        {
+            await dialogs.WaitForClosingAsync();
+
+            int loadAttempt = LoadAttempt;
+            await RunDatabaseOperationAsync(() => LinkAsync(item, staticExpenseId: null, loadAttempt));
+        }
+
+        /// <summary>
+        /// Lets the user create a static expense from a variable one and link both afterwards.
+        /// </summary>
+        public async Task CreateStaticExpenseAsync(VariableExpenseViewModel item)
+        {
+            await dialogs.WaitForClosingAsync();
+
+            int loadAttempt = LoadAttempt;
+
+            await RunDatabaseOperationAsync(async () =>
+            {
+                StaticExpense? created = await staticExpenses.CreateAsync(new StaticExpense
+                {
+                    Name = item.Beneficiary,
+                    Amount = item.Expense.Amount,
+                    PeriodUnit = TimeUnit.Month,
+                    CategoryId = item.Expense.GetEffectiveCategoryId(_classifier.GetBeneficiary(item.Expense))
+                });
+
+                if (loadAttempt != LoadAttempt)
+                    return;
+
+                // The user can also add categories in the dialog of the static expense, even if it is canceled afterwards.
+                SetCategories(await ExpenseCategoryStore.LoadAsync());
+                Refresh();
+
+                if (created is not null)
+                    await LinkAsync(item, created.Id, loadAttempt);
+            });
+        }
+
         public async Task DeleteAsync(VariableExpenseViewModel item)
         {
             string name = item.Beneficiary.Length > 0 ? item.Beneficiary : item.Description;
@@ -176,6 +230,8 @@ namespace PersFinanceManager.UI.ViewModels
         {
             if (!await dialogs.ConfirmDeleteExpenseMonthAsync(month.Title) || !Months.Remove(month))
                 return;
+
+            _linkedExpenses.RemoveAll(expense => VariableExpenseAverage.GetMonth(expense.Date) == month.Month);
 
             Refresh();
             await RunDatabaseOperationAsync(() => VariableExpenseStore.DeleteMonthAsync(month.Month));
@@ -219,6 +275,8 @@ namespace PersFinanceManager.UI.ViewModels
             Months.Clear();
             _beneficiaries.Clear();
             _rules.Clear();
+            _links.Clear();
+            _linkedExpenses.Clear();
             Refresh();
         }
 
@@ -227,21 +285,24 @@ namespace PersFinanceManager.UI.ViewModels
             List<ExpenseCategory> categories = await ExpenseCategoryStore.LoadAsync();
             List<Beneficiary> beneficiaries = await VariableExpenseStore.LoadBeneficiariesAsync();
             List<BeneficiaryRule> rules = await BeneficiaryRuleStore.LoadAsync();
+            List<StaticExpenseLink> links = await StaticExpenseLinkStore.LoadAsync();
             List<VariableExpense> expenses = await VariableExpenseStore.LoadAsync();
 
             return () =>
             {
-                _categories = categories;
-                _categoryOptions = new ExpenseCategoryOptions(categories);
+                SetCategories(categories);
 
                 foreach (Beneficiary beneficiary in beneficiaries)
                     _beneficiaries.Add(beneficiary.Id, beneficiary);
 
                 _rules.AddRange(rules);
+                _links.AddRange(links);
                 UpdateClassifier();
+                _linkedExpenses.AddRange(expenses.Where(_classifier.IsStatic));
 
-                foreach (IGrouping<DateOnly, VariableExpense> group in expenses.GroupBy(
-                    expense => VariableExpenseAverage.GetMonth(expense.Date)))
+                foreach (IGrouping<DateOnly, VariableExpense> group in expenses
+                    .Except(_linkedExpenses)
+                    .GroupBy(expense => VariableExpenseAverage.GetMonth(expense.Date)))
                 {
                     VariableExpenseMonthViewModel month = new(group.Key, this);
 
@@ -272,7 +333,74 @@ namespace PersFinanceManager.UI.ViewModels
                 CategoryId = categoryId
             };
 
-        private IEnumerable<VariableExpense> GetExpenses() => Months.SelectMany(month => month).Select(item => item.Expense);
+        /// <summary>
+        /// Gets all imported expenses, including the ones that belong to static expenses.
+        /// </summary>
+        private IEnumerable<VariableExpense> GetExpenses()
+            => Months.SelectMany(month => month).Select(item => item.Expense).Concat(_linkedExpenses);
+
+        private async Task LinkAsync(VariableExpenseViewModel item, Guid? staticExpenseId, int loadAttempt)
+        {
+            Beneficiary? beneficiary = _classifier.GetBeneficiary(item.Expense);
+            List<string> texts = [.. GetExpenses().Select(_classifier.GetText)];
+
+            DescriptionFilterViewModel filter = new(
+                DescriptionMatchType.Exact,
+                _classifier.GetText(item.Expense),
+                (matchType, pattern) => texts.Count(new StaticExpenseLink { MatchType = matchType, Pattern = pattern }.IsMatch));
+
+            LinkAssignmentViewModel assignment = new(
+                await StaticExpenseStore.LoadAsync(), staticExpenseId, beneficiary?.Name, filter);
+
+            // The database could have been changed while the dialog was open.
+            if (!await dialogs.AssignLinkAsync(assignment)
+                || loadAttempt != LoadAttempt
+                || assignment.StaticExpenseId is not Guid selectedId)
+            {
+                return;
+            }
+
+            StaticExpenseLink link = assignment.IsForBeneficiary
+                ? new StaticExpenseLink { StaticExpenseId = selectedId, BeneficiaryId = beneficiary?.Id }
+                : new StaticExpenseLink
+                {
+                    StaticExpenseId = selectedId,
+                    MatchType = filter.MatchType,
+                    Pattern = filter.TrimmedPattern
+                };
+
+            await StaticExpenseLinkStore.AddAsync(link);
+
+            if (loadAttempt != LoadAttempt)
+                return;
+
+            _links.Add(link);
+            Refresh();
+        }
+
+        private void SetCategories(List<ExpenseCategory> categories)
+        {
+            _categories = categories;
+            _categoryOptions = new ExpenseCategoryOptions(categories);
+        }
+
+        /// <summary>
+        /// Stops displaying the expenses that belong to static expenses.
+        /// </summary>
+        private void RemoveLinkedExpenses()
+        {
+            foreach (VariableExpenseMonthViewModel month in Months.ToList())
+            {
+                foreach (VariableExpenseViewModel item in month.Where(item => _classifier.IsStatic(item.Expense)).ToList())
+                {
+                    month.Remove(item);
+                    _linkedExpenses.Add(item.Expense);
+                }
+
+                if (month.Count == 0)
+                    Months.Remove(month);
+            }
+        }
 
         private ImportedExpense ToImportedExpense(VariableExpense expense)
             => new(
@@ -344,6 +472,7 @@ namespace PersFinanceManager.UI.ViewModels
         private void Refresh()
         {
             UpdateClassifier();
+            RemoveLinkedExpenses();
 
             foreach (VariableExpenseMonthViewModel month in Months)
                 UpdateMonth(month);
@@ -355,7 +484,7 @@ namespace PersFinanceManager.UI.ViewModels
             ImportCommand.NotifyCanExecuteChanged();
         }
 
-        private void UpdateClassifier() => _classifier = new ExpenseClassifier(_beneficiaries.Values, _rules);
+        private void UpdateClassifier() => _classifier = new ExpenseClassifier(_beneficiaries.Values, _rules, _links);
 
         private void UpdateMonth(VariableExpenseMonthViewModel month)
         {
@@ -368,7 +497,9 @@ namespace PersFinanceManager.UI.ViewModels
                 item.UpdateCategory(_categoryOptions.Items[_categoryOptions.GetIndex(categoryId)]);
             }
 
-            month.UpdateTotals(CreateBreakdown(month.Select(item => item.Expense), monthCount: 1));
+            month.UpdateTotals(
+                CreateBreakdown(month.Select(item => item.Expense), monthCount: 1),
+                _linkedExpenses.FindAll(expense => VariableExpenseAverage.GetMonth(expense.Date) == month.Month));
         }
 
         private void UpdateAverage()

@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentDialog
+    x:Class="PersFinanceManager.UI.Dialogs.LinkAssignmentDialog"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:PersFinanceManager.UI.Controls"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    x:Uid="LinkAssignmentDialog/Dialog"
+    IsPrimaryButtonEnabled="{x:Bind ViewModel.CanSave, Mode=OneWay}"
+    Style="{StaticResource DefaultContentDialogStyle}"
+    mc:Ignorable="d">
+
+    <StackPanel Width="480" Spacing="12">
+        <TextBlock
+            x:Uid="LinkAssignmentDialog/DescriptionText"
+            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+            TextWrapping="Wrap" />
+
+        <ComboBox
+            x:Uid="LinkAssignmentDialog/ExpenseBox"
+            HorizontalAlignment="Stretch"
+            ItemsSource="{x:Bind ViewModel.Expenses}"
+            SelectedIndex="{x:Bind ViewModel.ExpenseIndex, Mode=TwoWay}" />
+
+        <TextBlock
+            x:Uid="LinkAssignmentDialog/NoExpensesText"
+            TextWrapping="Wrap"
+            Visibility="{x:Bind ViewModel.HasNoExpenses}" />
+
+        <StackPanel Visibility="{x:Bind ViewModel.HasBeneficiary}">
+            <RadioButton IsChecked="{x:Bind ViewModel.IsForBeneficiary, Mode=TwoWay}">
+                <TextBlock Text="{x:Bind ViewModel.BeneficiaryText}" TextWrapping="Wrap" />
+            </RadioButton>
+            <RadioButton x:Uid="LinkAssignmentDialog/DescriptionScopeButton" IsChecked="{x:Bind ViewModel.IsForDescription}" />
+        </StackPanel>
+
+        <controls:DescriptionFilterEditor ViewModel="{x:Bind ViewModel.Filter}" Visibility="{x:Bind ViewModel.IsForDescription, Mode=OneWay}" />
+    </StackPanel>
+</ContentDialog>

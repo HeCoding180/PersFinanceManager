@@ -37,6 +37,7 @@ Everything else, such as groceries. Export a CSV file from your bank, select **I
 - **Received money:** Only expenses are imported, so incomes and refunds are ignored.
 - **Beneficiary:** Many files only contain a description. Select **...** > **Set beneficiary** to name the beneficiary of all expenses with the same or a similar description, including the ones you import later.
 - **Category:** Click the dot next to an expense. The category can be used for all expenses of the beneficiary or only for this one. Select **No category** to clear it.
+- **Payments for static expenses:** Select **...** > **Link to static expense**, so they are hidden and not counted twice. To create the static expense at the same time, select **Create static expense**. Links are listed and removed in the card of the static expense.
 - **Average:** The current month is only included if there is no other one.
 
 To rename, recolor, reorder or delete categories, open **Settings** > **Expenses**.

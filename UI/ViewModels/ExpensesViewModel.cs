@@ -6,15 +6,21 @@ namespace PersFinanceManager.UI.ViewModels
     /// <summary>
     /// View model of the expenses page. Only the data of the selected section is kept up to date.
     /// </summary>
-    public sealed partial class ExpensesViewModel(IDialogService dialogs) : ObservableObject
+    public sealed partial class ExpensesViewModel : ObservableObject
     {
         private bool _isActive;
 
+        public ExpensesViewModel(IDialogService dialogs)
+        {
+            StaticExpenses = new StaticExpensesViewModel(dialogs);
+            VariableExpenses = new VariableExpensesViewModel(StaticExpenses, dialogs);
+        }
+
         //   ---   Properties   ---
 
-        public StaticExpensesViewModel StaticExpenses { get; } = new(dialogs);
+        public StaticExpensesViewModel StaticExpenses { get; }
 
-        public VariableExpensesViewModel VariableExpenses { get; } = new(dialogs);
+        public VariableExpensesViewModel VariableExpenses { get; }
 
         [ObservableProperty]
         [NotifyPropertyChangedFor(nameof(IsStaticSelected))]

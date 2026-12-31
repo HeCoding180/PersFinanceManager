@@ -13,22 +13,33 @@ namespace PersFinanceManager.UI.ViewModels
     public sealed partial class StaticExpenseViewModel : RecurringItemViewModel
     {
         private readonly StaticExpensesViewModel _owner;
-        private readonly ExpenseCategoryOptions _categories;
 
         /// <summary>
         /// The displayed color depends on the size of the expense, so it is not saved.
         /// </summary>
         private readonly int _savedColorIndex;
 
+        /// <param name="expense">The displayed expense.</param>
+        /// <param name="categories">The categories to choose from.</param>
+        /// <param name="links">The links to payments with the names of their beneficiaries.</param>
+        /// <param name="owner">The list of static expenses.</param>
+        /// <param name="dialogs">Asks the user for input.</param>
         public StaticExpenseViewModel(
-            StaticExpense expense, ExpenseCategoryOptions categories, StaticExpensesViewModel owner, IDialogService dialogs)
+            StaticExpense expense,
+            ExpenseCategoryOptions categories,
+            IEnumerable<(StaticExpenseLink Link, string? Beneficiary)> links,
+            StaticExpensesViewModel owner,
+            IDialogService dialogs)
             : base(expense, owner, dialogs)
         {
             _owner = owner;
-            _categories = categories;
+            Categories = categories;
             _savedColorIndex = expense.ColorIndex;
 
             CategoryIndex = categories.GetIndex(expense.CategoryId);
+
+            foreach ((StaticExpenseLink link, string? beneficiary) in links)
+                Links.Add(new StaticExpenseLinkViewModel(link, beneficiary, this));
 
             // Noon exists on every day, unlike midnight when the daylight saving time starts.
             if (expense.DueDate is DateOnly dueDate)
@@ -47,7 +58,7 @@ namespace PersFinanceManager.UI.ViewModels
         /// <summary>
         /// Gets the categories to choose from. The first one stands for no category.
         /// </summary>
-        public ObservableCollection<ExpenseCategoryOption> Categories => _categories.Items;
+        public ExpenseCategoryOptions Categories { get; }
 
         /// <summary>
         /// Gets or sets the selected entry of <see cref="Categories"/>.
@@ -72,7 +83,21 @@ namespace PersFinanceManager.UI.ViewModels
                 ? string.Format(ResourceManager.GetString("StaticExpenseEditor/NextDue"), date.ToString("d"))
                 : "";
 
+        /// <summary>
+        /// Gets the links to payments that are not displayed as variable expenses.
+        /// </summary>
+        public ObservableCollection<StaticExpenseLinkViewModel> Links { get; } = [];
+
+        public bool HasLinks => Links.Count > 0;
+
         //   ---   Public Methods   ---
+
+        public async Task DeleteLinkAsync(StaticExpenseLinkViewModel link)
+        {
+            Links.Remove(link);
+            OnPropertyChanged(nameof(HasLinks));
+            await _owner.DeleteLinkAsync(link.Id);
+        }
 
         public override StaticExpense ToModel()
             => new()
@@ -84,7 +109,7 @@ namespace PersFinanceManager.UI.ViewModels
                 PeriodUnit = SelectedPeriodUnit,
                 ColorIndex = _savedColorIndex,
                 SortOrder = SortOrder,
-                CategoryId = _categories.GetId(CategoryIndex),
+                CategoryId = Categories.GetId(CategoryIndex),
                 DueDate = DueDate is DateTimeOffset dueDate ? DateOnly.FromDateTime(dueDate.DateTime) : null
             };
 
@@ -93,8 +118,8 @@ namespace PersFinanceManager.UI.ViewModels
         [RelayCommand]
         private async Task AddCategoryAsync()
         {
-            if (await _owner.CreateCategoryAsync(_categories) is ExpenseCategory category)
-                CategoryIndex = _categories.GetIndex(category.Id);
+            if (await _owner.CreateCategoryAsync(Categories) is ExpenseCategory category)
+                CategoryIndex = Categories.GetIndex(category.Id);
         }
 
         [RelayCommand]

@@ -5,12 +5,15 @@ namespace PersFinanceManager.Models
     /// </summary>
     /// <param name="beneficiaries">All beneficiaries.</param>
     /// <param name="rules">The rules that assign beneficiaries to descriptions.</param>
-    public sealed class ExpenseClassifier(IEnumerable<Beneficiary> beneficiaries, IEnumerable<BeneficiaryRule> rules)
+    /// <param name="links">The links to the static expenses.</param>
+    public sealed class ExpenseClassifier(
+        IEnumerable<Beneficiary> beneficiaries, IEnumerable<BeneficiaryRule> rules, IEnumerable<StaticExpenseLink> links)
     {
         private readonly Dictionary<Guid, Beneficiary> _beneficiaries
             = beneficiaries.ToDictionary(beneficiary => beneficiary.Id);
 
         private readonly List<BeneficiaryRule> _rules = [.. DescriptionFilter.OrderByPrecedence(rules)];
+        private readonly List<StaticExpenseLink> _links = [.. links];
 
         /// <summary>
         /// Gets the beneficiary of an expense. The rules take precedence over the beneficiary that was imported.
@@ -28,7 +31,21 @@ namespace PersFinanceManager.Models
             => expense.BeneficiaryId is Guid id ? _beneficiaries.GetValueOrDefault(id) : null;
 
         /// <summary>
-        /// Gets the text the rules are applied to. This is the imported beneficiary if there is no description.
+        /// Gets whether an expense is a payment for a static expense, so it must not be counted a second time.
+        /// </summary>
+        public bool IsStatic(VariableExpense expense)
+        {
+            if (_links.Count == 0)
+                return false;
+
+            string text = GetText(expense);
+            Guid? beneficiaryId = GetBeneficiary(expense)?.Id;
+
+            return _links.Exists(link => link.BeneficiaryId is Guid id ? id == beneficiaryId : link.IsMatch(text));
+        }
+
+        /// <summary>
+        /// Gets the text the rules and links are applied to. This is the imported beneficiary if there is no description.
         /// </summary>
         public string GetText(VariableExpense expense)
             => expense.Description.Length > 0 ? expense.Description : GetImportedBeneficiary(expense)?.Name ?? "";

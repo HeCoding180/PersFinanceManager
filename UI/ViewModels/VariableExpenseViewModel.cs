@@ -79,6 +79,12 @@ namespace PersFinanceManager.UI.ViewModels
         private Task SetBeneficiaryAsync() => owner.SetBeneficiaryAsync(this);
 
         [RelayCommand]
+        private Task LinkAsync() => owner.LinkAsync(this);
+
+        [RelayCommand]
+        private Task CreateStaticExpenseAsync() => owner.CreateStaticExpenseAsync(this);
+
+        [RelayCommand]
         private Task DeleteAsync() => owner.DeleteAsync(this);
     }
 }

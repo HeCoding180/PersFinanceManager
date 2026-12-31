@@ -7,7 +7,7 @@ namespace PersFinanceManager.UI.ViewModels
     /// <summary>
     /// The expense categories the user can choose from. The first entry stands for no category.
     /// </summary>
-    public sealed class ExpenseCategoryOptions
+    public sealed partial class ExpenseCategoryOptions
     {
         private int _nextSortOrder;
 

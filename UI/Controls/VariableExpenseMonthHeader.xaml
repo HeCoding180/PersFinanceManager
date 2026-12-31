@@ -46,6 +46,12 @@
 
         <controls:BreakdownBar x:Uid="VariableExpenseMonthHeader/BreakdownBar" Items="{x:Bind ViewModel.Breakdown, Mode=OneWay}" />
 
+        <TextBlock
+            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+            Style="{StaticResource BodyTextBlockStyle}"
+            Text="{x:Bind ViewModel.LinkedPayments, Mode=OneWay}"
+            Visibility="{x:Bind ViewModel.HasLinkedPayments, Mode=OneWay, FallbackValue=Collapsed}" />
+
         <!-- The columns have to match the ones in VariableExpenseView -->
         <Grid ColumnSpacing="12">
             <Grid.Resources>

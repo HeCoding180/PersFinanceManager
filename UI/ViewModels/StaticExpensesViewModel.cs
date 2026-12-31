@@ -39,6 +39,34 @@ namespace PersFinanceManager.UI.ViewModels
             return category;
         }
 
+        /// <summary>
+        /// Lets the user create a static expense while another section is displayed.
+        /// </summary>
+        /// <param name="template">The initial values. Its position is not used.</param>
+        /// <returns>The saved expense, or <see langword="null"/> if the user canceled.</returns>
+        public async Task<StaticExpense?> CreateAsync(StaticExpense template)
+        {
+            _categories = new ExpenseCategoryOptions(await ExpenseCategoryStore.LoadAsync());
+            List<StaticExpense> existing = await StaticExpenseStore.LoadAsync();
+
+            StaticExpenseViewModel expense = new(template, _categories, [], this, dialogs)
+            {
+                SortOrder = existing.Count == 0 ? 0 : existing[^1].SortOrder + 1
+            };
+
+            if (!await dialogs.EditNewStaticExpenseAsync(expense))
+                return null;
+
+            StaticExpense created = expense.ToModel();
+            await StaticExpenseStore.SaveAsync(created);
+            return created;
+        }
+
+        /// <summary>
+        /// Deletes the link between payments and a static expense.
+        /// </summary>
+        public Task DeleteLinkAsync(Guid id) => RunDatabaseOperationAsync(() => StaticExpenseLinkStore.DeleteAsync(id));
+
         //   ---   Protected Methods   ---
 
         protected override async Task<IReadOnlyList<RecurringItemViewModel>> LoadItemsAsync()
@@ -46,8 +74,17 @@ namespace PersFinanceManager.UI.ViewModels
             ExpenseCategoryOptions categories = new(await ExpenseCategoryStore.LoadAsync());
             List<StaticExpense> expenses = await StaticExpenseStore.LoadAsync();
 
+            ILookup<Guid, StaticExpenseLink> links = (await StaticExpenseLinkStore.LoadAsync()).ToLookup(link => link.StaticExpenseId);
+            Dictionary<Guid, string> beneficiaries = (await VariableExpenseStore.LoadBeneficiariesAsync())
+                .ToDictionary(beneficiary => beneficiary.Id, beneficiary => beneficiary.Name);
+
             _categories = categories;
-            return expenses.ConvertAll(expense => new StaticExpenseViewModel(expense, categories, this, dialogs));
+            return expenses.ConvertAll(expense => new StaticExpenseViewModel(
+                expense,
+                categories,
+                links[expense.Id].Select(link => (link, link.BeneficiaryId is Guid id ? beneficiaries.GetValueOrDefault(id) : null)),
+                this,
+                dialogs));
         }
 
         protected override Task SaveItemsAsync(params RecurringItemViewModel[] items)
@@ -58,7 +95,7 @@ namespace PersFinanceManager.UI.ViewModels
         protected override async Task<RecurringItemViewModel?> CreateItemAsync(int colorIndex, int sortOrder)
         {
             StaticExpenseViewModel expense = new(
-                new StaticExpense { ColorIndex = colorIndex, SortOrder = sortOrder }, _categories, this, dialogs);
+                new StaticExpense { ColorIndex = colorIndex, SortOrder = sortOrder }, _categories, [], this, dialogs);
 
             return await dialogs.EditNewStaticExpenseAsync(expense) ? expense : null;
         }
