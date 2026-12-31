@@ -12,14 +12,13 @@ namespace PersFinanceManager.UI.ViewModels
     /// </summary>
     public sealed partial class SavingViewModel : RecurringItemViewModel
     {
+        /// <summary>
+        /// Number of steps the progression is split into.
+        /// </summary>
+        public const int PROGRESSION_STEP_COUNT = 5;
+
         private const int PROJECTION_YEARS_STEP = 5;
         private const int MAXIMUM_PROJECTION_YEARS = 50;
-        private const int PROGRESSION_STEP_COUNT = 5;
-
-        /// <summary>
-        /// Targets that take longer are not displayed with a date.
-        /// </summary>
-        private const int MAXIMUM_TARGET_YEARS = 100;
 
         private readonly SavingsViewModel _owner;
 
@@ -98,28 +97,7 @@ namespace PersFinanceManager.UI.ViewModels
         /// <summary>
         /// Gets how long it takes to reach the target.
         /// </summary>
-        public string TargetText
-        {
-            get
-            {
-                Saving saving = ToModel();
-
-                if (saving.TargetAmount <= 0)
-                    return GetString("TargetMissing");
-
-                if (saving.SavedAmount >= saving.TargetAmount)
-                    return GetString("TargetReached");
-
-                if (saving.Amount <= 0)
-                    return GetString("AmountMissing");
-
-                DateOnly today = DateOnly.FromDateTime(DateTime.Today);
-
-                return saving.GetTargetDate(today, MAXIMUM_TARGET_YEARS) is DateOnly date
-                    ? $"{DateSpanFormatter.Format(DateSpan.Between(today, date))} ({date:d})"
-                    : string.Format(GetString("TargetTooFar"), DateSpanFormatter.FormatYears(MAXIMUM_TARGET_YEARS));
-            }
-        }
+        public string TargetText => SavingTargetFormatter.Format(ToModel());
 
         /// <summary>
         /// Gets the saved amount over the selected time frame.
