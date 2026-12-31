@@ -29,6 +29,18 @@ namespace PersFinanceManager.UI.ViewModels
         private List<ExpenseCategory> _categories = [];
         private ExpenseCategoryOptions _categoryOptions = new([]);
 
+        //   ---   Events   ---
+
+        /// <summary>
+        /// Raised before a month displays the expenses of another category, or all of them again.
+        /// </summary>
+        public event EventHandler<VariableExpenseMonthViewModel>? FilterChanging;
+
+        /// <summary>
+        /// Raised after a month displays the expenses of another category, or all of them again.
+        /// </summary>
+        public event EventHandler<VariableExpenseMonthViewModel>? FilterChanged;
+
         //   ---   Properties   ---
 
         /// <summary>
@@ -68,6 +80,10 @@ namespace PersFinanceManager.UI.ViewModels
             => AverageBreakdown.Select(item => new CategoryAmountViewModel(item)).ToList();
 
         //   ---   Public Methods   ---
+
+        public void OnFilterChanging(VariableExpenseMonthViewModel month) => FilterChanging?.Invoke(this, month);
+
+        public void OnFilterChanged(VariableExpenseMonthViewModel month) => FilterChanged?.Invoke(this, month);
 
         /// <summary>
         /// Lets the user change or clear the category of an expense or its beneficiary.

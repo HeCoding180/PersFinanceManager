@@ -15,9 +15,20 @@ namespace PersFinanceManager.UI.Controls
             nameof(ViewModel), typeof(VariableExpensesViewModel), typeof(VariableExpensesView),
             new PropertyMetadata(null, (sender, _) => ((VariableExpensesView)sender).UpdateSource()));
 
+        private VariableExpensesViewModel? _observed;
+        private ScrollViewer? _scrollViewer;
+
+        /// <summary>
+        /// Position of the month header before its filter changes, or <see langword="null"/> if it is not visible.
+        /// </summary>
+        private double? _headerPosition;
+
         public VariableExpensesView()
         {
             InitializeComponent();
+
+            Loaded += (_, _) => Observe(ViewModel);
+            Unloaded += (_, _) => Observe(null);
         }
 
         public VariableExpensesViewModel? ViewModel
@@ -26,22 +37,46 @@ namespace PersFinanceManager.UI.Controls
             set => SetValue(ViewModelProperty, value);
         }
 
-        private void UpdateSource() => MonthsSource.Source = ViewModel?.Months;
-
-        private void MonthHeader_FilterToggled(object? sender, Guid id)
+        private void UpdateSource()
         {
-            if (sender is not VariableExpenseMonthHeader { ViewModel: VariableExpenseMonthViewModel month })
-                return;
+            MonthsSource.Source = ViewModel?.Months;
 
-            if (FindScrollViewer(ExpensesList) is not ScrollViewer scrollViewer || FindHeader(month) is not UIElement header)
+            if (IsLoaded)
+                Observe(ViewModel);
+        }
+
+        /// <summary>
+        /// Only observes the view model while the view is displayed, as it would be kept in memory otherwise.
+        /// </summary>
+        private void Observe(VariableExpensesViewModel? viewModel)
+        {
+            if (_observed is not null)
             {
-                month.ToggleFilter(id);
-                return;
+                _observed.FilterChanging -= ViewModel_FilterChanging;
+                _observed.FilterChanged -= ViewModel_FilterChanged;
             }
 
-            double position = GetPosition(header, scrollViewer);
-            month.ToggleFilter(id);
-            RestorePosition(month, scrollViewer, position);
+            _observed = viewModel;
+
+            if (_observed is not null)
+            {
+                _observed.FilterChanging += ViewModel_FilterChanging;
+                _observed.FilterChanged += ViewModel_FilterChanged;
+            }
+        }
+
+        private void ViewModel_FilterChanging(object? sender, VariableExpenseMonthViewModel month)
+        {
+            _scrollViewer ??= FindScrollViewer(ExpensesList);
+            _headerPosition = _scrollViewer is not null && FindHeader(month) is UIElement header
+                ? GetPosition(header, _scrollViewer)
+                : null;
+        }
+
+        private void ViewModel_FilterChanged(object? sender, VariableExpenseMonthViewModel month)
+        {
+            if (_scrollViewer is not null && _headerPosition is double position)
+                RestorePosition(month, _scrollViewer, position);
         }
 
         /// <summary>
@@ -71,7 +106,7 @@ namespace PersFinanceManager.UI.Controls
         /// Gets the container of the header, or <see langword="null"/> if it is too far away to be created.
         /// </summary>
         private DependencyObject? FindHeader(VariableExpenseMonthViewModel month)
-            => ExpensesList.ContainerFromItem(month[0]) is DependencyObject row
+            => month.Count > 0 && ExpensesList.ContainerFromItem(month[0]) is DependencyObject row
                 ? ExpensesList.GroupHeaderContainerFromItemContainer(row)
                 : null;
 

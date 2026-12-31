@@ -66,7 +66,7 @@
             <Button
                 x:Uid="VariableExpenseMonthHeader/ClearFilterButton"
                 Grid.Column="1"
-                Click="ClearFilterButton_Click" />
+                Command="{x:Bind ViewModel.ClearFilterCommand, Mode=OneWay}" />
         </Grid>
 
         <TextBlock

@@ -100,7 +100,13 @@ namespace PersFinanceManager.UI.ViewModels
         {
             // All expenses are displayed again once the last one of the category is gone, for example as it was moved.
             BreakdownItem? part = Breakdown.FirstOrDefault(item => item.Id == id);
-            FilterId = part?.Id ?? Guid.Empty;
+            Guid filterId = part?.Id ?? Guid.Empty;
+            bool isChanged = filterId != FilterId;
+
+            if (isChanged)
+                owner.OnFilterChanging(this);
+
+            FilterId = filterId;
 
             List<VariableExpenseViewModel> displayed = part is null
                 ? Expenses
@@ -117,6 +123,9 @@ namespace PersFinanceManager.UI.ViewModels
             OnPropertyChanged(new PropertyChangedEventArgs(nameof(FilterId)));
             OnPropertyChanged(new PropertyChangedEventArgs(nameof(IsFiltered)));
             OnPropertyChanged(new PropertyChangedEventArgs(nameof(FilterDescription)));
+
+            if (isChanged)
+                owner.OnFilterChanged(this);
         }
 
         /// <summary>
@@ -141,6 +150,9 @@ namespace PersFinanceManager.UI.ViewModels
         }
 
         //   ---   Commands   ---
+
+        [RelayCommand]
+        private void ClearFilter() => UpdateFilter(Guid.Empty);
 
         [RelayCommand]
         private Task DeleteAsync() => owner.DeleteMonthAsync(this);
