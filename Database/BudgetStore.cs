@@ -21,10 +21,15 @@ namespace PersFinanceManager.Database
                     .ToListAsync();
                 List<StaticExpense> staticExpenses = await context.StaticExpenses.AsNoTracking().ToListAsync();
                 List<VariableExpense> variableExpenses = await context.VariableExpenses.AsNoTracking().ToListAsync();
+                List<PaymentLink> links =
+                [
+                    .. await context.StaticExpenseLinks.AsNoTracking().ToListAsync(),
+                    .. await context.SavingLinks.AsNoTracking().ToListAsync()
+                ];
                 ExpenseClassifier classifier = new(
                     await context.Beneficiaries.AsNoTracking().ToListAsync(),
                     await context.BeneficiaryRules.AsNoTracking().ToListAsync(),
-                    await context.StaticExpenseLinks.AsNoTracking().ToListAsync());
+                    links);
                 List<Saving> savings = await context.Savings.AsNoTracking().ToListAsync();
 
                 // There are no investments yet. Set Budget.Investments here once they can be added.
