@@ -20,8 +20,8 @@ namespace PersFinanceManager.Models.Dashboard
             {
                 null => [],
                 { Type: BudgetNodeType.StaticExpenses or BudgetNodeType.VariableExpenses or BudgetNodeType.Category }
-                    => [new(BudgetNodeType.Expenses), focus.Value],
-                _ => [focus.Value]
+                    => new[] { new BudgetNodeKey(BudgetNodeType.Expenses), focus.Value },
+                _ => new[] { focus.Value }
             };
 
         /// <summary>

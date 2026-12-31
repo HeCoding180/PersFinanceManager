@@ -14,7 +14,7 @@ namespace PersFinanceManager.UI.Controls
     public sealed partial class SankeyChart : UserControl
     {
         private const double MIN_HEIGHT = 400;
-        private const double MIN_COLUMN_WIDTH = 136;
+        private const double MIN_COLUMN_WIDTH = 148;
 
         private static readonly TimeSpan _transitionDuration = TimeSpan.FromMilliseconds(450);
 

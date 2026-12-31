@@ -203,13 +203,13 @@ namespace PersFinanceManager.Models.Dashboard
             AddNode(new BudgetNode(_variableExpenses, column, variableAmount, (int)ItemColor.Violet));
         }
 
-        private IReadOnlyList<BudgetItem> CreateStaticCategories()
+        private List<BudgetItem> CreateStaticCategories()
             => [.. _details.StaticExpenses
                 .GroupBy(expense => GetCategoryKey(expense.CategoryId))
                 .Select(group => CreateCategory(
                     group.Key, _staticExpenses, -group.Sum(expense => expense.GetYearlyBalance())))];
 
-        private IReadOnlyList<BudgetItem> CreateVariableCategories()
+        private List<BudgetItem> CreateVariableCategories()
             => [.. _details.VariableExpenses
                 .GroupBy(expense => GetCategoryKey(expense.CategoryId))
                 .Select(group => CreateCategory(group.Key, _variableExpenses, _details.GetYearlyAverage(group)))];
@@ -222,7 +222,7 @@ namespace PersFinanceManager.Models.Dashboard
                 key, parent, yearlyAmount, GetColorIndex(key), category?.Name, category?.Icon ?? ItemIcon.None);
         }
 
-        private IReadOnlyList<BudgetItem> CreateStaticExpenses(
+        private List<BudgetItem> CreateStaticExpenses(
             IEnumerable<StaticExpense> expenses, Func<BudgetNodeKey, BudgetNodeKey> getParent)
             => [.. expenses
                 .Select(expense => (Expense: expense, Category: GetCategoryKey(expense.CategoryId)))
@@ -233,7 +233,7 @@ namespace PersFinanceManager.Models.Dashboard
         /// <summary>
         /// Combines variable expenses by beneficiary. Each one has the color of the category most is spent for.
         /// </summary>
-        private IReadOnlyList<BudgetItem> CreateBeneficiaries(IEnumerable<CountedExpense> expenses, BudgetNodeKey parent)
+        private List<BudgetItem> CreateBeneficiaries(IEnumerable<CountedExpense> expenses, BudgetNodeKey parent)
             => [.. expenses
                 .GroupBy(expense => expense.Beneficiary?.Id ?? Guid.Empty)
                 .Select(group => new BudgetItem(
@@ -264,7 +264,7 @@ namespace PersFinanceManager.Models.Dashboard
         /// <param name="items">The items to add.</param>
         /// <param name="column">The column of the items.</param>
         /// <param name="isSource">Whether the money goes from the items to their parents instead.</param>
-        private void AddItems(IReadOnlyList<BudgetItem> items, int column, bool isSource = false)
+        private void AddItems(List<BudgetItem> items, int column, bool isSource = false)
         {
             // The items are in the same order as their parents, so the flows don't cross.
             List<BudgetNodeKey> parents = [.. _nodes.Select(node => node.Key)];
