@@ -60,13 +60,13 @@
                         TextWrapping="NoWrap" />
 
                     <TextBlock
-                        x:Uid="RecurringOverview/CurrentMonthlyText"
+                        x:Uid="Generic/MonthlyText"
                         Grid.Column="2"
                         Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
                     <TextBlock Grid.Column="3" Text="{x:Bind ViewModel.CurrentItem.MonthlyBalance, Mode=OneWay}" />
 
                     <TextBlock
-                        x:Uid="RecurringOverview/CurrentYearlyText"
+                        x:Uid="Generic/YearlyText"
                         Grid.Column="4"
                         Margin="14,0,0,0"
                         Foreground="{ThemeResource TextFillColorSecondaryBrush}" />

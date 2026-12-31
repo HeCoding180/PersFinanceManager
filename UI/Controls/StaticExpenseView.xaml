@@ -17,7 +17,7 @@
         BorderThickness="1"
         CornerRadius="8">
         <StackPanel Spacing="12">
-            <controls:RecurringItemHeader ViewModel="{x:Bind ViewModel, Mode=OneWay}" />
+            <controls:RecurringItemHeader IsBalanceVisible="True" ViewModel="{x:Bind ViewModel, Mode=OneWay}" />
             <controls:StaticExpenseEditor ViewModel="{x:Bind ViewModel, Mode=OneWay}" />
 
             <StackPanel Visibility="{x:Bind ViewModel.HasLinks, Mode=OneWay, FallbackValue=Collapsed}">

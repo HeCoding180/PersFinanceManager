@@ -576,6 +576,9 @@
   <data name="Generic.MonthlyAmount" xml:space="preserve">
     <value>Monthly: {0}</value>
   </data>
+  <data name="Generic.MonthlyText.Text" xml:space="preserve">
+    <value>Monthly</value>
+  </data>
   <data name="Generic.MoveDownItem.Text" xml:space="preserve">
     <value>Move down</value>
   </data>
@@ -614,6 +617,9 @@
   </data>
   <data name="Generic.YearlyAmount" xml:space="preserve">
     <value>Yearly: {0}</value>
+  </data>
+  <data name="Generic.YearlyText.Text" xml:space="preserve">
+    <value>Yearly</value>
   </data>
   <data name="Generic.Yes" xml:space="preserve">
     <value>Yes</value>
@@ -727,12 +733,6 @@
     <value>Weekly</value>
   </data>
   <data name="RecurringAmountEditor.YearlyItem.Content" xml:space="preserve">
-    <value>Yearly</value>
-  </data>
-  <data name="RecurringOverview.CurrentMonthlyText.Text" xml:space="preserve">
-    <value>Monthly</value>
-  </data>
-  <data name="RecurringOverview.CurrentYearlyText.Text" xml:space="preserve">
     <value>Yearly</value>
   </data>
   <data name="RenameDialog.Dialog.Title" xml:space="preserve">
