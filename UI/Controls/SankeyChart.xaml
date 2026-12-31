@@ -16,6 +16,9 @@
         VerticalScrollBarVisibility="Disabled"
         VerticalScrollMode="Disabled">
         <!-- The content is created in the code, as it depends on the graph and the available width -->
-        <Canvas x:Name="ChartCanvas" HorizontalAlignment="Left" />
+        <Grid x:Name="ChartGrid" HorizontalAlignment="Left">
+            <Canvas x:Name="FlowsCanvas" />
+            <Canvas x:Name="NodesCanvas" />
+        </Grid>
     </ScrollViewer>
 </UserControl>

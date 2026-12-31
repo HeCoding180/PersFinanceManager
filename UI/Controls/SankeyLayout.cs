@@ -27,6 +27,11 @@ namespace PersFinanceManager.UI.Controls
         private const double NODE_SPACING = 12;
 
         /// <summary>
+        /// Share of the minimum height the largest column should at least fill with its bars.
+        /// </summary>
+        private const double PREFERRED_BAR_SHARE = 0.8;
+
+        /// <summary>
         /// Number of steps used to find the scale. Every step doubles the precision.
         /// </summary>
         private const int SCALE_STEPS = 40;
@@ -36,7 +41,7 @@ namespace PersFinanceManager.UI.Controls
         /// </summary>
         /// <param name="graph">The graph to arrange.</param>
         /// <param name="width">Available width.</param>
-        /// <param name="minimumHeight">Height of the chart, unless a column needs more space for its labels.</param>
+        /// <param name="minimumHeight">Height of the chart, unless a column needs more space.</param>
         public static SankeyLayout Create(BudgetGraph graph, double width, double minimumHeight)
         {
             if (graph.Nodes.Count == 0)
@@ -47,7 +52,9 @@ namespace PersFinanceManager.UI.Controls
                 .OrderBy(column => column.Key)
                 .Select(column => column.ToList())];
 
-            double height = Math.Max(minimumHeight, columns.Max(column => GetColumnHeight(column, 0)));
+            // Columns with many small items need more space, as the labels would leave nothing for the bars otherwise.
+            double preferredScale = minimumHeight * PREFERRED_BAR_SHARE / GetLargestAmount(columns);
+            double height = Math.Max(minimumHeight, columns.Max(column => GetColumnHeight(column, preferredScale)));
             double scale = GetScale(columns, height);
             double columnWidth = width / columns.Count;
 
@@ -80,7 +87,7 @@ namespace PersFinanceManager.UI.Controls
         private static double GetScale(List<List<BudgetNode>> columns, double height)
         {
             double minimum = 0;
-            double maximum = height / (double)columns.Max(column => column.Sum(node => node.YearlyAmount));
+            double maximum = height / GetLargestAmount(columns);
 
             for (int step = 0; step < SCALE_STEPS; step++)
             {
@@ -94,6 +101,9 @@ namespace PersFinanceManager.UI.Controls
 
             return minimum;
         }
+
+        private static double GetLargestAmount(List<List<BudgetNode>> columns)
+            => (double)columns.Max(column => column.Sum(node => node.YearlyAmount));
 
         private static double GetColumnHeight(List<BudgetNode> column, double scale)
             => column.Sum(node => GetSlotHeight(node, scale)) + (column.Count - 1) * NODE_SPACING;
@@ -165,6 +175,7 @@ namespace PersFinanceManager.UI.Controls
                 flow,
                 nodes[flow.Source].X + BAR_WIDTH,
                 starts[flow],
+                GetThickness(flow.YearlyAmount, scale),
                 nodes[flow.Target].X,
                 ends[flow],
                 GetThickness(flow.YearlyAmount, scale)))];

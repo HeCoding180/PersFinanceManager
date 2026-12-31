@@ -7,6 +7,7 @@
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:local="using:PersFinanceManager.UI.Pages"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:viewmodels="using:PersFinanceManager.UI.ViewModels"
     mc:Ignorable="d">
 
     <Grid Padding="0,16,0,0">
@@ -76,7 +77,19 @@
                         </StackPanel>
                     </StackPanel>
 
-                    <controls:SankeyChart Graph="{x:Bind ViewModel.Graph, Mode=OneWay}" />
+                    <StackPanel Spacing="16">
+                        <BreadcrumbBar
+                            x:Uid="DashboardPage/PathBar"
+                            ItemClicked="PathBar_ItemClicked"
+                            ItemsSource="{x:Bind ViewModel.Path, Mode=OneWay}">
+                            <BreadcrumbBar.ItemTemplate>
+                                <DataTemplate x:DataType="viewmodels:DashboardPathItem">
+                                    <TextBlock Style="{StaticResource BodyStrongTextBlockStyle}" Text="{x:Bind Name}" />
+                                </DataTemplate>
+                            </BreadcrumbBar.ItemTemplate>
+                        </BreadcrumbBar>
+                        <controls:SankeyChart Graph="{x:Bind ViewModel.Graph, Mode=OneWay}" NodeClicked="SankeyChart_NodeClicked" />
+                    </StackPanel>
                 </StackPanel>
             </Border>
         </ScrollViewer>

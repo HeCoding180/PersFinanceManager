@@ -9,7 +9,8 @@ namespace PersFinanceManager.UI.Controls
     /// <param name="X">Left side of the bar.</param>
     /// <param name="Y">Top of the bar.</param>
     /// <param name="Height">Height of the bar.</param>
-    public sealed record SankeyNodeLayout(BudgetNode Node, double X, double Y, double Height)
+    /// <param name="Opacity">Opacity while the node appears.</param>
+    public sealed record SankeyNodeLayout(BudgetNode Node, double X, double Y, double Height, double Opacity = 1)
     {
         /// <summary>
         /// Gets the vertical center of the bar and its label.
