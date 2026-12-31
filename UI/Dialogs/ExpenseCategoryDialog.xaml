@@ -12,9 +12,9 @@
     Style="{StaticResource DefaultContentDialogStyle}"
     mc:Ignorable="d">
 
-    <!-- The padding keeps the scroll bar away from the content -->
-    <ScrollViewer Margin="0,0,-16,0" Padding="0,0,16,0">
-        <StackPanel Spacing="12">
+    <!-- The margins leave space for the scroll bar and the focus frames of the controls -->
+    <ScrollViewer Margin="-16,0,-16,0">
+        <StackPanel Margin="16,0,16,0" Spacing="12">
             <TextBox x:Uid="ExpenseCategoryDialog/NameBox" Text="{x:Bind ViewModel.Name, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
 
             <ComboBox
