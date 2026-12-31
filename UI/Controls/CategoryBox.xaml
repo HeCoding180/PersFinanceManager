@@ -18,9 +18,10 @@
         <ComboBox.ItemTemplate>
             <DataTemplate x:DataType="viewmodels:ExpenseCategoryOption">
                 <StackPanel Orientation="Horizontal" Spacing="10">
-                    <controls:ColorDot
+                    <controls:CategoryIcon
                         VerticalAlignment="Center"
                         ColorIndex="{x:Bind ColorIndex}"
+                        Icon="{x:Bind Icon}"
                         Visibility="{x:Bind HasColor}" />
                     <TextBlock Text="{x:Bind Name}" />
                 </StackPanel>

@@ -20,12 +20,12 @@
         </Grid.ColumnDefinitions>
 
         <Button
-            Padding="11"
+            Padding="9"
             AutomationProperties.Name="{x:Bind ViewModel.CategoryName, Mode=OneWay}"
             Command="{x:Bind ViewModel.EditCategoryCommand, Mode=OneWay}"
             Style="{StaticResource SubtleButtonStyle}"
             ToolTipService.ToolTip="{x:Bind ViewModel.CategoryName, Mode=OneWay}">
-            <controls:ColorDot ColorIndex="{x:Bind ViewModel.ColorIndex, Mode=OneWay}" />
+            <controls:CategoryIcon ColorIndex="{x:Bind ViewModel.ColorIndex, Mode=OneWay}" Icon="{x:Bind ViewModel.Icon, Mode=OneWay}" />
         </Button>
 
         <TextBlock

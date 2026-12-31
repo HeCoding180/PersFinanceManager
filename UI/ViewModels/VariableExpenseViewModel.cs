@@ -46,6 +46,9 @@ namespace PersFinanceManager.UI.ViewModels
         [ObservableProperty]
         public partial int ColorIndex { get; private set; } = BreakdownItem.NO_COLOR_INDEX;
 
+        [ObservableProperty]
+        public partial ItemIcon Icon { get; private set; }
+
         //   ---   Public Methods   ---
 
         /// <summary>
@@ -68,6 +71,7 @@ namespace PersFinanceManager.UI.ViewModels
         {
             CategoryName = category.Name;
             ColorIndex = category.HasColor ? category.ColorIndex : BreakdownItem.NO_COLOR_INDEX;
+            Icon = category.Icon;
         }
 
         //   ---   Commands   ---

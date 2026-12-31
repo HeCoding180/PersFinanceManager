@@ -90,7 +90,10 @@
                                 ItemsSource="{x:Bind Filters, Mode=OneWay}">
                                 <toolkit:SettingsExpander.Header>
                                     <StackPanel Orientation="Horizontal" Spacing="10">
-                                        <controls:ColorDot VerticalAlignment="Center" ColorIndex="{x:Bind ColorIndex, Mode=OneWay}" />
+                                        <controls:CategoryIcon
+                                            VerticalAlignment="Center"
+                                            ColorIndex="{x:Bind ColorIndex, Mode=OneWay}"
+                                            Icon="{x:Bind Icon, Mode=OneWay}" />
                                         <TextBlock Text="{x:Bind Name, Mode=OneWay}" />
                                     </StackPanel>
                                 </toolkit:SettingsExpander.Header>
