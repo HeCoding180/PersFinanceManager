@@ -15,6 +15,11 @@ namespace PersFinanceManager.Models
         public int ColorIndex { get; init; }
 
         /// <summary>
+        /// Gets the icon that is displayed in the color of this category, or <see cref="ItemIcon.None"/> for a dot.
+        /// </summary>
+        public ItemIcon Icon { get; init; }
+
+        /// <summary>
         /// Gets the position in the list of categories.
         /// </summary>
         public int SortOrder { get; init; }

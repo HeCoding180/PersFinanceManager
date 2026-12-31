@@ -70,6 +70,9 @@ namespace PersFinanceManager.Database.Migrations.Sqlite
                     b.Property<int>("ColorIndex")
                         .HasColumnType("INTEGER");
 
+                    b.Property<int>("Icon")
+                        .HasColumnType("INTEGER");
+
                     b.Property<string>("Name")
                         .IsRequired()
                         .HasColumnType("TEXT");

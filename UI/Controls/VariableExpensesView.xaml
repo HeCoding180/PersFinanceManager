@@ -75,7 +75,10 @@
                                             <ColumnDefinition Width="Auto" />
                                         </Grid.ColumnDefinitions>
 
-                                        <controls:ColorDot VerticalAlignment="Center" ColorIndex="{x:Bind ColorIndex}" />
+                                        <controls:CategoryIcon
+                                            VerticalAlignment="Center"
+                                            ColorIndex="{x:Bind ColorIndex}"
+                                            Icon="{x:Bind Icon}" />
                                         <TextBlock
                                             Grid.Column="1"
                                             Text="{x:Bind Name}"

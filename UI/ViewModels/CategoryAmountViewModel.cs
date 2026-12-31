@@ -12,6 +12,8 @@ namespace PersFinanceManager.UI.ViewModels
 
         public int ColorIndex { get; } = item.ColorIndex;
 
+        public ItemIcon Icon { get; } = item.Icon;
+
         public string Balance { get; } = AmountFormatter.Format(item.MonthlyAmount);
     }
 }
