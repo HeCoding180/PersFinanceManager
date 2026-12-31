@@ -12,71 +12,74 @@
     Style="{StaticResource DefaultContentDialogStyle}"
     mc:Ignorable="d">
 
-    <StackPanel Width="480" Spacing="12">
-        <TextBox
-            x:Uid="BeneficiaryEditorDialog/NameBox"
-            IsEnabled="{x:Bind ViewModel.CanRename}"
-            Text="{x:Bind ViewModel.Name, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+    <!-- The dialog doesn't scroll itself. The margin and padding place the scroll bar next to the content. -->
+    <ScrollViewer Margin="-24,0" Padding="24,0">
+        <StackPanel Width="480" Spacing="12">
+            <TextBox
+                x:Uid="BeneficiaryEditorDialog/NameBox"
+                IsEnabled="{x:Bind ViewModel.CanRename}"
+                Text="{x:Bind ViewModel.Name, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
 
-        <TextBlock
-            x:Uid="BeneficiaryEditorDialog/NameTakenText"
-            Foreground="{ThemeResource SystemFillColorCriticalBrush}"
-            TextWrapping="Wrap"
-            Visibility="{x:Bind ViewModel.IsNameTaken, Mode=OneWay}" />
-
-        <controls:CategoryBox
-            Options="{x:Bind ViewModel.Categories}"
-            SelectedIndex="{x:Bind ViewModel.CategoryIndex, Mode=TwoWay}" />
-
-        <Grid>
             <TextBlock
-                x:Uid="BeneficiaryEditorDialog/RulesText"
-                VerticalAlignment="Center"
-                Style="{StaticResource BodyStrongTextBlockStyle}" />
+                x:Uid="BeneficiaryEditorDialog/NameTakenText"
+                Foreground="{ThemeResource SystemFillColorCriticalBrush}"
+                TextWrapping="Wrap"
+                Visibility="{x:Bind ViewModel.IsNameTaken, Mode=OneWay}" />
 
-            <Button
-                x:Uid="BeneficiaryEditorDialog/AddRuleButton"
-                HorizontalAlignment="Right"
-                Command="{x:Bind ViewModel.AddRuleCommand}"
-                Style="{StaticResource SubtleButtonStyle}">
-                <FontIcon FontSize="16" Glyph="&#xE710;" />
-            </Button>
-        </Grid>
+            <controls:CategoryBox
+                Options="{x:Bind ViewModel.Categories}"
+                SelectedIndex="{x:Bind ViewModel.CategoryIndex, Mode=TwoWay}" />
 
-        <ItemsControl ItemsSource="{x:Bind ViewModel.Rules}">
-            <ItemsControl.ItemsPanel>
-                <ItemsPanelTemplate>
-                    <StackPanel Spacing="8" />
-                </ItemsPanelTemplate>
-            </ItemsControl.ItemsPanel>
-            <ItemsControl.ItemTemplate>
-                <DataTemplate x:DataType="viewmodels:BeneficiaryRuleEditorViewModel">
-                    <Border
-                        Padding="12"
-                        Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
-                        BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
-                        BorderThickness="1"
-                        CornerRadius="4">
-                        <Grid ColumnSpacing="8">
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="*" />
-                                <ColumnDefinition Width="Auto" />
-                            </Grid.ColumnDefinitions>
+            <Grid>
+                <TextBlock
+                    x:Uid="BeneficiaryEditorDialog/RulesText"
+                    VerticalAlignment="Center"
+                    Style="{StaticResource BodyStrongTextBlockStyle}" />
 
-                            <controls:DescriptionFilterEditor ViewModel="{x:Bind Filter}" />
+                <Button
+                    x:Uid="BeneficiaryEditorDialog/AddRuleButton"
+                    HorizontalAlignment="Right"
+                    Command="{x:Bind ViewModel.AddRuleCommand}"
+                    Style="{StaticResource SubtleButtonStyle}">
+                    <FontIcon FontSize="16" Glyph="&#xE710;" />
+                </Button>
+            </Grid>
 
-                            <Button
-                                x:Uid="BeneficiaryEditorDialog/DeleteRuleButton"
-                                Grid.Column="1"
-                                VerticalAlignment="Top"
-                                Command="{x:Bind DeleteCommand}"
-                                Style="{StaticResource SubtleButtonStyle}">
-                                <FontIcon FontSize="16" Glyph="&#xE74D;" />
-                            </Button>
-                        </Grid>
-                    </Border>
-                </DataTemplate>
-            </ItemsControl.ItemTemplate>
-        </ItemsControl>
-    </StackPanel>
+            <ItemsControl ItemsSource="{x:Bind ViewModel.Rules}">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <StackPanel Spacing="8" />
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="viewmodels:BeneficiaryRuleEditorViewModel">
+                        <Border
+                            Padding="12"
+                            Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                            BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                            BorderThickness="1"
+                            CornerRadius="4">
+                            <Grid ColumnSpacing="8">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+
+                                <controls:DescriptionFilterEditor ViewModel="{x:Bind Filter}" />
+
+                                <Button
+                                    x:Uid="BeneficiaryEditorDialog/DeleteRuleButton"
+                                    Grid.Column="1"
+                                    VerticalAlignment="Top"
+                                    Command="{x:Bind DeleteCommand}"
+                                    Style="{StaticResource SubtleButtonStyle}">
+                                    <FontIcon FontSize="16" Glyph="&#xE74D;" />
+                                </Button>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </StackPanel>
+    </ScrollViewer>
 </ContentDialog>
