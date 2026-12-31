@@ -17,7 +17,6 @@ namespace PersFinanceManager.Models
         Bus,
         Train,
         Airplane,
-        Parking,
         Walk,
         ShoppingCart,
         Shop,

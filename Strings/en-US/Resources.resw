@@ -705,9 +705,6 @@
   <data name="Icons.Package" xml:space="preserve">
     <value>Package</value>
   </data>
-  <data name="Icons.Parking" xml:space="preserve">
-    <value>Parking</value>
-  </data>
   <data name="Icons.PaymentCard" xml:space="preserve">
     <value>Payment card</value>
   </data>

@@ -19,7 +19,6 @@ namespace PersFinanceManager.UI.Controls
                 ItemIcon.Bus => "\uE806",
                 ItemIcon.Train => "\uE7C0",
                 ItemIcon.Airplane => "\uE709",
-                ItemIcon.Parking => "\uE811",
                 ItemIcon.Walk => "\uE805",
                 ItemIcon.ShoppingCart => "\uE7BF",
                 ItemIcon.Shop => "\uE719",
