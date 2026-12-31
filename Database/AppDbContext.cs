@@ -104,6 +104,10 @@ namespace PersFinanceManager.Database
                     .WithMany()
                     .HasForeignKey(expense => expense.BeneficiaryId)
                     .OnDelete(DeleteBehavior.SetNull);
+                entity.HasOne<Beneficiary>()
+                    .WithMany()
+                    .HasForeignKey(expense => expense.OwnBeneficiaryId)
+                    .OnDelete(DeleteBehavior.SetNull);
                 entity.HasOne<ExpenseCategory>()
                     .WithMany()
                     .HasForeignKey(expense => expense.CategoryId)

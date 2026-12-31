@@ -16,13 +16,19 @@ namespace PersFinanceManager.Models
         private readonly List<StaticExpenseLink> _links = [.. links];
 
         /// <summary>
-        /// Gets the beneficiary of an expense. The rules take precedence over the beneficiary that was imported.
+        /// Gets the beneficiary of an expense. The one that was set for this expense only takes precedence over the rules,
+        /// and these take precedence over the one that was imported.
         /// </summary>
         /// <returns>The beneficiary, or <see langword="null"/> if it is not known.</returns>
         public Beneficiary? GetBeneficiary(VariableExpense expense)
-            => GetRule(GetText(expense)) is BeneficiaryRule rule
+        {
+            if (expense.OwnBeneficiaryId is Guid id)
+                return _beneficiaries.GetValueOrDefault(id);
+
+            return GetRule(GetText(expense)) is BeneficiaryRule rule
                 ? _beneficiaries.GetValueOrDefault(rule.BeneficiaryId)
                 : GetImportedBeneficiary(expense);
+        }
 
         /// <summary>
         /// Gets the beneficiary that was contained in the file.

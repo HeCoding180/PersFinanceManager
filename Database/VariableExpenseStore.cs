@@ -50,6 +50,21 @@ namespace PersFinanceManager.Database
             });
 
         /// <summary>
+        /// Updates an existing expense whose beneficiary was changed.
+        /// </summary>
+        /// <param name="expense">The expense to update.</param>
+        /// <param name="newBeneficiary">The beneficiary of the expense if it doesn't exist yet.</param>
+        public static Task UpdateBeneficiaryAsync(VariableExpense expense, Beneficiary? newBeneficiary)
+            => DatabaseQueue.RunAsync(context =>
+            {
+                if (newBeneficiary is not null)
+                    context.Add(newBeneficiary);
+
+                context.Update(expense);
+                return context.SaveChangesAsync();
+            });
+
+        /// <summary>
         /// Deletes an expense.
         /// </summary>
         public static Task DeleteAsync(Guid id)
