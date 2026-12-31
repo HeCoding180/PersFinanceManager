@@ -23,7 +23,7 @@
                 <UniformGridLayout
                     ItemsStretch="Fill"
                     MinColumnSpacing="16"
-                    MinItemWidth="176"
+                    MinItemWidth="208"
                     MinRowSpacing="12" />
             </ItemsRepeater.Layout>
             <ItemsRepeater.ItemTemplate>
@@ -33,13 +33,18 @@
                             Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                             Style="{StaticResource CaptionTextBlockStyle}"
                             Text="{x:Bind Label}" />
-                        <TextBlock Text="{x:Bind Value}" TextWrapping="Wrap" />
+                        <TextBlock
+                            Text="{x:Bind Value}"
+                            TextTrimming="CharacterEllipsis"
+                            TextWrapping="NoWrap"
+                            ToolTipService.ToolTip="{x:Bind Value}" />
                     </StackPanel>
                 </DataTemplate>
             </ItemsRepeater.ItemTemplate>
         </ItemsRepeater>
 
         <ProgressBar
+            x:Name="TargetBar"
             x:Uid="BudgetNodeDetailsView/TargetBar"
             Maximum="1"
             Visibility="{x:Bind ViewModel.HasTarget, Mode=OneWay}"

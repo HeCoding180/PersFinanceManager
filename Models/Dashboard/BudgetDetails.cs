@@ -51,10 +51,11 @@ namespace PersFinanceManager.Models.Dashboard
             => key.Type switch
             {
                 BudgetNodeType.Expenses or BudgetNodeType.VariableExpenses => VariableExpenses,
-                BudgetNodeType.Category => [.. VariableExpenses.Where(expense => GetCategoryId(expense.CategoryId) == key.Id)],
-                BudgetNodeType.Beneficiary => [.. VariableExpenses
+                BudgetNodeType.Category => VariableExpenses.Where(expense => GetCategoryId(expense.CategoryId) == key.Id).ToList(),
+                BudgetNodeType.Beneficiary => VariableExpenses
                     .Where(expense => (expense.Beneficiary?.Id ?? Guid.Empty) == key.Id)
-                    .Where(expense => focus?.Type != BudgetNodeType.Category || GetCategoryId(expense.CategoryId) == focus.Value.Id)],
+                    .Where(expense => focus?.Type != BudgetNodeType.Category || GetCategoryId(expense.CategoryId) == focus.Value.Id)
+                    .ToList(),
                 _ => []
             };
 
@@ -77,9 +78,10 @@ namespace PersFinanceManager.Models.Dashboard
                 .GroupBy(expense => VariableExpenseAverage.GetMonth(expense.Date))
                 .ToDictionary(group => group.Key, group => group.Sum(expense => expense.Amount));
 
-            return [.. Enumerable.Range(1 - count, count)
+            return Enumerable.Range(1 - count, count)
                 .Select(last.AddMonths)
-                .Select(month => new MonthlyAmount(month, amounts.GetValueOrDefault(month), VariableMonths.Contains(month)))];
+                .Select(month => new MonthlyAmount(month, amounts.GetValueOrDefault(month), VariableMonths.Contains(month)))
+                .ToList();
         }
 
         /// <summary>

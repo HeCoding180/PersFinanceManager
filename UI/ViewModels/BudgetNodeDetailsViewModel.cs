@@ -139,17 +139,23 @@ namespace PersFinanceManager.UI.ViewModels
             {
                 decimal difference = month.Amount / MonthlyAverage - 1;
                 string text = GetString(difference < 0 ? "BelowAverage" : "AboveAverage");
+                string monthText = ExpenseDateFormatter.FormatMonth(month.Month);
 
-                AddFact(
-                    ExpenseDateFormatter.FormatMonth(month.Month),
-                    $"{AmountFormatter.Format(month.Amount)} ({string.Format(text, Math.Abs(difference).ToString("P0"))})",
-                    isLabelResource: false);
+                // The other amounts of these nodes also contain the static expenses.
+                if (Node.Key.Type is BudgetNodeType.Expenses or BudgetNodeType.Category)
+                    monthText = string.Format(GetString("VariableMonth"), monthText);
+
+                _facts.Add(new DetailFact(monthText, AmountFormatter.Format(month.Amount)));
+                AddFact("AverageComparison", string.Format(text, Math.Abs(difference).ToString("P0")));
             }
         }
 
         private void AddPeriod(RecurringItem item)
         {
-            AddFact("Amount", AmountFormatter.Format(item.Amount));
+            // Monthly items without deductions would show the same amount twice.
+            if (AmountFormatter.Round(item.Amount) != AmountFormatter.Round(Node.MonthlyAmount))
+                AddFact("Amount", AmountFormatter.Format(item.Amount));
+
             AddFact("Period", PeriodFormatter.Format(item));
         }
 
@@ -159,8 +165,7 @@ namespace PersFinanceManager.UI.ViewModels
                 AddFact("Category", category.Name);
         }
 
-        private void AddFact(string label, string value, bool isLabelResource = true)
-            => _facts.Add(new DetailFact(isLabelResource ? GetString(label) : label, value));
+        private void AddFact(string label, string value) => _facts.Add(new DetailFact(GetString(label), value));
 
         private static string GetString(string name) => ResourceManager.GetString($"BudgetNodeDetailsView/{name}");
     }

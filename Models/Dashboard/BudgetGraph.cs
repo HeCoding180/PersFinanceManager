@@ -31,7 +31,8 @@ namespace PersFinanceManager.Models.Dashboard
 
             void Follow(ILookup<BudgetNodeKey, BudgetFlow> flows, Func<BudgetFlow, BudgetNodeKey> getNext)
             {
-                Queue<BudgetNodeKey> keys = new([key]);
+                Queue<BudgetNodeKey> keys = new();
+                keys.Enqueue(key);
 
                 while (keys.TryDequeue(out BudgetNodeKey current))
                 {

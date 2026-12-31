@@ -11,11 +11,12 @@ namespace PersFinanceManager.UI.Controls
     {
         public static readonly DependencyProperty ViewModelProperty = DependencyProperty.Register(
             nameof(ViewModel), typeof(BudgetNodeDetailsViewModel), typeof(BudgetNodeDetailsView),
-            new PropertyMetadata(null));
+            new PropertyMetadata(null, (sender, _) => ((BudgetNodeDetailsView)sender).UpdateColor()));
 
         public BudgetNodeDetailsView()
         {
             InitializeComponent();
+            ActualThemeChanged += (_, _) => UpdateColor();
         }
 
         /// <summary>
@@ -25,6 +26,12 @@ namespace PersFinanceManager.UI.Controls
         {
             get => (BudgetNodeDetailsViewModel?)GetValue(ViewModelProperty);
             set => SetValue(ViewModelProperty, value);
+        }
+
+        private void UpdateColor()
+        {
+            if (ViewModel is not null)
+                TargetBar.Foreground = ItemColors.CreateBrush(ViewModel.Node.ColorIndex, ActualTheme);
         }
     }
 }

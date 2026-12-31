@@ -157,13 +157,16 @@
     <value>Rules</value>
   </data>
   <data name="BudgetNodeDetailsView.AboveAverage" xml:space="preserve">
-    <value>{0} above average</value>
+    <value>{0} higher</value>
   </data>
   <data name="BudgetNodeDetailsView.Amount" xml:space="preserve">
     <value>Amount per time period</value>
   </data>
+  <data name="BudgetNodeDetailsView.AverageComparison" xml:space="preserve">
+    <value>Compared to the average</value>
+  </data>
   <data name="BudgetNodeDetailsView.BelowAverage" xml:space="preserve">
-    <value>{0} below average</value>
+    <value>{0} lower</value>
   </data>
   <data name="BudgetNodeDetailsView.Category" xml:space="preserve">
     <value>Category</value>
@@ -197,6 +200,9 @@
   </data>
   <data name="BudgetNodeDetailsView.TargetTime" xml:space="preserve">
     <value>Time until the target is reached</value>
+  </data>
+  <data name="BudgetNodeDetailsView.VariableMonth" xml:space="preserve">
+    <value>Variable, {0}</value>
   </data>
   <data name="BudgetNodeDetailsView.Yearly" xml:space="preserve">
     <value>Per year</value>
