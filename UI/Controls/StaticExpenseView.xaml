@@ -6,7 +6,6 @@
     xmlns:controls="using:PersFinanceManager.UI.Controls"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-    xmlns:viewmodels="using:PersFinanceManager.UI.ViewModels"
     mc:Ignorable="d">
 
     <Border
@@ -19,36 +18,7 @@
         <StackPanel Spacing="12">
             <controls:RecurringItemHeader ViewModel="{x:Bind ViewModel, Mode=OneWay}" />
             <controls:StaticExpenseEditor ViewModel="{x:Bind ViewModel, Mode=OneWay}" />
-
-            <StackPanel Visibility="{x:Bind ViewModel.HasLinks, Mode=OneWay, FallbackValue=Collapsed}">
-                <TextBlock x:Uid="StaticExpenseView/LinksText" Style="{StaticResource BodyStrongTextBlockStyle}" />
-
-                <ItemsControl ItemsSource="{x:Bind ViewModel.Links, Mode=OneWay}">
-                    <ItemsControl.ItemTemplate>
-                        <DataTemplate x:DataType="viewmodels:StaticExpenseLinkViewModel">
-                            <Grid ColumnSpacing="12">
-                                <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="*" />
-                                    <ColumnDefinition Width="Auto" />
-                                </Grid.ColumnDefinitions>
-
-                                <TextBlock
-                                    VerticalAlignment="Center"
-                                    Text="{x:Bind Text}"
-                                    TextWrapping="Wrap" />
-
-                                <Button
-                                    x:Uid="StaticExpenseView/DeleteLinkButton"
-                                    Grid.Column="1"
-                                    Command="{x:Bind DeleteCommand}"
-                                    Style="{StaticResource SubtleButtonStyle}">
-                                    <FontIcon FontSize="16" Glyph="&#xE711;" />
-                                </Button>
-                            </Grid>
-                        </DataTemplate>
-                    </ItemsControl.ItemTemplate>
-                </ItemsControl>
-            </StackPanel>
+            <controls:PaymentLinksView ViewModel="{x:Bind ViewModel.Links, Mode=OneWay}" Visibility="{x:Bind ViewModel.Links.HasItems, Mode=OneWay, FallbackValue=Collapsed}" />
         </StackPanel>
     </Border>
 </UserControl>

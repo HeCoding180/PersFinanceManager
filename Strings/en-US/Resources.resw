@@ -699,6 +699,18 @@
   <data name="MainWindow.SavingsItem.Content" xml:space="preserve">
     <value>Savings</value>
   </data>
+  <data name="PaymentLinksView.DeleteLinkButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Remove link</value>
+  </data>
+  <data name="PaymentLinksView.DeleteLinkButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Remove link</value>
+  </data>
+  <data name="PaymentLinksView.LinkedBeneficiary" xml:space="preserve">
+    <value>Beneficiary: {0}</value>
+  </data>
+  <data name="PaymentLinksView.LinksText.Text" xml:space="preserve">
+    <value>Linked payments</value>
+  </data>
   <data name="RecurringAmountEditor.AmountHeader" xml:space="preserve">
     <value>Amount ({0})</value>
   </data>
@@ -851,18 +863,6 @@
   </data>
   <data name="StaticExpenseEditor.NextDue" xml:space="preserve">
     <value>Next due: {0}</value>
-  </data>
-  <data name="StaticExpenseView.DeleteLinkButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
-    <value>Remove link</value>
-  </data>
-  <data name="StaticExpenseView.DeleteLinkButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
-    <value>Remove link</value>
-  </data>
-  <data name="StaticExpenseView.LinkedBeneficiary" xml:space="preserve">
-    <value>Beneficiary: {0}</value>
-  </data>
-  <data name="StaticExpenseView.LinksText.Text" xml:space="preserve">
-    <value>Linked payments</value>
   </data>
   <data name="StorageSettingsPage.AppDataCard.Description" xml:space="preserve">
     <value>Contains the settings file and the local database</value>

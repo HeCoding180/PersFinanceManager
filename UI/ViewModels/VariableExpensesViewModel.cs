@@ -18,7 +18,7 @@ namespace PersFinanceManager.UI.ViewModels
     {
         private readonly Dictionary<Guid, Beneficiary> _beneficiaries = [];
         private readonly List<BeneficiaryRule> _rules = [];
-        private readonly List<StaticExpenseLink> _links = [];
+        private readonly List<PaymentLink> _links = [];
 
         /// <summary>
         /// The payments that are not displayed, as they belong to static expenses.
@@ -304,7 +304,7 @@ namespace PersFinanceManager.UI.ViewModels
             List<ExpenseCategory> categories = await ExpenseCategoryStore.LoadAsync();
             List<Beneficiary> beneficiaries = await VariableExpenseStore.LoadBeneficiariesAsync();
             List<BeneficiaryRule> rules = await BeneficiaryRuleStore.LoadAsync();
-            List<StaticExpenseLink> links = await StaticExpenseLinkStore.LoadAsync();
+            List<StaticExpenseLink> links = await PaymentLinkStore.LoadAsync<StaticExpenseLink>();
             List<VariableExpense> expenses = await VariableExpenseStore.LoadAsync();
 
             return () =>
@@ -317,7 +317,7 @@ namespace PersFinanceManager.UI.ViewModels
                 _rules.AddRange(rules);
                 _links.AddRange(links);
                 UpdateClassifier();
-                _linkedExpenses.AddRange(expenses.Where(_classifier.IsStatic));
+                _linkedExpenses.AddRange(expenses.Where(_classifier.IsLinked));
 
                 foreach (IGrouping<DateOnly, VariableExpense> group in expenses
                     .Except(_linkedExpenses)
@@ -396,7 +396,7 @@ namespace PersFinanceManager.UI.ViewModels
                     Pattern = filter.TrimmedPattern
                 };
 
-            await StaticExpenseLinkStore.AddAsync(link);
+            await PaymentLinkStore.AddAsync(link);
 
             if (loadAttempt != LoadAttempt)
                 return;
@@ -418,7 +418,7 @@ namespace PersFinanceManager.UI.ViewModels
         {
             foreach (VariableExpenseMonthViewModel month in Months.ToList())
             {
-                foreach (VariableExpenseViewModel item in month.Where(item => _classifier.IsStatic(item.Expense)).ToList())
+                foreach (VariableExpenseViewModel item in month.Where(item => _classifier.IsLinked(item.Expense)).ToList())
                 {
                     month.Remove(item);
                     _linkedExpenses.Add(item.Expense);

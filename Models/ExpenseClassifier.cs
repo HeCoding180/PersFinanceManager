@@ -5,15 +5,15 @@ namespace PersFinanceManager.Models
     /// </summary>
     /// <param name="beneficiaries">All beneficiaries.</param>
     /// <param name="rules">The rules that assign beneficiaries to descriptions.</param>
-    /// <param name="links">The links to the static expenses.</param>
+    /// <param name="links">The links to what is planned already.</param>
     public sealed class ExpenseClassifier(
-        IEnumerable<Beneficiary> beneficiaries, IEnumerable<BeneficiaryRule> rules, IEnumerable<StaticExpenseLink> links)
+        IEnumerable<Beneficiary> beneficiaries, IEnumerable<BeneficiaryRule> rules, IEnumerable<PaymentLink> links)
     {
         private readonly Dictionary<Guid, Beneficiary> _beneficiaries
             = beneficiaries.ToDictionary(beneficiary => beneficiary.Id);
 
         private readonly List<BeneficiaryRule> _rules = [.. DescriptionFilter.OrderByPrecedence(rules)];
-        private readonly List<StaticExpenseLink> _links = [.. links];
+        private readonly List<PaymentLink> _links = [.. links];
 
         /// <summary>
         /// Gets the beneficiary of an expense. The one that was set for this expense only takes precedence over the rules,
@@ -37,9 +37,9 @@ namespace PersFinanceManager.Models
             => expense.BeneficiaryId is Guid id ? _beneficiaries.GetValueOrDefault(id) : null;
 
         /// <summary>
-        /// Gets whether an expense is a payment for a static expense, so it must not be counted a second time.
+        /// Gets whether an expense is a payment for something that is planned already, so it must not be counted a second time.
         /// </summary>
-        public bool IsStatic(VariableExpense expense)
+        public bool IsLinked(VariableExpense expense)
         {
             if (_links.Count == 0)
                 return false;

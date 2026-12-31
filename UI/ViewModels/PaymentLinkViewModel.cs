@@ -6,13 +6,12 @@ using PersFinanceManager.UI.Formatting;
 namespace PersFinanceManager.UI.ViewModels
 {
     /// <summary>
-    /// View model of a link in the list of a static expense.
+    /// View model of a link in a <see cref="PaymentLinksViewModel"/>.
     /// </summary>
     /// <param name="link">The link.</param>
     /// <param name="beneficiary">Name of the linked beneficiary, or <see langword="null"/> if descriptions are linked.</param>
-    /// <param name="owner">The static expense.</param>
-    public sealed partial class StaticExpenseLinkViewModel(
-        StaticExpenseLink link, string? beneficiary, StaticExpenseViewModel owner)
+    /// <param name="owner">The list of links.</param>
+    public sealed partial class PaymentLinkViewModel(PaymentLink link, string? beneficiary, PaymentLinksViewModel owner)
     {
         public Guid Id { get; } = link.Id;
 
@@ -21,9 +20,9 @@ namespace PersFinanceManager.UI.ViewModels
         /// </summary>
         public string Text { get; } = beneficiary is null
             ? DescriptionFilterFormatter.Format(link)
-            : string.Format(ResourceManager.GetString("StaticExpenseView/LinkedBeneficiary"), beneficiary);
+            : string.Format(ResourceManager.GetString("PaymentLinksView/LinkedBeneficiary"), beneficiary);
 
         [RelayCommand]
-        private Task DeleteAsync() => owner.DeleteLinkAsync(this);
+        private Task DeleteAsync() => owner.DeleteAsync(this);
     }
 }
