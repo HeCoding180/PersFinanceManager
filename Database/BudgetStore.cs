@@ -1,5 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using PersFinanceManager.Models;
+using PersFinanceManager.Models.Dashboard;
 
 namespace PersFinanceManager.Database
 {
@@ -12,7 +13,13 @@ namespace PersFinanceManager.Database
         /// Loads the income and everything it is used for.
         /// </summary>
         /// <param name="today">The current date.</param>
-        public static Task<Budget> LoadAsync(DateOnly today)
+        public static async Task<Budget> LoadAsync(DateOnly today) => (await LoadDetailsAsync(today)).Budget;
+
+        /// <summary>
+        /// Loads everything the budget is calculated from.
+        /// </summary>
+        /// <param name="today">The current date.</param>
+        public static Task<BudgetDetails> LoadDetailsAsync(DateOnly today)
             => DatabaseQueue.RunAsync(async context =>
             {
                 List<IncomeStream> incomes = await context.IncomeStreams
@@ -32,18 +39,17 @@ namespace PersFinanceManager.Database
                     links);
                 List<Saving> savings = await context.Savings.AsNoTracking().ToListAsync();
 
-                // There are no investments yet. Set Budget.Investments here once they can be added.
-                return new Budget
+                return new BudgetDetails
                 {
-                    Income = incomes.Sum(income => income.GetYearlyBalance()),
-                    StaticExpenses = -staticExpenses.Sum(expense => expense.GetYearlyBalance()),
-                    VariableExpenses = TimeUnitExtensions.MONTHS_PER_YEAR * VariableExpenseAverage.GetMonthlyAmount(
+                    IncomeStreams = incomes,
+                    StaticExpenses = staticExpenses,
+                    Savings = savings,
+                    YearlyVariableExpenses = TimeUnitExtensions.MONTHS_PER_YEAR * VariableExpenseAverage.GetMonthlyAmount(
                         variableExpenses
                             .Where(expense => !classifier.IsLinked(expense))
                             .Select(expense => (expense.Date, expense.Amount))
                             .ToList(),
-                        today),
-                    Savings = savings.Sum(saving => saving.GetYearlyBalance())
+                        today)
                 };
             });
     }
