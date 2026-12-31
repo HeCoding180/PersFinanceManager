@@ -17,6 +17,20 @@
             ItemsSource="{x:Bind ViewModel.Suggestions, Mode=OneWay}"
             Text="{x:Bind ViewModel.Name, Mode=TwoWay}" />
 
-        <controls:DescriptionFilterEditor ViewModel="{x:Bind ViewModel.Filter}" />
+        <TextBlock
+            x:Uid="BeneficiaryAssignmentDialog/RemoveText"
+            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+            TextWrapping="Wrap"
+            Visibility="{x:Bind ViewModel.CanRemove, Mode=OneWay}" />
+
+        <StackPanel>
+            <RadioButton
+                x:Uid="BeneficiaryAssignmentDialog/SimilarScopeButton"
+                IsChecked="{x:Bind ViewModel.IsForSimilar, Mode=TwoWay}"
+                IsEnabled="{x:Bind ViewModel.HasText}" />
+            <RadioButton x:Uid="BeneficiaryAssignmentDialog/ExpenseScopeButton" IsChecked="{x:Bind ViewModel.IsForExpense}" />
+        </StackPanel>
+
+        <controls:DescriptionFilterEditor ViewModel="{x:Bind ViewModel.Filter}" Visibility="{x:Bind ViewModel.IsForSimilar, Mode=OneWay}" />
     </StackPanel>
 </ContentDialog>

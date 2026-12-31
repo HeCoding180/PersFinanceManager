@@ -8,9 +8,18 @@ namespace PersFinanceManager.Models
         public Guid Id { get; init; } = Guid.NewGuid();
 
         /// <summary>
-        /// Gets the id of the <see cref="Beneficiary"/>, or <see langword="null"/> if it is not known.
+        /// Gets the id of the <see cref="Beneficiary"/> that was imported, or <see langword="null"/> if it is not known.
         /// </summary>
+        /// <remarks>
+        /// This must not be changed, as it is needed to recognize the expense when the file is imported again.
+        /// </remarks>
         public Guid? BeneficiaryId { get; init; }
+
+        /// <summary>
+        /// Gets the id of the <see cref="Beneficiary"/> the user has set for this expense only,
+        /// or <see langword="null"/> if there is none.
+        /// </summary>
+        public Guid? OwnBeneficiaryId { get; init; }
 
         public string Description { get; init; } = "";
 

@@ -120,8 +120,17 @@
   <data name="BeneficiaryAssignmentDialog.Dialog.Title" xml:space="preserve">
     <value>Set beneficiary</value>
   </data>
+  <data name="BeneficiaryAssignmentDialog.ExpenseScopeButton.Content" xml:space="preserve">
+    <value>Only for this expense</value>
+  </data>
   <data name="BeneficiaryAssignmentDialog.NameBox.Header" xml:space="preserve">
     <value>Beneficiary</value>
+  </data>
+  <data name="BeneficiaryAssignmentDialog.RemoveText.Text" xml:space="preserve">
+    <value>Leave the name empty to remove the beneficiary from this expense.</value>
+  </data>
+  <data name="BeneficiaryAssignmentDialog.SimilarScopeButton.Content" xml:space="preserve">
+    <value>For all expenses with a similar description</value>
   </data>
   <data name="BeneficiaryEditorDialog.AddRuleButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
     <value>Add rule</value>

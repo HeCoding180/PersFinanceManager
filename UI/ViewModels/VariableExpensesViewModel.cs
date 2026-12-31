@@ -113,7 +113,7 @@ namespace PersFinanceManager.UI.ViewModels
         }
 
         /// <summary>
-        /// Lets the user assign a beneficiary to all expenses with a similar description.
+        /// Lets the user assign a beneficiary to an expense or to all with a similar description.
         /// </summary>
         public async Task SetBeneficiaryAsync(VariableExpenseViewModel item)
         {
@@ -126,7 +126,11 @@ namespace PersFinanceManager.UI.ViewModels
             // Other rules are kept, as they can also apply to other expenses.
             BeneficiaryRule? replacedRule = currentRule?.MatchType == DescriptionMatchType.Exact ? currentRule : null;
             List<BeneficiaryRule> remainingRules = [.. _rules.Where(rule => rule != replacedRule)];
-            List<string> texts = [.. GetExpenses().Select(_classifier.GetText)];
+
+            // A rule doesn't change other expenses with their own beneficiary.
+            List<string> texts = [.. GetExpenses()
+                .Where(expense => expense == item.Expense || expense.OwnBeneficiaryId is null)
+                .Select(_classifier.GetText)];
 
             DescriptionFilterViewModel filter = new(DescriptionMatchType.Exact, text, (matchType, pattern) =>
             {
@@ -138,7 +142,9 @@ namespace PersFinanceManager.UI.ViewModels
             BeneficiaryAssignmentViewModel assignment = new(
                 item.Beneficiary == text ? "" : item.Beneficiary,
                 _beneficiaries.Values.Select(existing => existing.Name).Order(StringComparer.CurrentCultureIgnoreCase).ToList(),
-                filter);
+                filter,
+                hasText: text.Length > 0,
+                hasOwnBeneficiary: item.Expense.OwnBeneficiaryId is not null);
 
             // The database could have been changed while the dialog was open.
             if (!await dialogs.AssignBeneficiaryAsync(assignment) || loadAttempt != LoadAttempt)
@@ -146,10 +152,27 @@ namespace PersFinanceManager.UI.ViewModels
 
             Beneficiary? beneficiary = _beneficiaries.Values.FirstOrDefault(
                 existing => existing.Name.Equals(assignment.TrimmedName, StringComparison.OrdinalIgnoreCase));
-            Beneficiary? newBeneficiary = beneficiary is null ? new Beneficiary { Name = assignment.TrimmedName } : null;
+            Beneficiary? newBeneficiary = beneficiary is null && assignment.TrimmedName.Length > 0
+                ? new Beneficiary { Name = assignment.TrimmedName }
+                : null;
 
             if (newBeneficiary is not null)
                 _beneficiaries.Add(newBeneficiary.Id, newBeneficiary);
+
+            if (assignment.IsForExpense)
+            {
+                item.Expense = CopyWithBeneficiary(item.Expense, (beneficiary ?? newBeneficiary)?.Id);
+
+                Refresh();
+                await RunDatabaseOperationAsync(() => VariableExpenseStore.UpdateBeneficiaryAsync(item.Expense, newBeneficiary));
+                return;
+            }
+
+            // The rule wouldn't have an effect on this expense otherwise.
+            VariableExpense? changedExpense = item.Expense.OwnBeneficiaryId is null ? null : CopyWithBeneficiary(item.Expense, null);
+
+            if (changedExpense is not null)
+                item.Expense = changedExpense;
 
             BeneficiaryRule newRule = new()
             {
@@ -162,7 +185,7 @@ namespace PersFinanceManager.UI.ViewModels
             _rules.AddRange(remainingRules.Append(newRule));
 
             Refresh();
-            await RunDatabaseOperationAsync(() => BeneficiaryRuleStore.AddAsync(newRule, newBeneficiary, replacedRule));
+            await RunDatabaseOperationAsync(() => BeneficiaryRuleStore.AddAsync(newRule, newBeneficiary, replacedRule, changedExpense));
         }
 
         /// <summary>
@@ -321,10 +344,18 @@ namespace PersFinanceManager.UI.ViewModels
         //   ---   Private Methods   ---
 
         private static VariableExpense CopyWithCategory(VariableExpense expense, bool hasOwnCategory, Guid? categoryId)
+            => Copy(expense, expense.OwnBeneficiaryId, hasOwnCategory, categoryId);
+
+        private static VariableExpense CopyWithBeneficiary(VariableExpense expense, Guid? ownBeneficiaryId)
+            => Copy(expense, ownBeneficiaryId, expense.HasOwnCategory, expense.CategoryId);
+
+        private static VariableExpense Copy(
+            VariableExpense expense, Guid? ownBeneficiaryId, bool hasOwnCategory, Guid? categoryId)
             => new()
             {
                 Id = expense.Id,
                 BeneficiaryId = expense.BeneficiaryId,
+                OwnBeneficiaryId = ownBeneficiaryId,
                 Description = expense.Description,
                 Amount = expense.Amount,
                 Date = expense.Date,

@@ -14,7 +14,7 @@ namespace PersFinanceManager.UI.ViewModels
         //   ---   Properties   ---
 
         /// <summary>
-        /// Gets or sets the displayed expense. Only the category can change.
+        /// Gets or sets the displayed expense. Only the category and the own beneficiary can change.
         /// </summary>
         public VariableExpense Expense { get; set; } = expense;
 

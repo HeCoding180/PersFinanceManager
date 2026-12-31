@@ -20,7 +20,9 @@ namespace PersFinanceManager.Database
         /// <param name="rule">The rule to add.</param>
         /// <param name="newBeneficiary">The beneficiary of the rule if it doesn't exist yet.</param>
         /// <param name="replacedRule">An existing rule to delete.</param>
-        public static Task AddAsync(BeneficiaryRule rule, Beneficiary? newBeneficiary, BeneficiaryRule? replacedRule)
+        /// <param name="changedExpense">An expense to update, as it doesn't have its own beneficiary anymore.</param>
+        public static Task AddAsync(
+            BeneficiaryRule rule, Beneficiary? newBeneficiary, BeneficiaryRule? replacedRule, VariableExpense? changedExpense)
             => DatabaseQueue.RunAsync(context =>
             {
                 if (newBeneficiary is not null)
@@ -28,6 +30,9 @@ namespace PersFinanceManager.Database
 
                 if (replacedRule is not null)
                     context.Remove(replacedRule);
+
+                if (changedExpense is not null)
+                    context.Update(changedExpense);
 
                 context.Add(rule);
                 return context.SaveChangesAsync();

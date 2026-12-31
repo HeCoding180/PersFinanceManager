@@ -279,6 +279,9 @@ namespace PersFinanceManager.Database.Migrations.PostgreSql
                     b.Property<bool>("HasOwnCategory")
                         .HasColumnType("boolean");
 
+                    b.Property<Guid?>("OwnBeneficiaryId")
+                        .HasColumnType("uuid");
+
                     b.Property<TimeOnly?>("Time")
                         .HasColumnType("time without time zone");
 
@@ -289,6 +292,8 @@ namespace PersFinanceManager.Database.Migrations.PostgreSql
                     b.HasIndex("CategoryId");
 
                     b.HasIndex("Date");
+
+                    b.HasIndex("OwnBeneficiaryId");
 
                     b.ToTable("VariableExpenses");
                 });
@@ -351,6 +356,11 @@ namespace PersFinanceManager.Database.Migrations.PostgreSql
                     b.HasOne("PersFinanceManager.Models.ExpenseCategory", null)
                         .WithMany()
                         .HasForeignKey("CategoryId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.HasOne("PersFinanceManager.Models.Beneficiary", null)
+                        .WithMany()
+                        .HasForeignKey("OwnBeneficiaryId")
                         .OnDelete(DeleteBehavior.SetNull);
                 });
 

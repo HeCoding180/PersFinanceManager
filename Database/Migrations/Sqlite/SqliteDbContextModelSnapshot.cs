@@ -274,6 +274,9 @@ namespace PersFinanceManager.Database.Migrations.Sqlite
                     b.Property<bool>("HasOwnCategory")
                         .HasColumnType("INTEGER");
 
+                    b.Property<Guid?>("OwnBeneficiaryId")
+                        .HasColumnType("TEXT");
+
                     b.Property<TimeOnly?>("Time")
                         .HasColumnType("TEXT");
 
@@ -284,6 +287,8 @@ namespace PersFinanceManager.Database.Migrations.Sqlite
                     b.HasIndex("CategoryId");
 
                     b.HasIndex("Date");
+
+                    b.HasIndex("OwnBeneficiaryId");
 
                     b.ToTable("VariableExpenses");
                 });
@@ -346,6 +351,11 @@ namespace PersFinanceManager.Database.Migrations.Sqlite
                     b.HasOne("PersFinanceManager.Models.ExpenseCategory", null)
                         .WithMany()
                         .HasForeignKey("CategoryId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.HasOne("PersFinanceManager.Models.Beneficiary", null)
+                        .WithMany()
+                        .HasForeignKey("OwnBeneficiaryId")
                         .OnDelete(DeleteBehavior.SetNull);
                 });
 
