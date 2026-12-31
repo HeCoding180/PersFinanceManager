@@ -13,8 +13,10 @@ namespace PersFinanceManager.Models
     /// <param name="YearlyAmount">
     /// Yearly amount, negative for expenses. This is <see langword="null"/> if only a month is displayed.
     /// </param>
+    /// <param name="Icon">Icon that identifies the item, or <see cref="ItemIcon.None"/> for a dot.</param>
     public sealed record BreakdownItem(
-        Guid Id, string Name, int ColorIndex, double Share, decimal MonthlyAmount, decimal? YearlyAmount)
+        Guid Id, string Name, int ColorIndex, double Share, decimal MonthlyAmount, decimal? YearlyAmount,
+        ItemIcon Icon = ItemIcon.None)
     {
         /// <summary>
         /// Color index of items that don't have a color, for example expenses without a category.

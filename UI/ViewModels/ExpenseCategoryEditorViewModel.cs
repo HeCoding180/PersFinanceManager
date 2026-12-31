@@ -30,13 +30,32 @@ namespace PersFinanceManager.UI.ViewModels
         public IReadOnlyList<ColorOption> Colors { get; }
             = Enum.GetValues<ItemColor>().Select(color => new ColorOption(color)).ToList();
 
+        /// <summary>
+        /// Gets or sets the selected <see cref="ItemIcon"/>.
+        /// </summary>
+        [ObservableProperty]
+        public partial int IconIndex { get; set; } = (int)category.Icon;
+
+        /// <summary>
+        /// Gets the available icons, in the same order as the <see cref="ItemIcon"/> enum.
+        /// </summary>
+        public IReadOnlyList<IconOption> Icons { get; }
+            = Enum.GetValues<ItemIcon>().Select(icon => new IconOption(icon, category.ColorIndex)).ToList();
+
         public ExpenseCategory ToModel()
             => new()
             {
                 Id = category.Id,
                 Name = Name.Trim(),
                 ColorIndex = Math.Max(0, ColorIndex),
+                Icon = (ItemIcon)Math.Max(0, IconIndex),
                 SortOrder = category.SortOrder
             };
+
+        partial void OnColorIndexChanged(int value)
+        {
+            foreach (IconOption icon in Icons)
+                icon.ColorIndex = Math.Max(0, value);
+        }
     }
 }

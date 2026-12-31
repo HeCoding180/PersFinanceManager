@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<UserControl
+    x:Class="PersFinanceManager.UI.Controls.CategoryIcon"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:PersFinanceManager.UI.Controls"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d">
+
+    <!-- The dot takes up the same space as an icon, so the names next to them are aligned -->
+    <Grid Width="16" Height="16">
+        <controls:ColorDot
+            x:Name="Dot"
+            HorizontalAlignment="Center"
+            VerticalAlignment="Center" />
+        <FontIcon
+            x:Name="GlyphIcon"
+            FontSize="16"
+            IsTextScaleFactorEnabled="False"
+            Visibility="Collapsed" />
+    </Grid>
+</UserControl>

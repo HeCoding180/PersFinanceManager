@@ -30,11 +30,12 @@ namespace PersFinanceManager.Models
 
             return categories
                 .OrderByDescending(category => amounts.GetValueOrDefault(category.Id))
-                .Select(category => (category.Id, category.Name, category.ColorIndex))
-                .Append((Id: Guid.Empty, Name: uncategorizedName, ColorIndex: BreakdownItem.NO_COLOR_INDEX))
+                .Select(category => (category.Id, category.Name, category.ColorIndex, category.Icon))
+                .Append((Id: Guid.Empty, Name: uncategorizedName, ColorIndex: BreakdownItem.NO_COLOR_INDEX, Icon: ItemIcon.None))
                 .Where(part => amounts.GetValueOrDefault(part.Id) > 0)
                 .Select(part => new BreakdownItem(
-                    part.Id, part.Name, part.ColorIndex, (double)(amounts[part.Id] / total), -amounts[part.Id] / monthCount, null))
+                    part.Id, part.Name, part.ColorIndex, (double)(amounts[part.Id] / total), -amounts[part.Id] / monthCount, null,
+                    part.Icon))
                 .ToList();
         }
     }

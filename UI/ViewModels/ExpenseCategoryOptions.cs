@@ -13,7 +13,7 @@ namespace PersFinanceManager.UI.ViewModels
 
         public ExpenseCategoryOptions(IEnumerable<ExpenseCategory> categories)
         {
-            Items.Add(new ExpenseCategoryOption(null, ResourceManager.GetString("ExpenseCategoryOptions/None"), 0));
+            Items.Add(new ExpenseCategoryOption(null, ResourceManager.GetString("ExpenseCategoryOptions/None"), 0, ItemIcon.None));
 
             foreach (ExpenseCategory category in categories)
                 Add(category);
@@ -23,7 +23,7 @@ namespace PersFinanceManager.UI.ViewModels
 
         public void Add(ExpenseCategory category)
         {
-            Items.Add(new ExpenseCategoryOption(category.Id, category.Name, category.ColorIndex));
+            Items.Add(new ExpenseCategoryOption(category.Id, category.Name, category.ColorIndex, category.Icon));
             _nextSortOrder = category.SortOrder + 1;
         }
 

@@ -20,6 +20,9 @@ namespace PersFinanceManager.UI.ViewModels
         [ObservableProperty]
         public partial int ColorIndex { get; private set; } = category.ColorIndex;
 
+        [ObservableProperty]
+        public partial ItemIcon Icon { get; private set; } = category.Icon;
+
         /// <summary>
         /// Gets the beneficiaries whose expenses belong to this category.
         /// </summary>
@@ -48,16 +51,18 @@ namespace PersFinanceManager.UI.ViewModels
                 Id = Id,
                 Name = Name,
                 ColorIndex = ColorIndex,
+                Icon = Icon,
                 SortOrder = SortOrder
             };
 
         /// <summary>
-        /// Applies the name and color of an edited category.
+        /// Applies the name, color and icon of an edited category.
         /// </summary>
         public void Update(ExpenseCategory edited)
         {
             Name = edited.Name;
             ColorIndex = edited.ColorIndex;
+            Icon = edited.Icon;
         }
 
         /// <summary>
