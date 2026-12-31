@@ -235,14 +235,14 @@ namespace PersFinanceManager.UI.ViewModels
             string name = item.Beneficiary.Length > 0 ? item.Beneficiary : item.Description;
 
             if (!await dialogs.ConfirmDeleteVariableExpenseAsync(name)
-                || Months.FirstOrDefault(month => month.Contains(item)) is not VariableExpenseMonthViewModel month)
+                || Months.FirstOrDefault(month => month.Expenses.Contains(item)) is not VariableExpenseMonthViewModel month)
             {
                 return;
             }
 
-            month.Remove(item);
+            month.Expenses.Remove(item);
 
-            if (month.Count == 0)
+            if (month.Expenses.Count == 0)
                 Months.Remove(month);
 
             Refresh();
@@ -332,7 +332,7 @@ namespace PersFinanceManager.UI.ViewModels
                     VariableExpenseMonthViewModel month = new(group.Key, this);
 
                     foreach (VariableExpense expense in group)
-                        month.Add(new VariableExpenseViewModel(expense, this));
+                        month.Expenses.Add(new VariableExpenseViewModel(expense, this));
 
                     // Update the month before it is displayed.
                     UpdateMonth(month);
@@ -370,7 +370,7 @@ namespace PersFinanceManager.UI.ViewModels
         /// Gets all imported expenses, including the ones that are not displayed.
         /// </summary>
         private IEnumerable<VariableExpense> GetExpenses()
-            => Months.SelectMany(month => month).Select(item => item.Expense).Concat(_linkedExpenses);
+            => Months.SelectMany(month => month.Expenses).Select(item => item.Expense).Concat(_linkedExpenses);
 
         private async Task LinkAsync(VariableExpenseViewModel item, LinkTargetType type, Guid? targetId, int loadAttempt)
         {
@@ -437,13 +437,13 @@ namespace PersFinanceManager.UI.ViewModels
         {
             foreach (VariableExpenseMonthViewModel month in Months.ToList())
             {
-                foreach (VariableExpenseViewModel item in month.Where(item => _classifier.IsLinked(item.Expense)).ToList())
+                foreach (VariableExpenseViewModel item in month.Expenses.Where(item => _classifier.IsLinked(item.Expense)).ToList())
                 {
-                    month.Remove(item);
+                    month.Expenses.Remove(item);
                     _linkedExpenses.Add(item.Expense);
                 }
 
-                if (month.Count == 0)
+                if (month.Expenses.Count == 0)
                     Months.Remove(month);
             }
         }
@@ -534,7 +534,7 @@ namespace PersFinanceManager.UI.ViewModels
 
         private void UpdateMonth(VariableExpenseMonthViewModel month)
         {
-            foreach (VariableExpenseViewModel item in month)
+            foreach (VariableExpenseViewModel item in month.Expenses)
             {
                 Beneficiary? beneficiary = _classifier.GetBeneficiary(item.Expense);
                 Guid? categoryId = item.Expense.GetEffectiveCategoryId(beneficiary);
@@ -544,7 +544,7 @@ namespace PersFinanceManager.UI.ViewModels
             }
 
             month.UpdateTotals(
-                CreateBreakdown(month.Select(item => item.Expense), monthCount: 1),
+                CreateBreakdown(month.Expenses.Select(item => item.Expense), monthCount: 1),
                 _linkedExpenses.FindAll(expense => VariableExpenseAverage.GetMonth(expense.Date) == month.Month));
         }
 
@@ -555,7 +555,7 @@ namespace PersFinanceManager.UI.ViewModels
             List<VariableExpenseMonthViewModel> months = [.. Months.Where(month => includedMonths.Contains(month.Month))];
 
             IReadOnlyList<BreakdownItem> breakdown = CreateBreakdown(
-                months.SelectMany(month => month).Select(item => item.Expense), Math.Max(1, months.Count));
+                months.SelectMany(month => month.Expenses).Select(item => item.Expense), Math.Max(1, months.Count));
 
             AverageBreakdown = breakdown;
             AverageBalance = AmountFormatter.Format(breakdown.Sum(item => item.MonthlyAmount));

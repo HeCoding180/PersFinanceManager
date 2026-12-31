@@ -40,6 +40,11 @@ namespace PersFinanceManager.UI.ViewModels
         /// </summary>
         public string Balance => AmountFormatter.Format(-Expense.Amount);
 
+        /// <summary>
+        /// Gets the id of the part of the breakdown that contains the expense.
+        /// </summary>
+        public Guid BreakdownId { get; private set; } = ExpenseBreakdown.UncategorizedId;
+
         [ObservableProperty]
         public partial string CategoryName { get; private set; } = "";
 
@@ -66,6 +71,7 @@ namespace PersFinanceManager.UI.ViewModels
         /// </summary>
         public void UpdateCategory(ExpenseCategoryOption category)
         {
+            BreakdownId = category.Id ?? ExpenseBreakdown.UncategorizedId;
             CategoryName = category.Name;
             ColorIndex = category.HasColor ? category.ColorIndex : BreakdownItem.NO_COLOR_INDEX;
         }

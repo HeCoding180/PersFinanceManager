@@ -960,6 +960,9 @@
   <data name="VariableExpenseMonthHeader.BreakdownBar.ShareFormat" xml:space="preserve">
     <value>{0} of the variable expenses of this month</value>
   </data>
+  <data name="VariableExpenseMonthHeader.ClearFilterButton.Content" xml:space="preserve">
+    <value>Show all</value>
+  </data>
   <data name="VariableExpenseMonthHeader.DateText.Text" xml:space="preserve">
     <value>Date</value>
   </data>
@@ -968,6 +971,9 @@
   </data>
   <data name="VariableExpenseMonthHeader.DescriptionText.Text" xml:space="preserve">
     <value>Description</value>
+  </data>
+  <data name="VariableExpenseMonthHeader.FilterDescription" xml:space="preserve">
+    <value>Only showing {0}: {1} of {2}</value>
   </data>
   <data name="VariableExpenseMonthHeader.LinkedPayments" xml:space="preserve">
     <value>Linked to static expenses or savings and not shown: {0} ({1})</value>
