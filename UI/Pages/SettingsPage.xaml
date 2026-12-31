@@ -3,10 +3,10 @@
     x:Class="PersFinanceManager.UI.Pages.SettingsPage"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:PersFinanceManager.UI.Controls"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:local="using:PersFinanceManager.UI.Pages"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-    xmlns:toolkit="using:CommunityToolkit.WinUI.Controls"
     mc:Ignorable="d">
 
     <Grid Padding="0,16,0,0" RowSpacing="24">
@@ -17,30 +17,27 @@
         <TextBlock x:Uid="SettingsPage/TitleText" Margin="24,0,24,0" Style="{StaticResource TitleTextBlockStyle}" />
         <ScrollViewer Grid.Row="1" Padding="24,0,24,16">
             <StackPanel Spacing="4">
-                <toolkit:SettingsCard
+                <controls:NavigationCard
                     x:Uid="SettingsPage/GeneralCard"
-                    Click="GeneralCard_Click"
-                    IsClickEnabled="True">
-                    <toolkit:SettingsCard.HeaderIcon>
+                    Opened="GeneralCard_Opened">
+                    <controls:NavigationCard.HeaderIcon>
                         <FontIcon Glyph="&#xE713;" />
-                    </toolkit:SettingsCard.HeaderIcon>
-                </toolkit:SettingsCard>
-                <toolkit:SettingsCard
+                    </controls:NavigationCard.HeaderIcon>
+                </controls:NavigationCard>
+                <controls:NavigationCard
                     x:Uid="SettingsPage/ExpensesCard"
-                    Click="ExpensesCard_Click"
-                    IsClickEnabled="True">
-                    <toolkit:SettingsCard.HeaderIcon>
+                    Opened="ExpensesCard_Opened">
+                    <controls:NavigationCard.HeaderIcon>
                         <FontIcon Glyph="&#xE8C7;" />
-                    </toolkit:SettingsCard.HeaderIcon>
-                </toolkit:SettingsCard>
-                <toolkit:SettingsCard
+                    </controls:NavigationCard.HeaderIcon>
+                </controls:NavigationCard>
+                <controls:NavigationCard
                     x:Uid="SettingsPage/StorageCard"
-                    Click="StorageCard_Click"
-                    IsClickEnabled="True">
-                    <toolkit:SettingsCard.HeaderIcon>
+                    Opened="StorageCard_Opened">
+                    <controls:NavigationCard.HeaderIcon>
                         <FontIcon Glyph="&#xEDA2;" />
-                    </toolkit:SettingsCard.HeaderIcon>
-                </toolkit:SettingsCard>
+                    </controls:NavigationCard.HeaderIcon>
+                </controls:NavigationCard>
             </StackPanel>
         </ScrollViewer>
     </Grid>
