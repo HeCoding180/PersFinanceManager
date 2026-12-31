@@ -28,6 +28,12 @@ namespace PersFinanceManager.UI.ViewModels
         private ExpenseClassifier _classifier = new([], [], []);
         private List<ExpenseCategory> _categories = [];
         private ExpenseCategoryOptions _categoryOptions = new([]);
+        private bool _isRefreshing;
+
+        /// <summary>
+        /// The month whose filter changed while everything is refreshed.
+        /// </summary>
+        private VariableExpenseMonthViewModel? _refreshedFilterMonth;
 
         //   ---   Events   ---
 
@@ -83,7 +89,14 @@ namespace PersFinanceManager.UI.ViewModels
 
         public void OnFilterChanging(VariableExpenseMonthViewModel month) => FilterChanging?.Invoke(this, month);
 
-        public void OnFilterChanged(VariableExpenseMonthViewModel month) => FilterChanged?.Invoke(this, month);
+        public void OnFilterChanged(VariableExpenseMonthViewModel month)
+        {
+            // The other months can still change while everything is refreshed.
+            if (_isRefreshing)
+                _refreshedFilterMonth = month;
+            else
+                FilterChanged?.Invoke(this, month);
+        }
 
         /// <summary>
         /// Lets the user change or clear the category of an expense or its beneficiary.
@@ -533,6 +546,9 @@ namespace PersFinanceManager.UI.ViewModels
         /// </summary>
         private void Refresh()
         {
+            _isRefreshing = true;
+            _refreshedFilterMonth = null;
+
             UpdateClassifier();
             RemoveLinkedExpenses();
 
@@ -544,6 +560,11 @@ namespace PersFinanceManager.UI.ViewModels
             HasExpenses = Months.Count > 0;
             IsEmpty = IsLoaded && !HasExpenses;
             ImportCommand.NotifyCanExecuteChanged();
+
+            _isRefreshing = false;
+
+            if (_refreshedFilterMonth is VariableExpenseMonthViewModel filteredMonth)
+                FilterChanged?.Invoke(this, filteredMonth);
         }
 
         private void UpdateClassifier() => _classifier = new ExpenseClassifier(_beneficiaries.Values, _rules, _links);

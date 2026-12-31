@@ -15,6 +15,8 @@ namespace PersFinanceManager.UI.Controls
             nameof(ViewModel), typeof(VariableExpensesViewModel), typeof(VariableExpensesView),
             new PropertyMetadata(null, (sender, _) => ((VariableExpensesView)sender).UpdateSource()));
 
+        private const int MAX_RESTORE_PASSES = 3;
+
         private VariableExpensesViewModel? _observed;
         private ScrollViewer? _scrollViewer;
 
@@ -85,21 +87,28 @@ namespace PersFinanceManager.UI.Controls
         /// </summary>
         private void RestorePosition(VariableExpenseMonthViewModel month, ScrollViewer scrollViewer, double position)
         {
-            ExpensesList.UpdateLayout();
-
-            if (FindHeader(month) is null)
+            // The list only uses the new height of the header once its panel is measured again, and can move the header then.
+            for (int i = 0; i < MAX_RESTORE_PASSES; i++)
             {
-                ExpensesList.ScrollIntoView(month[0], ScrollIntoViewAlignment.Leading);
+                ExpensesList.ItemsPanelRoot?.InvalidateMeasure();
                 ExpensesList.UpdateLayout();
+
+                if (FindHeader(month) is null)
+                {
+                    ExpensesList.ScrollIntoView(month[0], ScrollIntoViewAlignment.Leading);
+                    ExpensesList.UpdateLayout();
+                }
+
+                if (FindHeader(month) is not UIElement header)
+                    return;
+
+                double distance = GetPosition(header, scrollViewer) - position;
+
+                if (Math.Abs(distance) >= 1)
+                    scrollViewer.ChangeView(null, scrollViewer.VerticalOffset + distance, null, disableAnimation: true);
+                else if (i > 0)
+                    return;
             }
-
-            if (FindHeader(month) is not UIElement header)
-                return;
-
-            double distance = GetPosition(header, scrollViewer) - position;
-
-            if (Math.Abs(distance) >= 1)
-                scrollViewer.ChangeView(null, scrollViewer.VerticalOffset + distance, null, disableAnimation: true);
         }
 
         /// <summary>
