@@ -47,10 +47,10 @@ namespace PersFinanceManager.UI.Controls
 
             return _to with
             {
-                Nodes = [.. nodes.Values],
-                Flows = [.. _to.Flows.Select(flow => Attach(
+                Nodes = nodes.Values.ToList(),
+                Flows = _to.Flows.Select(flow => Attach(
                     flow, nodes[flow.Flow.Source], nodes[flow.Flow.Target],
-                    existingFlows.Contains(flow.Flow) ? 1 : progress))],
+                    existingFlows.Contains(flow.Flow) ? 1 : progress)).ToList(),
                 Height = Interpolate(_from.Height, _to.Height, progress)
             };
         }

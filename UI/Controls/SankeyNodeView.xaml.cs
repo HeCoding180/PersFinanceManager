@@ -16,11 +16,6 @@ namespace PersFinanceManager.UI.Controls
     {
         private const double BAR_CORNER_RADIUS = 4;
 
-        /// <summary>
-        /// Space between the label and the bars of the next column.
-        /// </summary>
-        private const double LABEL_SPACING = 8;
-
         private BudgetNode? _node;
 
         public SankeyNodeView()
@@ -65,14 +60,12 @@ namespace PersFinanceManager.UI.Controls
         /// <summary>
         /// Moves the node.
         /// </summary>
-        /// <param name="layout">The new position.</param>
-        /// <param name="columnWidth">Space until the bars of the next column.</param>
-        public void Arrange(SankeyNodeLayout layout, double columnWidth)
+        public void Arrange(SankeyNodeLayout layout)
         {
             double height = Math.Max(layout.Height, SankeyLayout.LABEL_HEIGHT);
 
             NodeButton.Height = height;
-            NodeButton.MaxWidth = columnWidth - LABEL_SPACING;
+            NodeButton.MaxWidth = layout.Width;
             Bar.Height = layout.Height;
             Bar.CornerRadius = new CornerRadius(Math.Min(BAR_CORNER_RADIUS, layout.Height / 2));
             Opacity = layout.Opacity;

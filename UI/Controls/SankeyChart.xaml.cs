@@ -139,7 +139,7 @@ namespace PersFinanceManager.UI.Controls
             ChartGrid.Height = layout.Height;
 
             foreach (SankeyNodeLayout node in layout.Nodes)
-                _nodes[node.Node.Key].Arrange(node, layout.ColumnWidth);
+                _nodes[node.Node.Key].Arrange(node);
 
             foreach (SankeyFlowLayout flow in layout.Flows)
                 _flows[flow.Flow].Arrange(flow);

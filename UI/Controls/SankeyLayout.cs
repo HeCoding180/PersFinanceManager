@@ -7,10 +7,9 @@ namespace PersFinanceManager.UI.Controls
     /// </summary>
     /// <param name="Nodes">Position of the nodes.</param>
     /// <param name="Flows">Position of the flows.</param>
-    /// <param name="ColumnWidth">Width of a column, including the space for the flows to the next one.</param>
     /// <param name="Height">Height of the entire chart.</param>
     public sealed record SankeyLayout(
-        IReadOnlyList<SankeyNodeLayout> Nodes, IReadOnlyList<SankeyFlowLayout> Flows, double ColumnWidth, double Height)
+        IReadOnlyList<SankeyNodeLayout> Nodes, IReadOnlyList<SankeyFlowLayout> Flows, double Height)
     {
         public const double BAR_WIDTH = 12;
 
@@ -25,6 +24,11 @@ namespace PersFinanceManager.UI.Controls
         private const double MIN_THICKNESS = 2;
 
         private const double NODE_SPACING = 12;
+
+        /// <summary>
+        /// Space between a label and the bars of the next column.
+        /// </summary>
+        private const double LABEL_SPACING = 8;
 
         /// <summary>
         /// Share of the minimum height the largest column should at least fill with its bars.
@@ -45,7 +49,7 @@ namespace PersFinanceManager.UI.Controls
         public static SankeyLayout Create(BudgetGraph graph, double width, double minimumHeight)
         {
             if (graph.Nodes.Count == 0)
-                return new SankeyLayout([], [], width, 0);
+                return new SankeyLayout([], [], 0);
 
             List<List<BudgetNode>> columns = [.. graph.Nodes
                 .GroupBy(node => node.Column)
@@ -63,6 +67,7 @@ namespace PersFinanceManager.UI.Controls
 
             for (int column = 0; column < columns.Count; column++)
             {
+                double nodeWidth = column == columns.Count - 1 ? columnWidth : columnWidth - LABEL_SPACING;
                 List<double> centers = columns[column].ConvertAll(node => GetSourceCenter(inflows[node.Key], nodes, height));
                 List<double> slots = columns[column].ConvertAll(node => GetSlotHeight(node, scale));
                 double[] tops = Arrange(centers, slots, height);
@@ -73,12 +78,12 @@ namespace PersFinanceManager.UI.Controls
                     double barHeight = GetThickness(node.YearlyAmount, scale);
 
                     nodes[node.Key] = new SankeyNodeLayout(
-                        node, column * columnWidth, tops[i] + (slots[i] - barHeight) / 2, barHeight);
+                        node, column * columnWidth, tops[i] + (slots[i] - barHeight) / 2, nodeWidth, barHeight);
                 }
             }
 
             return new SankeyLayout(
-                [.. graph.Nodes.Select(node => nodes[node.Key])], ArrangeFlows(graph.Flows, nodes, scale), columnWidth, height);
+                graph.Nodes.Select(node => nodes[node.Key]).ToList(), ArrangeFlows(graph.Flows, nodes, scale), height);
         }
 
         /// <summary>
@@ -171,14 +176,14 @@ namespace PersFinanceManager.UI.Controls
             Dictionary<BudgetFlow, double> starts = Stack(flow => flow.Source, flow => flow.Target);
             Dictionary<BudgetFlow, double> ends = Stack(flow => flow.Target, flow => flow.Source);
 
-            return [.. flows.Select(flow => new SankeyFlowLayout(
+            return flows.Select(flow => new SankeyFlowLayout(
                 flow,
                 nodes[flow.Source].X + BAR_WIDTH,
                 starts[flow],
                 GetThickness(flow.YearlyAmount, scale),
                 nodes[flow.Target].X,
                 ends[flow],
-                GetThickness(flow.YearlyAmount, scale)))];
+                GetThickness(flow.YearlyAmount, scale))).ToList();
 
             Dictionary<BudgetFlow, double> Stack(Func<BudgetFlow, BudgetNodeKey> getNode, Func<BudgetFlow, BudgetNodeKey> getOther)
             {
