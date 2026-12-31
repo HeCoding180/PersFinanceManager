@@ -2,7 +2,6 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using PersFinanceManager.Models;
 using PersFinanceManager.Resources;
-using System.Collections.ObjectModel;
 
 namespace PersFinanceManager.UI.ViewModels
 {
@@ -11,7 +10,6 @@ namespace PersFinanceManager.UI.ViewModels
     /// </summary>
     public sealed partial class CategoryAssignmentViewModel : ObservableObject
     {
-        private readonly ExpenseCategoryOptions _categories;
         private readonly Func<ExpenseCategoryOptions, Task<ExpenseCategory?>> _createCategory;
 
         /// <param name="expense">The expense.</param>
@@ -26,7 +24,7 @@ namespace PersFinanceManager.UI.ViewModels
             ExpenseCategoryOptions categories,
             Func<ExpenseCategoryOptions, Task<ExpenseCategory?>> createCategory)
         {
-            _categories = categories;
+            Categories = categories;
             _createCategory = createCategory;
 
             HasBeneficiary = beneficiary is not null;
@@ -40,7 +38,7 @@ namespace PersFinanceManager.UI.ViewModels
         /// <summary>
         /// Gets the categories to choose from. The first one stands for no category.
         /// </summary>
-        public ObservableCollection<ExpenseCategoryOption> Categories => _categories.Items;
+        public ExpenseCategoryOptions Categories { get; }
 
         /// <summary>
         /// Gets or sets the selected entry of <see cref="Categories"/>.
@@ -48,7 +46,7 @@ namespace PersFinanceManager.UI.ViewModels
         [ObservableProperty]
         public partial int CategoryIndex { get; set; }
 
-        public Guid? CategoryId => _categories.GetId(CategoryIndex);
+        public Guid? CategoryId => Categories.GetId(CategoryIndex);
 
         public bool HasBeneficiary { get; }
 
@@ -76,8 +74,8 @@ namespace PersFinanceManager.UI.ViewModels
         [RelayCommand]
         private async Task AddCategoryAsync()
         {
-            if (await _createCategory(_categories) is ExpenseCategory category)
-                CategoryIndex = _categories.GetIndex(category.Id);
+            if (await _createCategory(Categories) is ExpenseCategory category)
+                CategoryIndex = Categories.GetIndex(category.Id);
         }
     }
 }

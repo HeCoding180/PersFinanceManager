@@ -3,7 +3,6 @@ using CommunityToolkit.Mvvm.Input;
 using PersFinanceManager.Models;
 using PersFinanceManager.Resources;
 using PersFinanceManager.UI.Dialogs;
-using System.Collections.ObjectModel;
 
 namespace PersFinanceManager.UI.ViewModels
 {
@@ -13,7 +12,6 @@ namespace PersFinanceManager.UI.ViewModels
     public sealed partial class StaticExpenseViewModel : RecurringItemViewModel
     {
         private readonly StaticExpensesViewModel _owner;
-        private readonly ExpenseCategoryOptions _categories;
 
         /// <summary>
         /// The displayed color depends on the size of the expense, so it is not saved.
@@ -25,7 +23,7 @@ namespace PersFinanceManager.UI.ViewModels
             : base(expense, owner, dialogs)
         {
             _owner = owner;
-            _categories = categories;
+            Categories = categories;
             _savedColorIndex = expense.ColorIndex;
 
             CategoryIndex = categories.GetIndex(expense.CategoryId);
@@ -47,7 +45,7 @@ namespace PersFinanceManager.UI.ViewModels
         /// <summary>
         /// Gets the categories to choose from. The first one stands for no category.
         /// </summary>
-        public ObservableCollection<ExpenseCategoryOption> Categories => _categories.Items;
+        public ExpenseCategoryOptions Categories { get; }
 
         /// <summary>
         /// Gets or sets the selected entry of <see cref="Categories"/>.
@@ -84,7 +82,7 @@ namespace PersFinanceManager.UI.ViewModels
                 PeriodUnit = SelectedPeriodUnit,
                 ColorIndex = _savedColorIndex,
                 SortOrder = SortOrder,
-                CategoryId = _categories.GetId(CategoryIndex),
+                CategoryId = Categories.GetId(CategoryIndex),
                 DueDate = DueDate is DateTimeOffset dueDate ? DateOnly.FromDateTime(dueDate.DateTime) : null
             };
 
@@ -93,8 +91,8 @@ namespace PersFinanceManager.UI.ViewModels
         [RelayCommand]
         private async Task AddCategoryAsync()
         {
-            if (await _owner.CreateCategoryAsync(_categories) is ExpenseCategory category)
-                CategoryIndex = _categories.GetIndex(category.Id);
+            if (await _owner.CreateCategoryAsync(Categories) is ExpenseCategory category)
+                CategoryIndex = Categories.GetIndex(category.Id);
         }
 
         [RelayCommand]
