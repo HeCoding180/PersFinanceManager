@@ -5,10 +5,10 @@ using Microsoft.UI.Xaml.Automation;
 using Microsoft.UI.Xaml.Automation.Peers;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Media;
-using Microsoft.UI.Xaml.Shapes;
 using PersFinanceManager.Models.Dashboard;
 using PersFinanceManager.Resources;
 using PersFinanceManager.UI.Formatting;
+using Path = Microsoft.UI.Xaml.Shapes.Path;
 
 namespace PersFinanceManager.UI.Controls
 {
