@@ -177,6 +177,9 @@
   <data name="CategoryAssignmentDialog.NoBeneficiaryText.Text" xml:space="preserve">
     <value>This only applies to this expense. Set a beneficiary first to use a category for several expenses.</value>
   </data>
+  <data name="CategoryBox.OptionsBox.Header" xml:space="preserve">
+    <value>Category</value>
+  </data>
   <data name="Colors.Aqua" xml:space="preserve">
     <value>Aqua</value>
   </data>
@@ -824,9 +827,6 @@
   </data>
   <data name="StaticExpenseEditor.AddCategoryButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
     <value>Add category</value>
-  </data>
-  <data name="StaticExpenseEditor.CategoryBox.Header" xml:space="preserve">
-    <value>Category</value>
   </data>
   <data name="StaticExpenseEditor.ClearDueDateButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
     <value>Clear due date</value>
