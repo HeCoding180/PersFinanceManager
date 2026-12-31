@@ -5,7 +5,7 @@ using PersFinanceManager.UI.ViewModels;
 namespace PersFinanceManager.UI.Dialogs
 {
     /// <summary>
-    /// Dialog for linking variable expenses to a static one.
+    /// Dialog for linking variable expenses to a static one or a saving.
     /// </summary>
     public sealed partial class LinkAssignmentDialog : ContentDialog
     {

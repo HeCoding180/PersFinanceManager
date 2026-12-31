@@ -367,7 +367,7 @@
     <value>Delete category?</value>
   </data>
   <data name="DeleteExpenseMonthDialog.Message" xml:space="preserve">
-    <value>All variable expenses of {0} will be deleted, including the payments linked to static expenses. This can't be undone.</value>
+    <value>All variable expenses of {0} will be deleted, including the payments linked to static expenses and savings. This can't be undone.</value>
   </data>
   <data name="DeleteExpenseMonthDialog.Title" xml:space="preserve">
     <value>Delete month?</value>
@@ -379,7 +379,7 @@
     <value>Delete income?</value>
   </data>
   <data name="DeleteSavingDialog.Message" xml:space="preserve">
-    <value>"{0}" will be deleted. This can't be undone.</value>
+    <value>"{0}" will be deleted. Payments linked to it are shown as variable expenses again. This can't be undone.</value>
   </data>
   <data name="DeleteSavingDialog.Title" xml:space="preserve">
     <value>Delete saving?</value>
@@ -666,17 +666,29 @@
   <data name="LinkAssignmentDialog.DescriptionText.Text" xml:space="preserve">
     <value>Linked payments are hidden and not counted as variable expenses. This also applies to future imports.</value>
   </data>
-  <data name="LinkAssignmentDialog.Dialog.Title" xml:space="preserve">
-    <value>Link to static expense</value>
+  <data name="LinkAssignmentDialog.SavingHeader" xml:space="preserve">
+    <value>Saving</value>
   </data>
-  <data name="LinkAssignmentDialog.ExpenseBox.Header" xml:space="preserve">
+  <data name="LinkAssignmentDialog.SavingMissing" xml:space="preserve">
+    <value>There are no savings yet. Add one on the Savings page first.</value>
+  </data>
+  <data name="LinkAssignmentDialog.SavingPlaceholder" xml:space="preserve">
+    <value>Select a saving</value>
+  </data>
+  <data name="LinkAssignmentDialog.SavingTitle" xml:space="preserve">
+    <value>Link to saving</value>
+  </data>
+  <data name="LinkAssignmentDialog.StaticExpenseHeader" xml:space="preserve">
     <value>Static expense</value>
   </data>
-  <data name="LinkAssignmentDialog.ExpenseBox.PlaceholderText" xml:space="preserve">
+  <data name="LinkAssignmentDialog.StaticExpenseMissing" xml:space="preserve">
+    <value>There are no static expenses yet. Create one from this payment or in the Static section.</value>
+  </data>
+  <data name="LinkAssignmentDialog.StaticExpensePlaceholder" xml:space="preserve">
     <value>Select a static expense</value>
   </data>
-  <data name="LinkAssignmentDialog.NoExpensesText.Text" xml:space="preserve">
-    <value>There are no static expenses yet. Create one from this payment or in the Static section.</value>
+  <data name="LinkAssignmentDialog.StaticExpenseTitle" xml:space="preserve">
+    <value>Link to static expense</value>
   </data>
   <data name="MainWindow.AppTitleBar.Title" xml:space="preserve">
     <value>Personal Finance Manager</value>
@@ -958,7 +970,7 @@
     <value>Description</value>
   </data>
   <data name="VariableExpenseMonthHeader.LinkedPayments" xml:space="preserve">
-    <value>Linked to static expenses and not shown: {0} ({1})</value>
+    <value>Linked to static expenses or savings and not shown: {0} ({1})</value>
   </data>
   <data name="VariableExpensesView.AverageBar.ShareFormat" xml:space="preserve">
     <value>{0} of the average variable expenses</value>
@@ -992,6 +1004,9 @@
   </data>
   <data name="VariableExpenseView.LinkItem.Text" xml:space="preserve">
     <value>Link to static expense</value>
+  </data>
+  <data name="VariableExpenseView.LinkSavingItem.Text" xml:space="preserve">
+    <value>Link to saving</value>
   </data>
   <data name="Words.Day.Plural" xml:space="preserve">
     <value>Days</value>

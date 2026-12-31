@@ -21,7 +21,7 @@ namespace PersFinanceManager.UI.ViewModels
         private readonly List<PaymentLink> _links = [];
 
         /// <summary>
-        /// The payments that are not displayed, as they belong to static expenses.
+        /// The payments that are not displayed, as they belong to static expenses or savings.
         /// </summary>
         private readonly List<VariableExpense> _linkedExpenses = [];
 
@@ -185,14 +185,14 @@ namespace PersFinanceManager.UI.ViewModels
         }
 
         /// <summary>
-        /// Lets the user link an expense and similar ones to a static expense.
+        /// Lets the user link an expense and similar ones to a static expense or a saving.
         /// </summary>
-        public async Task LinkAsync(VariableExpenseViewModel item)
+        public async Task LinkAsync(VariableExpenseViewModel item, LinkTargetType type)
         {
             await dialogs.WaitForClosingAsync();
 
             int loadAttempt = LoadAttempt;
-            await RunDatabaseOperationAsync(() => LinkAsync(item, staticExpenseId: null, loadAttempt));
+            await RunDatabaseOperationAsync(() => LinkAsync(item, type, targetId: null, loadAttempt));
         }
 
         /// <summary>
@@ -222,7 +222,7 @@ namespace PersFinanceManager.UI.ViewModels
                 Refresh();
 
                 if (created is not null)
-                    await LinkAsync(item, created.Id, loadAttempt);
+                    await LinkAsync(item, LinkTargetType.StaticExpense, created.Id, loadAttempt);
             });
         }
 
@@ -304,7 +304,8 @@ namespace PersFinanceManager.UI.ViewModels
             List<ExpenseCategory> categories = await ExpenseCategoryStore.LoadAsync();
             List<Beneficiary> beneficiaries = await VariableExpenseStore.LoadBeneficiariesAsync();
             List<BeneficiaryRule> rules = await BeneficiaryRuleStore.LoadAsync();
-            List<StaticExpenseLink> links = await PaymentLinkStore.LoadAsync<StaticExpenseLink>();
+            List<StaticExpenseLink> staticExpenseLinks = await PaymentLinkStore.LoadAsync<StaticExpenseLink>();
+            List<SavingLink> savingLinks = await PaymentLinkStore.LoadAsync<SavingLink>();
             List<VariableExpense> expenses = await VariableExpenseStore.LoadAsync();
 
             return () =>
@@ -315,7 +316,8 @@ namespace PersFinanceManager.UI.ViewModels
                     _beneficiaries.Add(beneficiary.Id, beneficiary);
 
                 _rules.AddRange(rules);
-                _links.AddRange(links);
+                _links.AddRange(staticExpenseLinks);
+                _links.AddRange(savingLinks);
                 UpdateClassifier();
                 _linkedExpenses.AddRange(expenses.Where(_classifier.IsLinked));
 
@@ -361,12 +363,12 @@ namespace PersFinanceManager.UI.ViewModels
             };
 
         /// <summary>
-        /// Gets all imported expenses, including the ones that belong to static expenses.
+        /// Gets all imported expenses, including the ones that are not displayed.
         /// </summary>
         private IEnumerable<VariableExpense> GetExpenses()
             => Months.SelectMany(month => month).Select(item => item.Expense).Concat(_linkedExpenses);
 
-        private async Task LinkAsync(VariableExpenseViewModel item, Guid? staticExpenseId, int loadAttempt)
+        private async Task LinkAsync(VariableExpenseViewModel item, LinkTargetType type, Guid? targetId, int loadAttempt)
         {
             Beneficiary? beneficiary = _classifier.GetBeneficiary(item.Expense);
             List<string> texts = [.. GetExpenses().Select(_classifier.GetText)];
@@ -376,24 +378,37 @@ namespace PersFinanceManager.UI.ViewModels
                 _classifier.GetText(item.Expense),
                 (matchType, pattern) => texts.Count(new StaticExpenseLink { MatchType = matchType, Pattern = pattern }.IsMatch));
 
-            LinkAssignmentViewModel assignment = new(
-                await StaticExpenseStore.LoadAsync(), staticExpenseId, beneficiary?.Name, filter);
+            IReadOnlyList<RecurringItem> targets = type == LinkTargetType.Saving
+                ? await SavingStore.LoadAsync()
+                : await StaticExpenseStore.LoadAsync();
+            LinkAssignmentViewModel assignment = new(type, targets, targetId, beneficiary?.Name, filter);
 
             // The database could have been changed while the dialog was open.
             if (!await dialogs.AssignLinkAsync(assignment)
                 || loadAttempt != LoadAttempt
-                || assignment.StaticExpenseId is not Guid selectedId)
+                || assignment.TargetId is not Guid selectedId)
             {
                 return;
             }
 
-            StaticExpenseLink link = assignment.IsForBeneficiary
-                ? new StaticExpenseLink { StaticExpenseId = selectedId, BeneficiaryId = beneficiary?.Id }
+            // The description is not compared if the beneficiary is linked.
+            Guid? beneficiaryId = assignment.IsForBeneficiary ? beneficiary?.Id : null;
+            string linkedPattern = assignment.IsForBeneficiary ? "" : filter.TrimmedPattern;
+
+            PaymentLink link = type == LinkTargetType.Saving
+                ? new SavingLink
+                {
+                    SavingId = selectedId,
+                    BeneficiaryId = beneficiaryId,
+                    MatchType = filter.MatchType,
+                    Pattern = linkedPattern
+                }
                 : new StaticExpenseLink
                 {
                     StaticExpenseId = selectedId,
+                    BeneficiaryId = beneficiaryId,
                     MatchType = filter.MatchType,
-                    Pattern = filter.TrimmedPattern
+                    Pattern = linkedPattern
                 };
 
             await PaymentLinkStore.AddAsync(link);
@@ -412,7 +427,7 @@ namespace PersFinanceManager.UI.ViewModels
         }
 
         /// <summary>
-        /// Stops displaying the expenses that belong to static expenses.
+        /// Stops displaying the expenses that belong to static expenses or savings.
         /// </summary>
         private void RemoveLinkedExpenses()
         {

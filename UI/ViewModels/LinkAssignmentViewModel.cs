@@ -6,25 +6,37 @@ using PersFinanceManager.UI.Formatting;
 namespace PersFinanceManager.UI.ViewModels
 {
     /// <summary>
-    /// View model for linking the payments of a beneficiary or with a similar description to a static expense.
+    /// View model for linking the payments of a beneficiary or with a similar description
+    /// to a static expense or a saving.
     /// </summary>
     public sealed partial class LinkAssignmentViewModel : ObservableObject
     {
-        private readonly IReadOnlyList<StaticExpense> _expenses;
+        private readonly IReadOnlyList<RecurringItem> _targets;
 
-        /// <param name="expenses">The static expenses to choose from.</param>
-        /// <param name="selectedId">Id of the initially selected static expense, or <see langword="null"/> for none.</param>
+        /// <param name="type">What the payments are linked to.</param>
+        /// <param name="targets">The static expenses or savings to choose from.</param>
+        /// <param name="selectedId">Id of the initially selected target, or <see langword="null"/> for none.</param>
         /// <param name="beneficiary">Name of the beneficiary, or <see langword="null"/> if it is not known.</param>
         /// <param name="filter">Defines which descriptions are linked if the beneficiary is not used.</param>
         public LinkAssignmentViewModel(
-            IReadOnlyList<StaticExpense> expenses, Guid? selectedId, string? beneficiary, DescriptionFilterViewModel filter)
+            LinkTargetType type,
+            IReadOnlyList<RecurringItem> targets,
+            Guid? selectedId,
+            string? beneficiary,
+            DescriptionFilterViewModel filter)
         {
-            _expenses = expenses;
+            _targets = targets;
 
-            Expenses = expenses
-                .Select(expense => $"{expense.Name} ({AmountFormatter.Format(-expense.Amount)})")
+            Title = ResourceManager.GetString($"LinkAssignmentDialog/{type}Title");
+            TargetHeader = ResourceManager.GetString($"LinkAssignmentDialog/{type}Header");
+            TargetPlaceholder = ResourceManager.GetString($"LinkAssignmentDialog/{type}Placeholder");
+            NoTargetsText = ResourceManager.GetString($"LinkAssignmentDialog/{type}Missing");
+
+            int sign = type == LinkTargetType.Saving ? 1 : -1;
+            Targets = targets
+                .Select(target => $"{target.Name} ({AmountFormatter.Format(sign * target.Amount)})")
                 .ToList();
-            ExpenseIndex = expenses.ToList().FindIndex(expense => expense.Id == selectedId);
+            TargetIndex = targets.ToList().FindIndex(target => target.Id == selectedId);
             HasBeneficiary = beneficiary is not null;
             BeneficiaryText = string.Format(ResourceManager.GetString("LinkAssignmentDialog/BeneficiaryScope"), beneficiary);
             IsForBeneficiary = HasBeneficiary;
@@ -32,21 +44,32 @@ namespace PersFinanceManager.UI.ViewModels
             Filter.PropertyChanged += (_, _) => OnPropertyChanged(nameof(CanSave));
         }
 
+        public string Title { get; }
+
+        public string TargetHeader { get; }
+
+        public string TargetPlaceholder { get; }
+
         /// <summary>
-        /// Gets the static expenses to choose from.
+        /// Gets the static expenses or savings to choose from.
         /// </summary>
-        public IReadOnlyList<string> Expenses { get; }
+        public IReadOnlyList<string> Targets { get; }
 
-        public bool HasNoExpenses => Expenses.Count == 0;
+        public bool HasNoTargets => Targets.Count == 0;
 
         /// <summary>
-        /// Gets or sets the selected entry of <see cref="Expenses"/>. This is -1 if nothing is selected.
+        /// Gets the text that is displayed if there are no <see cref="Targets"/>.
+        /// </summary>
+        public string NoTargetsText { get; }
+
+        /// <summary>
+        /// Gets or sets the selected entry of <see cref="Targets"/>. This is -1 if nothing is selected.
         /// </summary>
         [ObservableProperty]
         [NotifyPropertyChangedFor(nameof(CanSave))]
-        public partial int ExpenseIndex { get; set; }
+        public partial int TargetIndex { get; set; }
 
-        public Guid? StaticExpenseId => _expenses.ElementAtOrDefault(ExpenseIndex)?.Id;
+        public Guid? TargetId => _targets.ElementAtOrDefault(TargetIndex)?.Id;
 
         public bool HasBeneficiary { get; }
 
@@ -67,6 +90,6 @@ namespace PersFinanceManager.UI.ViewModels
 
         public DescriptionFilterViewModel Filter { get; }
 
-        public bool CanSave => StaticExpenseId is not null && (IsForBeneficiary || Filter.IsValid);
+        public bool CanSave => TargetId is not null && (IsForBeneficiary || Filter.IsValid);
     }
 }

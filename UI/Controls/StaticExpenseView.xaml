@@ -18,7 +18,9 @@
         <StackPanel Spacing="12">
             <controls:RecurringItemHeader ViewModel="{x:Bind ViewModel, Mode=OneWay}" />
             <controls:StaticExpenseEditor ViewModel="{x:Bind ViewModel, Mode=OneWay}" />
-            <controls:PaymentLinksView ViewModel="{x:Bind ViewModel.Links, Mode=OneWay}" Visibility="{x:Bind ViewModel.Links.HasItems, Mode=OneWay, FallbackValue=Collapsed}" />
+            <controls:PaymentLinksView
+                ViewModel="{x:Bind ViewModel.Links, Mode=OneWay}"
+                Visibility="{x:Bind ViewModel.Links.HasItems, Mode=OneWay, FallbackValue=Collapsed}" />
         </StackPanel>
     </Border>
 </UserControl>

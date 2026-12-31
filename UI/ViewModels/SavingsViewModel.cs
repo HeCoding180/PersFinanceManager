@@ -36,8 +36,13 @@ namespace PersFinanceManager.UI.ViewModels
             Budget budget = await BudgetStore.LoadAsync(DateOnly.FromDateTime(DateTime.Today));
             List<Saving> savings = await SavingStore.LoadAsync();
 
+            ILookup<Guid, SavingLink> links = (await PaymentLinkStore.LoadAsync<SavingLink>()).ToLookup(link => link.SavingId);
+            Dictionary<Guid, string> beneficiaries = (await VariableExpenseStore.LoadBeneficiariesAsync())
+                .ToDictionary(beneficiary => beneficiary.Id, beneficiary => beneficiary.Name);
+
             _budget = budget;
-            return savings.ConvertAll(saving => new SavingViewModel(saving, this, dialogs));
+            return savings.ConvertAll(
+                saving => new SavingViewModel(saving, CreateLinks(links[saving.Id], beneficiaries), this, dialogs));
         }
 
         protected override Task SaveItemsAsync(params RecurringItemViewModel[] items)
@@ -47,7 +52,9 @@ namespace PersFinanceManager.UI.ViewModels
 
         protected override async Task<RecurringItemViewModel?> CreateItemAsync(int colorIndex, int sortOrder)
         {
-            SavingViewModel saving = new(new Saving { ColorIndex = colorIndex, SortOrder = sortOrder }, this, dialogs);
+            SavingViewModel saving = new(
+                new Saving { ColorIndex = colorIndex, SortOrder = sortOrder }, CreateLinks([], []), this, dialogs);
+
             return await dialogs.EditNewSavingAsync(saving) ? saving : null;
         }
 
@@ -56,5 +63,13 @@ namespace PersFinanceManager.UI.ViewModels
             foreach (SavingViewModel saving in Items.Cast<SavingViewModel>())
                 saving.UpdateLeftover();
         }
+
+        //   ---   Private Methods   ---
+
+        private PaymentLinksViewModel CreateLinks(IEnumerable<SavingLink> links, Dictionary<Guid, string> beneficiaries)
+            => new(
+                links,
+                beneficiaries,
+                id => RunDatabaseOperationAsync(() => PaymentLinkStore.DeleteAsync<SavingLink>(id)));
     }
 }
