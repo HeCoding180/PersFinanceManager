@@ -37,6 +37,8 @@ Use the **...** menus to rename, move or delete entries. For deductions, it appe
 
 Costs that stay about the same, such as an insurance, a tax or a subscription. Select **+** to add one and enter the amount as a positive number. Totals, breakdown bar and menus work as for income streams, but show negative amounts.
 
+![Static expenses with their monthly and yearly cost](docs/images/static-expenses.png)
+
 - **Due date:** Pick any date on which the expense is due. The next one is calculated using the time period.
 - **Category:** Select an existing category, or **+** next to the list to create one.
 - **Monthly and yearly cost:** Shown next to the name for every time period.
@@ -45,6 +47,8 @@ Costs that stay about the same, such as an insurance, a tax or a subscription. S
 ### Variable
 
 Everything else, such as groceries. Export a CSV file from your bank, select **Import CSV file** and check the preview before you import it.
+
+![The import dialog with a preview of the expenses](docs/images/csv-import.png)
 
 - **Time frame:** Import the entire file, a single month or a custom time frame. Expenses that were already imported are skipped.
 - **Columns and file format:** Both are detected. If the preview is wrong, select the columns yourself or open **File format**. The settings are used again for files with the same column names.
