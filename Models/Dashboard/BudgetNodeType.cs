@@ -20,6 +20,24 @@ namespace PersFinanceManager.Models.Dashboard
         Investments,
 
         /// <summary>The unused part of the income.</summary>
-        Leftover
+        Leftover,
+
+        /// <summary>A single static expense.</summary>
+        StaticExpense,
+
+        /// <summary>All variable expenses of a beneficiary. The id is empty if the beneficiary is not known.</summary>
+        Beneficiary,
+
+        /// <summary>The id is empty for expenses without a category.</summary>
+        Category,
+
+        /// <summary>A single saving.</summary>
+        Saving,
+
+        /// <summary>The smallest items of a column that has too many of them.</summary>
+        Other,
+
+        /// <summary>The same as <see cref="Other"/> for a column of categories.</summary>
+        OtherCategories
     }
 }

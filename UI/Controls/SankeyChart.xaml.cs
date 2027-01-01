@@ -1,38 +1,54 @@
-using global::Windows.Foundation;
-using global::Windows.UI;
+using System.Diagnostics;
+using global::Windows.UI.ViewManagement;
 using Microsoft.UI.Xaml;
-using Microsoft.UI.Xaml.Automation;
-using Microsoft.UI.Xaml.Automation.Peers;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Media;
 using PersFinanceManager.Models.Dashboard;
-using PersFinanceManager.Resources;
-using PersFinanceManager.UI.Formatting;
-using Path = Microsoft.UI.Xaml.Shapes.Path;
 
 namespace PersFinanceManager.UI.Controls
 {
     /// <summary>
     /// Sankey diagram of a <see cref="BudgetGraph"/>. The height of the bars and flows shows the amount.
-    /// Hovering over a bar or its label shows the details.
+    /// If the graph changes, the nodes move to their new position.
     /// </summary>
     public sealed partial class SankeyChart : UserControl
     {
         private const double MIN_HEIGHT = 400;
-        private const double MIN_COLUMN_WIDTH = 136;
-        private const double BAR_CORNER_RADIUS = 4;
-        private const double LABEL_SPACING = 8;
-        private const double FLOW_OPACITY = 0.3;
+        private const double MIN_COLUMN_WIDTH = 148;
+
+        private static readonly TimeSpan _transitionDuration = TimeSpan.FromMilliseconds(450);
 
         public static readonly DependencyProperty GraphProperty = DependencyProperty.Register(
             nameof(Graph), typeof(BudgetGraph), typeof(SankeyChart),
-            new PropertyMetadata(BudgetGraph.Empty, (sender, _) => ((SankeyChart)sender).Update()));
+            new PropertyMetadata(BudgetGraph.Empty, (sender, _) => ((SankeyChart)sender).Update(animate: true)));
+
+        private readonly UISettings _uiSettings = new();
+        private readonly Stopwatch _transitionTime = new();
+        private readonly Dictionary<BudgetNodeKey, SankeyNodeView> _nodes = [];
+        private readonly Dictionary<BudgetFlow, SankeyFlowView> _flows = [];
+
+        /// <summary>
+        /// The currently displayed layout, or <see langword="null"/> if there is none.
+        /// </summary>
+        private SankeyLayout? _layout;
+
+        /// <summary>
+        /// The running transition, or <see langword="null"/> if there is none.
+        /// </summary>
+        private SankeyTransition? _transition;
 
         public SankeyChart()
         {
             InitializeComponent();
-            ActualThemeChanged += (_, _) => Update();
+
+            ActualThemeChanged += (_, _) => Update(animate: false);
+            Unloaded += (_, _) => EndTransition();
         }
+
+        /// <summary>
+        /// Raised when the user clicks a node or activates it with the keyboard.
+        /// </summary>
+        public event EventHandler<BudgetNode>? NodeClicked;
 
         public BudgetGraph Graph
         {
@@ -43,162 +59,122 @@ namespace PersFinanceManager.UI.Controls
         private void Scroller_SizeChanged(object sender, SizeChangedEventArgs e)
         {
             if (e.NewSize.Width != e.PreviousSize.Width)
-                Update();
+                Update(animate: false);
         }
 
-        private void Update()
+        private void Update(bool animate)
         {
-            ChartCanvas.Children.Clear();
+            EndTransition();
 
-            if (Scroller.ActualWidth <= 0 || Graph.Nodes.Count == 0)
+            if (Scroller.ActualWidth <= 0)
                 return;
 
             int columnCount = Graph.Nodes.Select(node => node.Column).Distinct().Count();
             double width = Math.Max(Scroller.ActualWidth, columnCount * MIN_COLUMN_WIDTH);
             SankeyLayout layout = SankeyLayout.Create(Graph, width, MIN_HEIGHT);
 
-            ChartCanvas.Width = width;
-            ChartCanvas.Height = layout.Height;
+            ChartGrid.Width = width;
+            UpdateNodes();
+            UpdateFlows();
 
-            Dictionary<BudgetNodeKey, BudgetNode> nodes = Graph.Nodes.ToDictionary(node => node.Key);
-
-            // The labels are on top of the flows.
-            foreach (SankeyFlowLayout flow in layout.Flows)
-                ChartCanvas.Children.Add(CreateFlow(flow, nodes[flow.Flow.Source], nodes[flow.Flow.Target]));
-
-            foreach (SankeyNodeLayout node in layout.Nodes)
-                AddNode(node);
+            if (animate && _layout is { Nodes.Count: > 0 } && layout.Nodes.Count > 0 && _uiSettings.AnimationsEnabled)
+            {
+                StartTransition(new SankeyTransition(_layout, layout));
+            }
+            else
+            {
+                Arrange(layout);
+            }
         }
 
         /// <summary>
-        /// Creates a curved band that changes from the color of its source to the one of its target.
+        /// Creates the missing nodes. Existing ones are used again, so they can move and keep the keyboard focus.
         /// </summary>
-        private Path CreateFlow(SankeyFlowLayout flow, BudgetNode source, BudgetNode target)
+        private void UpdateNodes()
         {
-            double middleX = (flow.StartX + flow.EndX) / 2;
-            double startBottom = flow.StartY + flow.Thickness;
-            double endBottom = flow.EndY + flow.Thickness;
+            HashSet<BudgetNodeKey> keys = [.. Graph.Nodes.Select(node => node.Key)];
 
-            PathFigure figure = new() { StartPoint = new Point(flow.StartX, flow.StartY), IsClosed = true };
-
-            figure.Segments.Add(new BezierSegment
+            foreach (BudgetNodeKey key in _nodes.Keys.Where(key => !keys.Contains(key)).ToList())
             {
-                Point1 = new Point(middleX, flow.StartY),
-                Point2 = new Point(middleX, flow.EndY),
-                Point3 = new Point(flow.EndX, flow.EndY)
-            });
-            figure.Segments.Add(new LineSegment { Point = new Point(flow.EndX, endBottom) });
-            figure.Segments.Add(new BezierSegment
-            {
-                Point1 = new Point(middleX, endBottom),
-                Point2 = new Point(middleX, startBottom),
-                Point3 = new Point(flow.StartX, startBottom)
-            });
-
-            PathGeometry geometry = new();
-            geometry.Figures.Add(figure);
-
-            LinearGradientBrush brush = new() { StartPoint = new Point(0, 0), EndPoint = new Point(1, 0) };
-            brush.GradientStops.Add(new GradientStop { Color = GetColor(source), Offset = 0 });
-            brush.GradientStops.Add(new GradientStop { Color = GetColor(target), Offset = 1 });
-
-            return new Path { Data = geometry, Fill = brush, Opacity = FLOW_OPACITY };
-        }
-
-        private void AddNode(SankeyNodeLayout layout)
-        {
-            double height = Math.Max(layout.Height, SankeyLayout.LABEL_HEIGHT);
-
-            Grid container = new()
-            {
-                // Without a background, only the bar and the text would react to the pointer.
-                Background = new SolidColorBrush(Microsoft.UI.Colors.Transparent),
-                Height = height,
-                MaxWidth = layout.Width,
-                ColumnSpacing = LABEL_SPACING
-            };
-
-            container.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
-            container.ColumnDefinitions.Add(new ColumnDefinition());
-
-            container.Children.Add(new Border
-            {
-                Background = new SolidColorBrush(GetColor(layout.Node)),
-                CornerRadius = new CornerRadius(Math.Min(BAR_CORNER_RADIUS, layout.Height / 2)),
-                Width = SankeyLayout.BAR_WIDTH,
-                Height = layout.Height,
-                VerticalAlignment = VerticalAlignment.Center
-            });
-
-            StackPanel label = CreateLabel(layout.Node);
-            Grid.SetColumn(label, 1);
-            container.Children.Add(label);
-
-            ToolTipService.SetToolTip(container, new ToolTip { Content = CreateDetails(layout.Node) });
-            AutomationProperties.SetName(container, $"{GetName(layout.Node)}, {AmountFormatter.Format(layout.Node.MonthlyAmount)}");
-            AutomationProperties.SetAccessibilityView(container, AccessibilityView.Content);
-
-            Canvas.SetLeft(container, layout.X);
-            Canvas.SetTop(container, layout.CenterY - height / 2);
-            ChartCanvas.Children.Add(container);
-        }
-
-        private static StackPanel CreateLabel(BudgetNode node)
-        {
-            StackPanel label = new() { VerticalAlignment = VerticalAlignment.Center };
-
-            label.Children.Add(new TextBlock
-            {
-                Text = GetName(node),
-                Style = GetStyle("BodyStrongTextBlockStyle"),
-                TextTrimming = TextTrimming.CharacterEllipsis,
-                TextWrapping = TextWrapping.NoWrap
-            });
-
-            TextBlock amount = new()
-            {
-                Text = AmountFormatter.Format(node.MonthlyAmount),
-                Style = GetStyle("CaptionTextBlockStyle"),
-                TextTrimming = TextTrimming.CharacterEllipsis,
-                TextWrapping = TextWrapping.NoWrap
-            };
-
-            if (node.Key.Type == BudgetNodeType.Shortfall)
-                amount.Foreground = (Brush)Application.Current.Resources["SystemFillColorCriticalBrush"];
-
-            label.Children.Add(amount);
-            return label;
-        }
-
-        private StackPanel CreateDetails(BudgetNode node)
-        {
-            StackPanel details = new() { Spacing = 2 };
-
-            details.Children.Add(new TextBlock { Text = GetName(node), Style = GetStyle("BodyStrongTextBlockStyle") });
-
-            // The share of the total income itself is always 100 %.
-            if (node.Key.Type != BudgetNodeType.Income && Graph.GetIncomeShare(node) is double share)
-            {
-                details.Children.Add(new TextBlock
-                {
-                    Text = string.Format(ResourceManager.GetString("SankeyChart/ShareText"), share.ToString("P1"))
-                });
+                NodesCanvas.Children.Remove(_nodes[key]);
+                _nodes.Remove(key);
             }
 
-            details.Children.Add(new TextBlock { Text = FormatAmount("MonthlyAmount", node.MonthlyAmount) });
-            details.Children.Add(new TextBlock { Text = FormatAmount("YearlyAmount", node.YearlyAmount) });
+            for (int i = 0; i < Graph.Nodes.Count; i++)
+            {
+                BudgetNode node = Graph.Nodes[i];
 
-            return details;
+                if (!_nodes.TryGetValue(node.Key, out SankeyNodeView? view))
+                {
+                    view = new SankeyNodeView();
+                    view.Clicked += (_, clickedNode) => NodeClicked?.Invoke(this, clickedNode);
+
+                    _nodes.Add(node.Key, view);
+                    NodesCanvas.Children.Add(view);
+                }
+
+                view.SetNode(node, Graph, i);
+            }
         }
 
-        private Color GetColor(BudgetNode node) => ItemColors.CreateBrush(node.ColorIndex, ActualTheme).Color;
+        private void UpdateFlows()
+        {
+            Dictionary<BudgetNodeKey, BudgetNode> nodes = Graph.Nodes.ToDictionary(node => node.Key);
 
-        private static string GetName(BudgetNode node)
-            => node.Name ?? ResourceManager.GetString($"SankeyChart/{node.Key.Type}");
+            FlowsCanvas.Children.Clear();
+            _flows.Clear();
 
-        private static string FormatAmount(string name, decimal amount)
-            => string.Format(ResourceManager.GetGenericString(name), AmountFormatter.Format(amount));
+            foreach (BudgetFlow flow in Graph.Flows)
+            {
+                SankeyFlowView view = new(nodes[flow.Source], nodes[flow.Target], ActualTheme);
 
-        private static Style GetStyle(string name) => (Style)Application.Current.Resources[name];
+                _flows.Add(flow, view);
+                FlowsCanvas.Children.Add(view.Element);
+            }
+        }
+
+        private void Arrange(SankeyLayout layout)
+        {
+            _layout = layout;
+            ChartGrid.Height = layout.Height;
+
+            foreach (SankeyNodeLayout node in layout.Nodes)
+                _nodes[node.Node.Key].Arrange(node);
+
+            foreach (SankeyFlowLayout flow in layout.Flows)
+                _flows[flow.Flow].Arrange(flow);
+        }
+
+        private void StartTransition(SankeyTransition transition)
+        {
+            _transition = transition;
+            _transitionTime.Restart();
+            Arrange(transition.GetLayout(0));
+
+            CompositionTarget.Rendering += CompositionTarget_Rendering;
+        }
+
+        private void CompositionTarget_Rendering(object? sender, object e)
+        {
+            double progress = Math.Min(1, _transitionTime.Elapsed / _transitionDuration);
+
+            // Starts fast and slows down at the end.
+            Arrange(_transition!.GetLayout(1 - Math.Pow(1 - progress, 3)));
+
+            if (progress >= 1)
+                EndTransition();
+        }
+
+        /// <remarks>
+        /// The event is static, so it would keep the chart alive.
+        /// </remarks>
+        private void EndTransition()
+        {
+            if (_transition is null)
+                return;
+
+            CompositionTarget.Rendering -= CompositionTarget_Rendering;
+            _transition = null;
+        }
     }
 }

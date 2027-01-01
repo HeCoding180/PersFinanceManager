@@ -315,6 +315,12 @@
   <data name="DashboardPage.MonthlyLeftoverText.Text" xml:space="preserve">
     <value>Left over per month</value>
   </data>
+  <data name="DashboardPage.Overview" xml:space="preserve">
+    <value>Overview</value>
+  </data>
+  <data name="DashboardPage.PathBar.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Displayed part</value>
+  </data>
   <data name="DashboardPage.TitleText.Text" xml:space="preserve">
     <value>Dashboard</value>
   </data>
@@ -885,6 +891,9 @@
   <data name="RenameDialog.NameBox.Header" xml:space="preserve">
     <value>Name</value>
   </data>
+  <data name="SankeyChart.Beneficiary" xml:space="preserve">
+    <value>Unknown beneficiary</value>
+  </data>
   <data name="SankeyChart.Expenses" xml:space="preserve">
     <value>Expenses</value>
   </data>
@@ -896,6 +905,9 @@
   </data>
   <data name="SankeyChart.Leftover" xml:space="preserve">
     <value>Left over</value>
+  </data>
+  <data name="SankeyChart.Other" xml:space="preserve">
+    <value>Other ({0})</value>
   </data>
   <data name="SankeyChart.Savings" xml:space="preserve">
     <value>Savings</value>
