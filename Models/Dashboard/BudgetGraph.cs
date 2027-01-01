@@ -16,5 +16,30 @@ namespace PersFinanceManager.Models.Dashboard
         /// </summary>
         public double? GetIncomeShare(BudgetNode node)
             => YearlyIncome > 0 ? (double)(node.YearlyAmount / YearlyIncome) : null;
+
+        /// <summary>
+        /// Gets all flows that lead to a node and all flows its money continues to.
+        /// </summary>
+        public IReadOnlySet<BudgetFlow> GetConnectedFlows(BudgetNodeKey key)
+        {
+            HashSet<BudgetFlow> connected = [];
+
+            Follow(Flows.ToLookup(flow => flow.Target), flow => flow.Source);
+            Follow(Flows.ToLookup(flow => flow.Source), flow => flow.Target);
+
+            return connected;
+
+            void Follow(ILookup<BudgetNodeKey, BudgetFlow> flows, Func<BudgetFlow, BudgetNodeKey> getNext)
+            {
+                Queue<BudgetNodeKey> keys = new();
+                keys.Enqueue(key);
+
+                while (keys.TryDequeue(out BudgetNodeKey current))
+                {
+                    foreach (BudgetFlow flow in flows[current].Where(connected.Add))
+                        keys.Enqueue(getNext(flow));
+                }
+            }
+        }
     }
 }

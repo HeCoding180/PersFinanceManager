@@ -22,6 +22,10 @@ namespace PersFinanceManager.UI.Controls
             nameof(Graph), typeof(BudgetGraph), typeof(SankeyChart),
             new PropertyMetadata(BudgetGraph.Empty, (sender, _) => ((SankeyChart)sender).Update(animate: true)));
 
+        public static readonly DependencyProperty HighlightedKeyProperty = DependencyProperty.Register(
+            nameof(HighlightedKey), typeof(BudgetNodeKey?), typeof(SankeyChart),
+            new PropertyMetadata(null, (sender, _) => ((SankeyChart)sender).UpdateHighlight()));
+
         private readonly UISettings _uiSettings = new();
         private readonly Stopwatch _transitionTime = new();
         private readonly Dictionary<BudgetNodeKey, SankeyNodeView> _nodes = [];
@@ -36,6 +40,11 @@ namespace PersFinanceManager.UI.Controls
         /// The running transition, or <see langword="null"/> if there is none.
         /// </summary>
         private SankeyTransition? _transition;
+
+        /// <summary>
+        /// The node or flow below the pointer, or <see langword="null"/> if there is none.
+        /// </summary>
+        private object? _hovered;
 
         public SankeyChart()
         {
@@ -56,6 +65,16 @@ namespace PersFinanceManager.UI.Controls
             set => SetValue(GraphProperty, value);
         }
 
+        /// <summary>
+        /// Gets or sets the key of the node that is highlighted while the pointer is somewhere else,
+        /// or <see langword="null"/> if there is none.
+        /// </summary>
+        public BudgetNodeKey? HighlightedKey
+        {
+            get => (BudgetNodeKey?)GetValue(HighlightedKeyProperty);
+            set => SetValue(HighlightedKeyProperty, value);
+        }
+
         private void Scroller_SizeChanged(object sender, SizeChangedEventArgs e)
         {
             if (e.NewSize.Width != e.PreviousSize.Width)
@@ -74,8 +93,10 @@ namespace PersFinanceManager.UI.Controls
             SankeyLayout layout = SankeyLayout.Create(Graph, width, MIN_HEIGHT);
 
             ChartGrid.Width = width;
+            _hovered = null;
             UpdateNodes();
             UpdateFlows();
+            UpdateHighlight();
 
             if (animate && _layout is { Nodes.Count: > 0 } && layout.Nodes.Count > 0 && _uiSettings.AnimationsEnabled)
             {
@@ -108,6 +129,8 @@ namespace PersFinanceManager.UI.Controls
                 {
                     view = new SankeyNodeView();
                     view.Clicked += (_, clickedNode) => NodeClicked?.Invoke(this, clickedNode);
+                    view.HoverStarted += (_, hoveredNode) => StartHover(hoveredNode.Key);
+                    view.HoverEnded += (_, hoveredNode) => EndHover(hoveredNode.Key);
 
                     _nodes.Add(node.Key, view);
                     NodesCanvas.Children.Add(view);
@@ -126,11 +149,53 @@ namespace PersFinanceManager.UI.Controls
 
             foreach (BudgetFlow flow in Graph.Flows)
             {
-                SankeyFlowView view = new(nodes[flow.Source], nodes[flow.Target], ActualTheme);
+                SankeyFlowView view = new(flow, nodes[flow.Source], nodes[flow.Target], ActualTheme);
+                view.Element.PointerEntered += (_, _) => StartHover(flow);
+                view.Element.PointerExited += (_, _) => EndHover(flow);
 
                 _flows.Add(flow, view);
                 FlowsCanvas.Children.Add(view.Element);
             }
+        }
+
+        private void StartHover(object item)
+        {
+            _hovered = item;
+            UpdateHighlight();
+        }
+
+        private void EndHover(object item)
+        {
+            // The pointer could have entered the next one already.
+            if (!item.Equals(_hovered))
+                return;
+
+            _hovered = null;
+            UpdateHighlight();
+        }
+
+        /// <summary>
+        /// Emphasizes the hovered flow, or everything that is connected to the hovered or highlighted node.
+        /// </summary>
+        private void UpdateHighlight()
+        {
+            BudgetNodeKey? key = _hovered as BudgetNodeKey? ?? (_hovered is null ? HighlightedKey : null);
+
+            // The key can belong to the next graph.
+            if (key is not null && !_nodes.ContainsKey(key.Value))
+                key = null;
+
+            IReadOnlySet<BudgetFlow>? flows = _hovered is BudgetFlow hoveredFlow
+                ? new HashSet<BudgetFlow> { hoveredFlow }
+                : key is null ? null : Graph.GetConnectedFlows(key.Value);
+
+            HashSet<BudgetNodeKey> connectedNodes = [.. flows?.SelectMany(flow => new[] { flow.Source, flow.Target }) ?? []];
+
+            foreach ((BudgetFlow flow, SankeyFlowView view) in _flows)
+                view.SetHighlighted(flows?.Contains(flow));
+
+            foreach ((BudgetNodeKey nodeKey, SankeyNodeView view) in _nodes)
+                view.SetDimmed(flows is not null && nodeKey != key && !connectedNodes.Contains(nodeKey));
         }
 
         private void Arrange(SankeyLayout layout)

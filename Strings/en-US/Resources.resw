@@ -156,6 +156,60 @@
   <data name="BeneficiaryEditorDialog.RulesText.Text" xml:space="preserve">
     <value>Rules</value>
   </data>
+  <data name="BudgetNodeDetailsView.AboveAverage" xml:space="preserve">
+    <value>{0} higher</value>
+  </data>
+  <data name="BudgetNodeDetailsView.Amount" xml:space="preserve">
+    <value>Amount per time period</value>
+  </data>
+  <data name="BudgetNodeDetailsView.AverageComparison" xml:space="preserve">
+    <value>Compared to the average</value>
+  </data>
+  <data name="BudgetNodeDetailsView.BelowAverage" xml:space="preserve">
+    <value>{0} lower</value>
+  </data>
+  <data name="BudgetNodeDetailsView.Category" xml:space="preserve">
+    <value>Category</value>
+  </data>
+  <data name="BudgetNodeDetailsView.Deductions" xml:space="preserve">
+    <value>Deductions per time period</value>
+  </data>
+  <data name="BudgetNodeDetailsView.EqualToAverage" xml:space="preserve">
+    <value>The same</value>
+  </data>
+  <data name="BudgetNodeDetailsView.LastPayment" xml:space="preserve">
+    <value>Last payment</value>
+  </data>
+  <data name="BudgetNodeDetailsView.Monthly" xml:space="preserve">
+    <value>Per month</value>
+  </data>
+  <data name="BudgetNodeDetailsView.NextDue" xml:space="preserve">
+    <value>Next due</value>
+  </data>
+  <data name="BudgetNodeDetailsView.Period" xml:space="preserve">
+    <value>Time period</value>
+  </data>
+  <data name="BudgetNodeDetailsView.Saved" xml:space="preserve">
+    <value>Already saved</value>
+  </data>
+  <data name="BudgetNodeDetailsView.Share" xml:space="preserve">
+    <value>Share of the income</value>
+  </data>
+  <data name="BudgetNodeDetailsView.Target" xml:space="preserve">
+    <value>Target amount</value>
+  </data>
+  <data name="BudgetNodeDetailsView.TargetBar.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Reached part of the target amount</value>
+  </data>
+  <data name="BudgetNodeDetailsView.TargetTime" xml:space="preserve">
+    <value>Time until the target is reached</value>
+  </data>
+  <data name="BudgetNodeDetailsView.VariableMonth" xml:space="preserve">
+    <value>Variable, {0}</value>
+  </data>
+  <data name="BudgetNodeDetailsView.Yearly" xml:space="preserve">
+    <value>Per year</value>
+  </data>
   <data name="CategoryAssignmentDialog.BeneficiaryScope" xml:space="preserve">
     <value>For all expenses of "{0}"</value>
   </data>
@@ -561,6 +615,9 @@
   <data name="Generic.EditItem.Text" xml:space="preserve">
     <value>Edit</value>
   </data>
+  <data name="Generic.EveryPeriod" xml:space="preserve">
+    <value>Every {0} {1}</value>
+  </data>
   <data name="Generic.Import" xml:space="preserve">
     <value>Import</value>
   </data>
@@ -843,6 +900,12 @@
   <data name="MainWindow.SavingsItem.Content" xml:space="preserve">
     <value>Savings</value>
   </data>
+  <data name="MonthlyAmountChart.Average" xml:space="preserve">
+    <value>Average: {0}</value>
+  </data>
+  <data name="MonthlyAmountChart.TitleText.Text" xml:space="preserve">
+    <value>Variable expenses per month</value>
+  </data>
   <data name="PaymentLinksView.DeleteLinkButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
     <value>Remove link</value>
   </data>
@@ -896,6 +959,9 @@
   </data>
   <data name="SankeyChart.Expenses" xml:space="preserve">
     <value>Expenses</value>
+  </data>
+  <data name="SankeyChart.FlowText" xml:space="preserve">
+    <value>{0} to {1}</value>
   </data>
   <data name="SankeyChart.Income" xml:space="preserve">
     <value>Total income</value>

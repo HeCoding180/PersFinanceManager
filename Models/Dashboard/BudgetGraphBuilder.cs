@@ -247,7 +247,7 @@ namespace PersFinanceManager.Models.Dashboard
         /// Gets the key of a category, which has an empty id if there is none or if it doesn't exist anymore.
         /// </summary>
         private BudgetNodeKey GetCategoryKey(Guid? id)
-            => new(BudgetNodeType.Category, id is Guid categoryId && _categories.ContainsKey(categoryId) ? categoryId : Guid.Empty);
+            => new(BudgetNodeType.Category, _details.GetCategoryId(id));
 
         /// <summary>
         /// Gets the node of a category, or the one it was combined into.

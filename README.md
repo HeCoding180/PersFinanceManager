@@ -14,7 +14,7 @@ A personal finance manager that helps getting an overview of expenses, increase 
 
 ## Dashboard
 
-Shows where your income comes from and what it is used for in an average month. The higher a bar, the larger the amount. Point at a bar to see its yearly amount and its share of the income.
+Shows where your income comes from and what it is used for in an average month. The higher a bar, the larger the amount. Point at a bar to see its yearly amount, its share of the income and everything it is connected to.
 
 Click a bar with an arrow to see what it consists of:
 
@@ -25,6 +25,8 @@ Click a bar with an arrow to see what it consists of:
 - **A category:** All of its static expenses and beneficiaries.
 
 To go back, use the path above the diagram, or click the same bar again. **Other** combines the smallest amounts, click it to see all of them.
+
+Clicking a bar also shows more about it below the diagram, for example how much you spent per month or when an expense is due next. Months that don't count for the average are lighter.
 
 If you use more than you receive, the missing part is shown in red as **Not covered**.
 

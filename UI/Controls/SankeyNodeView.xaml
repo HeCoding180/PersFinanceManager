@@ -14,6 +14,10 @@
         Click="NodeButton_Click"
         CornerRadius="4"
         FocusVisualMargin="-2"
+        GotFocus="NodeButton_GotFocus"
+        LostFocus="NodeButton_LostFocus"
+        PointerEntered="NodeButton_PointerEntered"
+        PointerExited="NodeButton_PointerExited"
         UseSystemFocusVisuals="True">
         <Button.Template>
             <!-- The transparent background lets the entire area react to the pointer -->
