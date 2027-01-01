@@ -11,6 +11,12 @@
                 <!-- Other merged dictionaries here -->
             </ResourceDictionary.MergedDictionaries>
             <!-- Other app resources here -->
+
+            <!-- Dialogs don't scroll their content. The margin and padding place the scroll bar next to it. -->
+            <Style x:Key="DialogScrollViewerStyle" TargetType="ScrollViewer">
+                <Setter Property="Margin" Value="-24,0" />
+                <Setter Property="Padding" Value="24,0" />
+            </Style>
         </ResourceDictionary>
     </Application.Resources>
 </Application>
