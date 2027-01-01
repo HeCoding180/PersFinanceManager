@@ -76,7 +76,7 @@
                         </StackPanel>
                     </StackPanel>
 
-                    <controls:BudgetChart Steps="{x:Bind ViewModel.Steps, Mode=OneWay}" />
+                    <controls:SankeyChart Graph="{x:Bind ViewModel.Graph, Mode=OneWay}" />
                 </StackPanel>
             </Border>
         </ScrollViewer>

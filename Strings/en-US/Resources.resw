@@ -156,24 +156,6 @@
   <data name="BeneficiaryEditorDialog.RulesText.Text" xml:space="preserve">
     <value>Rules</value>
   </data>
-  <data name="BudgetChart.Expenses" xml:space="preserve">
-    <value>Expenses</value>
-  </data>
-  <data name="BudgetChart.Income" xml:space="preserve">
-    <value>Income</value>
-  </data>
-  <data name="BudgetChart.Investments" xml:space="preserve">
-    <value>Investments</value>
-  </data>
-  <data name="BudgetChart.Leftover" xml:space="preserve">
-    <value>Left over</value>
-  </data>
-  <data name="BudgetChart.Savings" xml:space="preserve">
-    <value>Savings</value>
-  </data>
-  <data name="BudgetChart.ShareText" xml:space="preserve">
-    <value>{0} of the income</value>
-  </data>
   <data name="CategoryAssignmentDialog.BeneficiaryScope" xml:space="preserve">
     <value>For all expenses of "{0}"</value>
   </data>
@@ -902,6 +884,33 @@
   </data>
   <data name="RenameDialog.NameBox.Header" xml:space="preserve">
     <value>Name</value>
+  </data>
+  <data name="SankeyChart.Expenses" xml:space="preserve">
+    <value>Expenses</value>
+  </data>
+  <data name="SankeyChart.Income" xml:space="preserve">
+    <value>Total income</value>
+  </data>
+  <data name="SankeyChart.Investments" xml:space="preserve">
+    <value>Investments</value>
+  </data>
+  <data name="SankeyChart.Leftover" xml:space="preserve">
+    <value>Left over</value>
+  </data>
+  <data name="SankeyChart.Savings" xml:space="preserve">
+    <value>Savings</value>
+  </data>
+  <data name="SankeyChart.ShareText" xml:space="preserve">
+    <value>{0} of the income</value>
+  </data>
+  <data name="SankeyChart.Shortfall" xml:space="preserve">
+    <value>Not covered</value>
+  </data>
+  <data name="SankeyChart.StaticExpenses" xml:space="preserve">
+    <value>Static expenses</value>
+  </data>
+  <data name="SankeyChart.VariableExpenses" xml:space="preserve">
+    <value>Variable expenses</value>
   </data>
   <data name="SavingDialog.Dialog.Title" xml:space="preserve">
     <value>New saving</value>

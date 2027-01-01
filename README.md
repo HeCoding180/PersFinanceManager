@@ -14,9 +14,9 @@ A personal finance manager that helps getting an overview of expenses, increase 
 
 ## Dashboard
 
-Shows what happens to your income in an average month. Every bar starts where the one above ends, so the last one is what is left over. Point at a row to see its yearly amount.
+Shows where your income comes from and what it is used for in an average month. The higher a bar, the larger the amount. Point at a bar to see its yearly amount and its share of the income.
 
-If you use more than you receive, the bars continue past the end of your income, which is marked with a line. The part that is too much is red.
+If you use more than you receive, the missing part is shown in red as **Not covered**.
 
 ## Income streams
 

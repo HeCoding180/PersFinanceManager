@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<UserControl
+    x:Class="PersFinanceManager.UI.Controls.SankeyChart"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d">
+
+    <!-- Can be scrolled if there is not enough space for all columns -->
+    <ScrollViewer
+        x:Name="Scroller"
+        HorizontalScrollBarVisibility="Auto"
+        HorizontalScrollMode="Auto"
+        SizeChanged="Scroller_SizeChanged"
+        VerticalScrollBarVisibility="Disabled"
+        VerticalScrollMode="Disabled">
+        <!-- The content is created in the code, as it depends on the graph and the available width -->
+        <Canvas x:Name="ChartCanvas" HorizontalAlignment="Left" />
+    </ScrollViewer>
+</UserControl>
