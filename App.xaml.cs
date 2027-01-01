@@ -37,9 +37,12 @@ namespace PersFinanceManager
         {
             ConfigManager.Load();
 
-            _window = new MainWindow();
+            MainWindow window = new();
+            _window = window;
             _window.Closed += (_, _) =>
             {
+                // Has to be done first, as it can start another database operation.
+                window.CommitInput();
                 ConfigManager.Save();
                 DatabaseQueue.WaitForCompletion(TimeSpan.FromSeconds(5));
             };

@@ -12,6 +12,9 @@ namespace PersFinanceManager.UI.Controls
         public static readonly DependencyProperty ViewModelProperty = DependencyProperty.Register(
             nameof(ViewModel), typeof(RecurringItemViewModel), typeof(RecurringItemHeader), new PropertyMetadata(null));
 
+        public static readonly DependencyProperty IsBalanceVisibleProperty = DependencyProperty.Register(
+            nameof(IsBalanceVisible), typeof(bool), typeof(RecurringItemHeader), new PropertyMetadata(false));
+
         public RecurringItemHeader()
         {
             InitializeComponent();
@@ -21,6 +24,15 @@ namespace PersFinanceManager.UI.Controls
         {
             get => (RecurringItemViewModel?)GetValue(ViewModelProperty);
             set => SetValue(ViewModelProperty, value);
+        }
+
+        /// <summary>
+        /// Gets or sets whether the monthly and yearly amounts are displayed next to the name.
+        /// </summary>
+        public bool IsBalanceVisible
+        {
+            get => (bool)GetValue(IsBalanceVisibleProperty);
+            set => SetValue(IsBalanceVisibleProperty, value);
         }
     }
 }

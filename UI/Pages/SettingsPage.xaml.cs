@@ -17,17 +17,17 @@ namespace PersFinanceManager.UI.Pages
             InitializeComponent();
         }
 
-        private void GeneralCard_Click(object sender, RoutedEventArgs e)
+        private void GeneralCard_Opened(object sender, RoutedEventArgs e)
         {
             Frame.Navigate(typeof(GeneralSettingsPage));
         }
 
-        private void ExpensesCard_Click(object sender, RoutedEventArgs e)
+        private void ExpensesCard_Opened(object sender, RoutedEventArgs e)
         {
             Frame.Navigate(typeof(ExpenseSettingsPage));
         }
 
-        private void StorageCard_Click(object sender, RoutedEventArgs e)
+        private void StorageCard_Opened(object sender, RoutedEventArgs e)
         {
             Frame.Navigate(typeof(StorageSettingsPage));
         }

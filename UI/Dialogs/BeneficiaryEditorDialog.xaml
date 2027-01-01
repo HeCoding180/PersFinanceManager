@@ -12,8 +12,7 @@
     Style="{StaticResource DefaultContentDialogStyle}"
     mc:Ignorable="d">
 
-    <!-- The dialog doesn't scroll itself. The margin and padding place the scroll bar next to the content. -->
-    <ScrollViewer Margin="-24,0" Padding="24,0">
+    <ScrollViewer Style="{StaticResource DialogScrollViewerStyle}">
         <StackPanel Width="480" Spacing="12">
             <TextBox
                 x:Uid="BeneficiaryEditorDialog/NameBox"

@@ -1,4 +1,15 @@
-# PersFinanceManager
+![Personal Finance Manager](docs/images/banner.png)
+
+<h1 align="center">PersFinanceManager</h1>
+
+<p align="center">
+  <a href="#dashboard">Dashboard</a> ·
+  <a href="#income-streams">Income streams</a> ·
+  <a href="#expenses">Expenses</a> ·
+  <a href="#savings">Savings</a> ·
+  <a href="#where-your-data-is-stored">Data storage</a>
+</p>
+
 A personal finance manager that helps getting an overview of expenses, increase savings, sets savings goals and plan on how leftover money is used.
 
 ## Dashboard
@@ -10,6 +21,8 @@ If you use more than you receive, the bars continue past the end of your income,
 ## Income streams
 
 Open **Income Streams** and select **+** to add an income with its time period and deductions. Changes are saved automatically.
+
+![Income Streams with the details of a section of the breakdown bar](docs/images/income-streams.png)
 
 - **Irregular incomes:** Set **Time period** to **Custom**, for example for every 6 weeks.
 - **Deductions:** A percentage is taken from the full amount. A fixed amount is deducted every time you receive the income.
@@ -26,6 +39,7 @@ Costs that stay about the same, such as an insurance, a tax or a subscription. S
 
 - **Due date:** Pick any date on which the expense is due. The next one is calculated using the time period.
 - **Category:** Select an existing category, or **+** next to the list to create one.
+- **Monthly and yearly cost:** Shown next to the name for every time period.
 - **Order and colors:** The largest expenses come first. Only the 5 largest expenses have their own color, the rest is combined as **Other**. You can change this number in **Settings** > **Expenses**.
 
 ### Variable
@@ -44,14 +58,26 @@ Everything else, such as groceries. Export a CSV file from your bank, select **I
 
 To rename, reorder or delete categories, or to change their color and icon, open **Settings** > **Expenses**. Expand a category to see its beneficiaries, change their rules or remove them from the category.
 
+![A category in the settings with its beneficiaries](docs/images/category-filters.png)
+
 ## Savings
 
 Open **Savings** and select **+** to add an amount that you save regularly. Totals, breakdown bar and menus work as for income streams.
+
+![Savings with a target amount and an endless saving](docs/images/savings.png)
 
 - **Left per time period:** What remains of your income after all expenses and the other savings. It is red and negative if you already use more than you receive. Variable expenses count with their monthly average.
 - **Target amount:** Shows how long it takes to reach an amount.
 - **Endless:** Shows how much you will have saved over the next 5 to 50 years, without interest.
 - **Already saved:** The amount you start with. It doesn't increase on its own, so update it from time to time.
+
+## Dark and light mode
+
+The app uses the mode that is set in Windows under **Settings** > **Personalization** > **Colors**.
+
+| Dark | Light |
+| --- | --- |
+| ![Savings in dark mode](docs/images/savings.png) | ![Savings in light mode](docs/images/savings-light.png) |
 
 ## Where your data is stored
 By default, your data is stored in a local database on your PC. **Uninstalling the app deletes it.**
@@ -60,6 +86,8 @@ To use a PostgreSQL server instead:
 1. Create an empty database and a user that is allowed to create tables in it.
 2. In the app, open **Settings** > **Storage** and set **Storage location** to **PostgreSQL server**.
 3. Enter the connection details and select **Connect and save**.
+
+![Storage settings with the connection details of a PostgreSQL server](docs/images/storage-settings.png)
 
 Existing data is not moved when you switch.
 
