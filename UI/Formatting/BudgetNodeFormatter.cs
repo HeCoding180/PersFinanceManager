@@ -22,7 +22,7 @@ namespace PersFinanceManager.UI.Formatting
         public static string GetName(BudgetNodeType type)
             => type switch
             {
-                BudgetNodeType.Category => ResourceManager.GetString("ExpenseCategoryOptions/None"),
+                BudgetNodeType.Category => ResourceManager.GetString("VariableExpensesView/Uncategorized"),
                 BudgetNodeType.Other or BudgetNodeType.OtherCategories => ResourceManager.GetString("SankeyChart/Other"),
                 _ => ResourceManager.GetString($"SankeyChart/{type}")
             };
