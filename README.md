@@ -46,7 +46,11 @@ Costs that stay about the same, such as an insurance, a tax or a subscription. S
 
 ### Variable
 
-Everything else, such as groceries. Export a CSV file from your bank, select **Import CSV file** and check the preview before you import it.
+Everything else, such as groceries.
+
+![Variable expenses with their average and the expenses of a month](docs/images/variable-expenses.png)
+
+Export a CSV file from your bank, select **Import CSV file** and check the preview before you import it.
 
 ![The import dialog with a preview of the expenses](docs/images/csv-import.png)
 
@@ -56,6 +60,9 @@ Everything else, such as groceries. Export a CSV file from your bank, select **I
 - **Beneficiary:** Many files only contain a description. Select **...** > **Set beneficiary** to name the beneficiary of all expenses with the same or a similar description, including the ones you import later. If the description says too little, select **Only for this expense** instead.
 - **Category:** Click the dot or icon next to an expense. The category can be used for all expenses of the beneficiary or only for this one. Select **No category** to clear it.
 - **Filter:** Click a section of the bar above a month to only show its expenses, for example the gray one to find those without a category. Click it again to show all.
+
+  ![A month that only shows the expenses of one category](docs/images/category-filter-month.png)
+
 - **Payments for static expenses:** Select **...** > **Link to static expense**, so they are hidden and not counted twice. To create the static expense at the same time, select **Create static expense**. Links are listed and removed in the card of the static expense.
 - **Transfers to savings:** Select **...** > **Link to saving**. The amount saved already doesn't change.
 - **Average:** The current month is only included if there is no other one.
