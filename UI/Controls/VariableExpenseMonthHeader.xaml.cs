@@ -22,5 +22,7 @@ namespace PersFinanceManager.UI.Controls
             get => (VariableExpenseMonthViewModel?)GetValue(ViewModelProperty);
             set => SetValue(ViewModelProperty, value);
         }
+
+        private void BreakdownBar_SectionClicked(object? sender, Guid id) => ViewModel?.ToggleFilter(id);
     }
 }
