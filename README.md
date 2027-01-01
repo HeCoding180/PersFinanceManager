@@ -64,7 +64,7 @@ To rename, reorder or delete categories, or to change their color and icon, open
 
 Open **Savings** and select **+** to add an amount that you save regularly. Totals, breakdown bar and menus work as for income streams.
 
-![Savings with a target amount and an endless saving](docs/images/savings.png)
+![An endless saving and its progression](docs/images/savings.png)
 
 - **Left per time period:** What remains of your income after all expenses and the other savings. It is red and negative if you already use more than you receive. Variable expenses count with their monthly average.
 - **Target amount:** Shows how long it takes to reach an amount.
@@ -77,7 +77,7 @@ The app uses the mode that is set in Windows under **Settings** > **Personalizat
 
 | Dark | Light |
 | --- | --- |
-| ![Savings in dark mode](docs/images/savings.png) | ![Savings in light mode](docs/images/savings-light.png) |
+| ![The app in dark mode](docs/images/dark-mode.png) | ![The app in light mode](docs/images/light-mode.png) |
 
 ## Where your data is stored
 By default, your data is stored in a local database on your PC. **Uninstalling the app deletes it.**
