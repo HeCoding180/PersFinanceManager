@@ -83,7 +83,9 @@ namespace PersFinanceManager.UI.Controls
             _highlightTimer = DispatcherQueue.CreateTimer();
             _highlightTimer.Interval = _scrollTimeout;
             _highlightTimer.IsRepeating = false;
-            _highlightTimer.Tick += (_, _) => ShowHighlight();
+
+            Loaded += (_, _) => ObserveHighlightTimer();
+            Unloaded += (_, _) => StopHighlightTimer();
         }
 
         //   ---   Properties   ---
@@ -242,7 +244,29 @@ namespace PersFinanceManager.UI.Controls
             args.TargetRect = new Rect(target.X, target.Y - covered, target.Width, target.Height + covered);
         }
 
+        private void HighlightTimer_Tick(DispatcherQueueTimer sender, object args) => ShowHighlight();
+
         //   ---   Private Methods   ---
+
+        private void ObserveHighlightTimer()
+        {
+            _highlightTimer.Tick -= HighlightTimer_Tick;
+            _highlightTimer.Tick += HighlightTimer_Tick;
+        }
+
+        /// <remarks>
+        /// The timer and this control keep each other in memory while the event is handled, and with them the whole page.
+        /// </remarks>
+        private void StopHighlightTimer()
+        {
+            // Unloaded can be raised late, after the control was already loaded again.
+            if (IsLoaded)
+                return;
+
+            _highlightTimer.Stop();
+            _highlightTimer.Tick -= HighlightTimer_Tick;
+            _highlightTarget = null;
+        }
 
         private void JumpTo(RecurringItemViewModel item)
         {

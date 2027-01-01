@@ -13,6 +13,7 @@
             <ColumnDefinition Width="Auto" />
             <ColumnDefinition Width="*" />
             <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="Auto" />
         </Grid.ColumnDefinitions>
 
         <controls:ColorDot VerticalAlignment="Center" ColorIndex="{x:Bind ViewModel.ColorIndex, Mode=OneWay}" />
@@ -22,11 +23,28 @@
             VerticalAlignment="Center"
             Style="{StaticResource BodyLargeTextBlockStyle}"
             Text="{x:Bind ViewModel.Name, Mode=OneWay}"
-            TextTrimming="CharacterEllipsis" />
+            TextTrimming="CharacterEllipsis"
+            TextWrapping="NoWrap" />
+
+        <StackPanel
+            Grid.Column="2"
+            VerticalAlignment="Center"
+            Orientation="Horizontal"
+            Spacing="10"
+            Visibility="{x:Bind IsBalanceVisible, Mode=OneWay}">
+            <TextBlock x:Uid="Generic/MonthlyText" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+            <TextBlock Text="{x:Bind ViewModel.MonthlyBalance, Mode=OneWay}" />
+
+            <TextBlock
+                x:Uid="Generic/YearlyText"
+                Margin="14,0,0,0"
+                Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+            <TextBlock Text="{x:Bind ViewModel.YearlyBalance, Mode=OneWay}" />
+        </StackPanel>
 
         <Button
             x:Uid="Generic/OptionsButton"
-            Grid.Column="2"
+            Grid.Column="3"
             Style="{StaticResource SubtleButtonStyle}">
             <FontIcon FontSize="16" Glyph="&#xE712;" />
             <Button.Flyout>
