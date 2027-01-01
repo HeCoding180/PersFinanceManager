@@ -22,7 +22,7 @@ If you use more than you receive, the bars continue past the end of your income,
 
 Open **Income Streams** and select **+** to add an income with its time period and deductions. Changes are saved automatically.
 
-![Income Streams with the details of a section of the breakdown bar](docs/images/income-streams.png)
+<img src="docs/images/income-streams.png" alt="Income Streams with the details of a section of the breakdown bar" width="500">
 
 - **Irregular incomes:** Set **Time period** to **Custom**, for example for every 6 weeks.
 - **Deductions:** A percentage is taken from the full amount. A fixed amount is deducted every time you receive the income.
@@ -58,13 +58,13 @@ Everything else, such as groceries. Export a CSV file from your bank, select **I
 
 To rename, reorder or delete categories, or to change their color and icon, open **Settings** > **Expenses**. Expand a category to see its beneficiaries, change their rules or remove them from the category.
 
-![A category in the settings with its beneficiaries](docs/images/category-filters.png)
+<img src="docs/images/category-filters.png" alt="A category in the settings with its beneficiaries" width="500">
 
 ## Savings
 
 Open **Savings** and select **+** to add an amount that you save regularly. Totals, breakdown bar and menus work as for income streams.
 
-![An endless saving and its progression](docs/images/savings.png)
+<img src="docs/images/savings.png" alt="An endless saving and its progression" width="500">
 
 - **Left per time period:** What remains of your income after all expenses and the other savings. It is red and negative if you already use more than you receive. Variable expenses count with their monthly average.
 - **Target amount:** Shows how long it takes to reach an amount.
@@ -87,7 +87,7 @@ To use a PostgreSQL server instead:
 2. In the app, open **Settings** > **Storage** and set **Storage location** to **PostgreSQL server**.
 3. Enter the connection details and select **Connect and save**.
 
-![Storage settings with the connection details of a PostgreSQL server](docs/images/storage-settings.png)
+<img src="docs/images/storage-settings.png" alt="Storage settings with the connection details of a PostgreSQL server" width="500">
 
 Existing data is not moved when you switch.
 
