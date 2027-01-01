@@ -44,7 +44,30 @@
             </Button>
         </Grid>
 
-        <controls:BreakdownBar x:Uid="VariableExpenseMonthHeader/BreakdownBar" Items="{x:Bind ViewModel.Breakdown, Mode=OneWay}" />
+        <controls:BreakdownBar
+            x:Uid="VariableExpenseMonthHeader/BreakdownBar"
+            Items="{x:Bind ViewModel.Breakdown, Mode=OneWay}"
+            SectionClicked="BreakdownBar_SectionClicked"
+            SelectedId="{x:Bind ViewModel.FilterId, Mode=OneWay}" />
+
+        <Grid ColumnSpacing="12" Visibility="{x:Bind ViewModel.IsFiltered, Mode=OneWay, FallbackValue=Collapsed}">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+
+            <TextBlock
+                VerticalAlignment="Center"
+                Style="{StaticResource BodyTextBlockStyle}"
+                Text="{x:Bind ViewModel.FilterDescription, Mode=OneWay}"
+                TextTrimming="CharacterEllipsis"
+                TextWrapping="NoWrap" />
+
+            <Button
+                x:Uid="VariableExpenseMonthHeader/ClearFilterButton"
+                Grid.Column="1"
+                Command="{x:Bind ViewModel.ClearFilterCommand, Mode=OneWay}" />
+        </Grid>
 
         <TextBlock
             Foreground="{ThemeResource TextFillColorSecondaryBrush}"
