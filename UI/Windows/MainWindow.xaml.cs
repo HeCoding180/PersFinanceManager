@@ -1,6 +1,7 @@
 using Microsoft.UI.Windowing;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
+using PersFinanceManager.UI.Controls;
 using PersFinanceManager.UI.Pages;
 using PersFinanceManager.UI.ViewModels;
 
@@ -24,6 +25,15 @@ namespace PersFinanceManager.UI.Windows
             SetTitleBar(AppTitleBar);
             AppWindow.TitleBar.PreferredHeightOption = TitleBarHeightOption.Tall;
             AppWindow.SetIcon("Assets/AppIcon.ico");
+        }
+
+        /// <summary>
+        /// Applies a number that is still being typed, so it isn't lost when the window is closed.
+        /// </summary>
+        public void CommitInput()
+        {
+            if (Content?.XamlRoot is { } root)
+                NumberBoxInput.Commit(root);
         }
 
         private void TitleBar_PaneToggleRequested(TitleBar sender, object args)
