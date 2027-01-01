@@ -137,8 +137,14 @@ namespace PersFinanceManager.UI.ViewModels
 
             if (Months.LastOrDefault(month => month.IsInAverage) is MonthlyAmount month && MonthlyAverage > 0)
             {
-                decimal difference = month.Amount / MonthlyAverage - 1;
-                string text = GetString(difference < 0 ? "BelowAverage" : "AboveAverage");
+                // Rounded to whole percents, as they are displayed.
+                decimal difference = decimal.Round(month.Amount / MonthlyAverage - 1, 2, MidpointRounding.AwayFromZero);
+                string text = GetString(difference switch
+                {
+                    < 0 => "BelowAverage",
+                    > 0 => "AboveAverage",
+                    _ => "EqualToAverage"
+                });
                 string monthText = ExpenseDateFormatter.FormatMonth(month.Month);
 
                 // The other amounts of these nodes also contain the static expenses.
